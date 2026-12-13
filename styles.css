@@ -62,6 +62,7 @@ nav a:hover, footer a:hover { color: var(--cyan); }
 nav a[aria-current="page"] { color: var(--cyan); text-decoration: underline; text-underline-offset: .35rem; }
 
 .hero, .player-hero {
+  --art-height: calc(58vw * 0.5625);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -70,18 +71,17 @@ nav a[aria-current="page"] { color: var(--cyan); text-decoration: underline; tex
   background: var(--deep);
   border-bottom: 1px solid #364356;
 }
-.hero { min-height: clamp(450px, 39vw, 595px); }
+.hero { min-height: min(var(--art-height), 595px); }
+.player-hero { min-height: min(var(--art-height), 440px); }
 .hero-art {
   position: absolute;
   z-index: -2;
-  inset: 50% 0 auto auto;
+  inset: 0 0 0 auto;
   width: auto;
-  height: auto;
-  max-width: 58%;
-  max-height: 100%;
-  object-fit: contain;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
   object-position: right center;
-  transform: translateY(-50%);
   mask-image: linear-gradient(90deg, transparent, #000 17%);
 }
 .hero::after, .player-hero::after {
@@ -92,7 +92,7 @@ nav a[aria-current="page"] { color: var(--cyan); text-decoration: underline; tex
   background: linear-gradient(90deg, #0a0c13 24%, #0a0c13e6 34%, #0a0c1338 57%, transparent 74%),
     linear-gradient(0deg, #0a0c1370, transparent 34%);
 }
-.hero-inner { padding-block: 3.85rem; }
+.hero-inner { padding-block: clamp(1.25rem, 2.65vw, 3.85rem); }
 h1, h2, h3 { margin: 0; }
 h1, h2 { font-family: var(--display); }
 h1 { font-size: clamp(3.15rem, 5.5vw, 5.4rem); font-weight: 950; line-height: .96; letter-spacing: -.07em; }
@@ -395,7 +395,7 @@ footer { border-top: 1px solid var(--border); background: var(--deep); }
 .footer-inner { min-height: 65px; color: var(--muted); font-size: .82rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
 
-.player-hero-inner { padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 4.8rem); }
+.player-hero-inner { padding-block: clamp(1.25rem, 3vw, 3.85rem); }
 .player-hero h1 { color: var(--cyan); }
 .player-hero p { margin: .9rem 0 1.4rem; color: var(--muted); font-size: 1.07rem; }
 .player-hero .address-panel { margin-top: 1rem; }
@@ -488,18 +488,16 @@ footer { border-top: 1px solid var(--border); background: var(--deep); }
 }
 
 @media (max-width: 740px) {
-  .hero { min-height: 0; }
+  .hero, .player-hero { min-height: 0; }
   .hero-art {
     position: relative;
     z-index: auto;
     inset: auto;
     width: 100%;
-    max-width: none;
+    height: auto;
     max-height: 330px;
     border-bottom: 1px solid var(--border);
-    object-fit: cover;
     object-position: center 47%;
-    transform: none;
     mask-image: none;
   }
   .player-hero .hero-art { max-height: 250px; object-position: center 51%; }
