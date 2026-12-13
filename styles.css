@@ -176,6 +176,8 @@ h1 em { display: block; margin-top: .08em; color: var(--cyan); font-style: norma
 .pack p, .pack-next { color: var(--muted); font-size: .86rem; }
 .pack p { margin: .36rem 0 0; }
 .pack p strong { color: var(--muted); }
+.launcher-download { display: inline-block; margin-top: .6rem; color: var(--accent); font-size: .82rem; font-weight: 700; text-underline-offset: .22rem; }
+.launcher-download:hover { color: var(--text); }
 .pack-next { margin: .8rem 0 0; }
 .pack-next a { color: var(--green); font-weight: 750; text-underline-offset: .22rem; }
 .pack-next a:hover { color: var(--text); }
