@@ -73,23 +73,44 @@ nav a[aria-current="page"] { color: var(--cyan); text-decoration: underline; tex
 }
 .hero { min-height: min(var(--art-height), 595px); }
 .player-hero { min-height: min(var(--art-height), 440px); }
-.hero-art {
+.hero-collage {
   position: absolute;
   z-index: -2;
   inset: 0 0 0 auto;
-  width: auto;
   height: 100%;
   max-width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.hero-art {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: right center;
   mask-image: linear-gradient(90deg, transparent, #000 17%);
 }
+.collage-extension {
+  position: absolute;
+  z-index: -1;
+  inset: 0 86% 0 auto;
+  display: grid;
+  width: 140%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  opacity: .72;
+  mask-image: linear-gradient(90deg, transparent, #000 9%);
+}
+/* Use the outer tiles at the main image's scale so the central logo appears once. */
+.collage-extension span {
+  background: linear-gradient(90deg, #0a0c1370, transparent 16% 84%, #0a0c1370),
+    url("assets/holiday-community-v2.jpg") left center / auto 100% no-repeat;
+}
+.collage-extension span:nth-child(even) { background-position: right center; }
 .hero::after, .player-hero::after {
   position: absolute;
   z-index: -1;
   inset: 0;
   content: "";
-  background: linear-gradient(90deg, #0a0c13 24%, #0a0c13e6 34%, #0a0c1338 57%, transparent 74%),
+  background: linear-gradient(90deg, #0a0c13b8 0%, #0a0c13a3 36%, #0a0c1338 60%, transparent 78%),
     linear-gradient(0deg, #0a0c1370, transparent 34%);
 }
 .hero-inner { padding-block: clamp(1.25rem, 2.65vw, 3.85rem); }
@@ -489,10 +510,14 @@ footer { border-top: 1px solid var(--border); background: var(--deep); }
 
 @media (max-width: 740px) {
   .hero, .player-hero { min-height: 0; }
-  .hero-art {
+  .hero-collage {
     position: relative;
     z-index: auto;
     inset: auto;
+    height: auto;
+    aspect-ratio: auto;
+  }
+  .hero-art {
     width: 100%;
     height: auto;
     max-height: 330px;
@@ -500,6 +525,7 @@ footer { border-top: 1px solid var(--border); background: var(--deep); }
     object-position: center 47%;
     mask-image: none;
   }
+  .collage-extension { display: none; }
   .player-hero .hero-art { max-height: 250px; object-position: center 51%; }
   .hero::after, .player-hero::after { display: none; }
   .hero-inner, .player-hero-inner { padding-block: 2.2rem 2.45rem; }
