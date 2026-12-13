@@ -18,7 +18,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: radial-gradient(ellipse at 85% 25%, #17142a 0, transparent 44%), var(--ground); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
 a { color: inherit; }
-a:focus-visible {
+a:focus-visible, .discord-fallback button:focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 4px;
 }
@@ -276,6 +276,33 @@ p code, p kbd { padding: .1em .28em; border-radius: .22rem; background: #31384d;
   white-space: nowrap;
 }
 .minecraft-button:hover { background: #443650; color: var(--lavender); }
+.discord-fallback {
+  position: fixed;
+  z-index: 2;
+  inset: auto 1rem 1rem auto;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: var(--deep);
+  box-shadow: 0 6px 22px #0008;
+}
+.discord-fallback[hidden] { display: none; }
+.discord-fallback button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--text);
+  font: 1.35rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.discord-fallback button:hover { background: var(--panel); }
 .linking-steps {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
