@@ -30,6 +30,7 @@
       <a href="#access">Joining &amp; staff roles</a>
       <a href="#voice">Voice, calls &amp; Discord</a>
       <a href="#world">Regions &amp; world edits</a>
+      <a href="#progression">Milestones &amp; progression</a>
       <a href="#operations">Lag, outages &amp; backups</a>
       <a href="#plugins">Plugin directory</a>
     </nav>
@@ -146,6 +147,48 @@
         <p class="staff-source"><a href="https://worldguard.enginehub.org/en/latest/regions/commands/">WorldGuard region commands</a> · <a href="https://worldedit.enginehub.org/en/latest/commands/">WorldEdit command reference</a></p>
       </section>
 
+      <section class="staff-section" id="progression" aria-labelledby="progression-title">
+        <header><h2 id="progression-title">Milestones &amp; progression</h2><span class="staff-role host">Hosting operator for unlocks</span></header>
+        <p>ProgressionGates is the season add-on for villager purchases and outer End travel. The Nether and the main End dimension are controlled separately by Paper settings. An operator opens each phase manually after staff confirm it is ready.</p>
+
+        <h3>Milestone schedule</h3>
+        <dl class="staff-directory">
+          <div>
+            <dt>Overworld launch · <strong>TBD</strong></dt>
+            <dd>Install <code>ProgressionGates-1.0.0.jar</code> in <code>plugins/</code> before launch. Keep the Nether and End disabled and confirm both plugin gates show locked. Villagers may display Mending books and enchanted diamond gear, but the purchase is blocked. Ordinary trades, enchanting, and Mending found by fishing or exploring are available.</dd>
+          </div>
+          <div>
+            <dt>Nether opening · <strong>TBD</strong></dt>
+            <dd>Set <code>misc.enable-nether</code> to <code>true</code> in <code>config/paper-global.yml</code> and restart. Verify a Nether portal round trip as a regular player, then run <code>progression unlock trades</code> from the console. Test an existing villager offer for a Mending book or enchanted diamond item. Netherite follows normal survival progression.</dd>
+          </div>
+          <div>
+            <dt>Dragon night · <strong>TBD</strong></dt>
+            <dd>Apply the updated Scaled Ender Dragon rewards with Elytra removed before the first fight. Set <code>settings.allow-end</code> to <code>true</code> in <code>bukkit.yml</code> and restart. Confirm the outer End gate is still locked. The main island and return portal are available. The add-on sets a 512-block-wide End border centered at <code>0, 0</code> and blocks travel beyond it, including the gateway created after the fight.</dd>
+          </div>
+          <div>
+            <dt>Outer End opening · <strong>TBD</strong></dt>
+            <dd>While the End is loaded, run <code>progression unlock outer-end</code> from the console. The add-on restores the End border’s previous center and size. Confirm the gate shows unlocked and test an existing gateway as a regular player. End cities, shulker loot, and Elytra from End ships are now accessible through normal exploration.</dd>
+          </div>
+        </dl>
+
+        <h3>ProgressionGates commands</h3>
+        <p>Use these commands in the server console, or add a leading slash in game with <code>progressiongates.manage</code>. The permission is granted to server operators by default. Mods can use the schedule to answer reports and ask an operator to confirm live gate status.</p>
+        <dl class="staff-commands">
+          <div><dt><code>progression status</code></dt><dd>Shows the trade and outer End gate states. Run before and after each opening and again after a restart. Check dimension settings and portals separately.</dd></div>
+          <div><dt><code>progression unlock trades</code></dt><dd>Allows the gated villager purchases as soon as the state saves. Existing offers work immediately. Run after verifying Nether access.</dd></div>
+          <div><dt><code>progression unlock outer-end</code></dt><dd>Opens outer-island travel and restores the saved border. Run with the End loaded. Check status and test the gateway before announcing the opening.</dd></div>
+        </dl>
+
+        <h3>Troubleshooting</h3>
+        <dl class="staff-directory">
+          <div><dt>A trade or portal is blocked</dt><dd>Check the current milestone and gate status first. For an unexpected block, record the trade’s exact result or the portal type, world, coordinates, and player message. Try the same purchase or trip with a regular player account.</dd></div>
+          <div><dt>Missing or denied command</dt><dd>Ask the hosting operator to try <code>progression status</code> in the console. If it is missing there, verify the JAR is installed and check startup logs. If the console works, check the in-game permission.</dd></div>
+          <div><dt>Outer End unlock is pending</dt><dd>Verify the End is loaded and rerun <code>progression unlock outer-end</code> to finish restoring the border. If status still shows locked, capture the console output and keep the milestone on hold.</dd></div>
+          <div><dt>State error or plugin removal</dt><dd>Unlocks survive restarts and the add-on has no relock command. Keep <code>plugins/ProgressionGates/state.yml</code> with the world backup. If status reports unreadable state, have the operator recover it from a matching backup and restart before issuing unlocks. Before uninstalling, finish restoring the border using the outer End unlock with the End loaded, then remove the JAR at the next stop.</dd></div>
+        </dl>
+        <p class="staff-source"><a href="https://docs.papermc.io/paper/reference/global-configuration/#misc_enable-nether">Paper Nether setting</a> · <a href="https://docs.papermc.io/paper/reference/bukkit-configuration/#settings_allow-end">Paper End setting</a></p>
+      </section>
+
       <section class="staff-section" id="operations" aria-labelledby="operations-title">
         <header><h2 id="operations-title">Lag, outages &amp; backups</h2><span class="staff-role host">Hosting operator for panel work</span></header>
         <ol>
@@ -160,7 +203,7 @@
 
       <section class="staff-section" id="plugins" aria-labelledby="plugins-title">
         <h2 id="plugins-title">Plugin directory</h2>
-        <p>Use the relevant playbook first. This directory covers the installed inventory, including integrations and dependencies you’ll usually encounter through logs or configuration.</p>
+        <p>Use the relevant playbook first. This directory covers the audited inventory and the planned season add-on, including integrations and dependencies you’ll usually encounter through logs or configuration.</p>
         <dl class="staff-directory">
           <div><dt>EssentialsX · EssentialsXChat</dt><dd><a href="#moderation">Moderation</a>, chat formatting, and general player commands. <a href="https://github.com/EssentialsX/Essentials/blob/2.22.0/Essentials/src/main/resources/plugin.yml">Installed-version commands</a></dd></div>
           <div><dt>EssentialsXDiscord · EssentialsXDiscordLink · DiscordDeathRelay</dt><dd><a href="#access">Account linking and roles</a>, <a href="#voice">chat relay and death feeds</a>. For relay issues, check the primary bridge before the extra feed.</dd></div>
@@ -172,7 +215,8 @@
           <div><dt>CustomDiscs · LavaPlayer</dt><dd>Use <code>/cd help</code> for the installed disc commands. If audio fails, check voice first, then test an existing record and check the provider error. LavaPlayer handles streaming. <a href="https://modrinth.com/plugin/customdiscs-svc">CustomDiscs documentation</a></dd></div>
           <div><dt>Emotecraft · GSit</dt><dd>For emotes, check the client mod, key binding, and linked rank. For seating, check the rank and current world or region. For a stuck pose, have the player dismount or reconnect before escalating. <a href="https://docs.zigythebird.com/emotecraft/gettingstarted/using/">Emotecraft controls</a> · <a href="https://modrinth.com/plugin/gsit">GSit reference</a></dd></div>
           <div><dt>vane core · enchantments · portals · trifles</dt><dd>Custom survival features, portals, items, and resource pack delivery. For a broken feature, record the item or portal, world, and exact behavior. Check the specific module and resource pack on a clean client. <a href="https://oddlama.github.io/vane/">vane feature guide</a></dd></div>
-          <div><dt>Scaled Ender Dragon</dt><dd>Changes dragon encounter behavior when the End is available. Confirm whether the End is enabled and check plugin startup before trying to change combat settings. <a href="https://www.spigotmc.org/resources/125233/">Plugin reference</a></dd></div>
+          <div><dt>ProgressionGates</dt><dd>Planned season add-on that gates villager purchases and outer End travel. See <a href="#progression">the milestone schedule, unlock commands, and troubleshooting</a>.</dd></div>
+          <div><dt>Scaled Ender Dragon</dt><dd>Changes dragon encounter behavior when the End is available. Confirm whether the End is enabled and check plugin startup before changing combat settings. See <a href="#progression">the Dragon night reward setup</a>. <a href="https://www.spigotmc.org/resources/125233/">Plugin reference</a></dd></div>
           <div><dt>TabTPS · Chunky · Distant Horizons Support</dt><dd><a href="#operations">Performance, chunk generation, and view-distance reports</a>. Compare server timing with a clean client profile when distant terrain behaves differently for one player. <a href="https://github.com/jpenilla/TabTPS">TabTPS reference</a> · <a href="https://modrinth.com/plugin/distant-horizons-support">Distant Horizons Support</a></dd></div>
           <div><dt>ProtocolLib · CommandAPI</dt><dd>Dependencies used by other plugins for packets and command registration. Check which dependent plugin failed and its first startup error before changing either dependency. <a href="https://github.com/dmulloy2/ProtocolLib">ProtocolLib reference</a> · <a href="https://docs.commandapi.dev/">CommandAPI documentation</a></dd></div>
         </dl>
