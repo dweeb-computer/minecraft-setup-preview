@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e1018">
+  <title>Staff Handbook · xQcUpdates Minecraft</title>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="staff.css">
+</head>
+<body class="staff-page" id="top">
+  <a class="skip-link" href="#handbook">Skip to handbook</a>
+  <header class="staff-intro">
+    <div class="shell">
+      <p class="staff-kicker">xQcUpdates Minecraft</p>
+      <h1>Staff handbook</h1>
+      <p>Find the right command, gather evidence, and verify the result before closing an incident.</p>
+      <p class="staff-meta">Paper 1.21.11 · Based on the December 12, 2026 plugin inventory and tracked role settings</p>
+    </div>
+  </header>
+
+  <div class="shell staff-layout">
+    <nav class="staff-nav" aria-label="Handbook sections">
+      <a href="#start">Respond to a report</a>
+      <a href="#moderation">Chat, kicks &amp; bans</a>
+      <a href="#cheating">Cheating reports</a>
+      <a href="#grief">Grief &amp; theft</a>
+      <a href="#locks">Chest locks</a>
+      <a href="#access">Joining &amp; staff roles</a>
+      <a href="#voice">Voice, calls &amp; Discord</a>
+      <a href="#world">Regions &amp; world edits</a>
+      <a href="#operations">Lag, outages &amp; backups</a>
+      <a href="#plugins">Plugin directory</a>
+    </nav>
+
+    <main id="handbook" class="staff-content">
+      <section class="staff-section" id="start" aria-labelledby="start-title">
+        <h2 id="start-title">Respond to a report</h2>
+        <ol class="staff-flow">
+          <li><strong>Record it.</strong> Get the Minecraft username, world and coordinates, time and time zone, what happened, and any message links, clips, or screenshots. Store evidence in the private staff channel.</li>
+          <li><strong>Contain it.</strong> Stop active abuse with the narrowest action your role allows. Preserve the scene and its logs when it’s safe to do so.</li>
+          <li><strong>Verify it.</strong> Check the outcome, note exactly what you ran and when, and tell the affected player what they need to know.</li>
+        </ol>
+        <dl class="staff-roles">
+          <div><dt><span class="staff-role mod">Mod</span></dt><dd>Handles player reports, chat and account sanctions, and Grim investigations. Can use spectator and survival on their own account.</dd></div>
+          <div><dt><span class="staff-role admin">Admin</span></dt><dd>Handles repairs, historical logs, lock overrides, regions, whitelist changes, and permission diagnosis. Hosting access is separate.</dd></div>
+          <div><dt><span class="staff-role host">Hosting operator</span></dt><dd>Uses the host panel for console, files, backups, restarts, and plugin deployment. Hand off any incident that needs panel access.</dd></div>
+        </dl>
+        <p><strong>Common handoffs.</strong> A stuck player can accept a normal teleport request. An admin can move them with <code>/minecraft:tp ExamplePlayer SafePlayer</code> after verifying the destination is safe and the target is correct. For lost items, record the death or loss time, location, and reported items, then check the available logs and coordinate any replacement through staff policy. A repeatable crash or suspected duplication issue goes to the hosting operator with the first error and a private description of the circumstances.</p>
+        <p>Examples use <code>ExamplePlayer</code> and sample times and coordinates. Substitute the values from the case. Use the leading slash in game and omit it in the server console. Commands with two slashes are WorldEdit in-game commands. Use Tab completion or <code>/help</code> to check unfamiliar commands. If a command is missing or denied, record the error and hand it to the role listed here.</p>
+        <p class="staff-note">For suspected account compromise, threats, or sensitive disclosures, preserve minimal evidence in the private staff channel and notify the owner promptly. Keep player IPs, account-link codes, credentials, and private logs out of public chat and shared screenshots.</p>
+      </section>
+
+      <section class="staff-section" id="moderation" aria-labelledby="moderation-title">
+        <header><h2 id="moderation-title">Chat, kicks &amp; bans</h2><span class="staff-role mod">Mod &amp; Admin</span></header>
+        <p>For spam or harassment, capture the messages and verify the sender on the correct platform. Use a timed mute for Minecraft text chat or a temporary ban for ongoing gameplay abuse. Durations below are examples. Use the server’s moderation policy and record the reason, evidence, duration, and appeal outcome.</p>
+        <dl class="staff-commands">
+          <div><dt><code>/essentials:seen ExamplePlayer</code></dt><dd>Check the account’s last-seen status and any visible ban or mute information. Verify the exact username before taking action.</dd></div>
+          <div><dt><code>/essentials:mute ExamplePlayer 30m Chat spam</code></dt><dd>Mute the account’s Minecraft text chat for 30 minutes. Check the feedback and document the expiration.</dd></div>
+          <div><dt><code>/essentials:unmute ExamplePlayer</code></dt><dd>Lift a confirmed mute. Check the account’s state first and verify the result.</dd></div>
+          <div><dt><code>/essentials:kick ExamplePlayer Stop disruptive behavior</code></dt><dd>End the current session. The player can reconnect unless you apply another restriction.</dd></div>
+          <div><dt><code>/essentials:tempban ExamplePlayer 1d Repeated griefing</code></dt><dd>Block the account for a day. Confirm the duration and reason in the response.</dd></div>
+          <div><dt><code>/essentials:ban ExamplePlayer Confirmed severe griefing</code></dt><dd>Apply a permanent account ban when the case warrants it under server policy.</dd></div>
+          <div><dt><code>/essentials:unban ExamplePlayer</code><code>/minecraft:banlist players</code></dt><dd>Lift an account ban after review. Check the ban list and log the decision.</dd></div>
+          <div><dt><code>/essentials:broadcast Scheduled restart in 5 minutes</code></dt><dd>Send an in-game notice for an approved maintenance window or active incident. Keep the message factual and omit staff evidence.</dd></div>
+        </dl>
+        <p>For Discord messages, handle the original message and any Discord timeout in Discord. For proximity voice or a private call, collect a report from the people involved and use your moderation judgment if it warrants a kick or account ban. An EssentialsX mute covers Minecraft text chat. Reserve IP sanctions for owner review because other players may share the connection.</p>
+        <p class="staff-source"><a href="https://github.com/EssentialsX/Essentials/blob/2.22.0/Essentials/src/main/resources/plugin.yml">EssentialsX 2.22.0 command reference</a></p>
+      </section>
+
+      <section class="staff-section" id="cheating" aria-labelledby="cheating-title">
+        <header><h2 id="cheating-title">Cheating reports</h2><span class="staff-role mod">Mod &amp; Admin</span></header>
+        <ol>
+          <li>Record the player, time, alleged behavior, and any relevant server lag. If there’s a report of suspicious mining, ask an admin to check block history around the route.</li>
+          <li>Use Grim alerts and observe long enough to see the surrounding gameplay. Cross-check repeated alerts with behavior, client profile, ping, and clips.</li>
+          <li>Save the relevant evidence in the private staff channel. Decide the action from the evidence and policy. For possible false flags across several players, send the logs and time window to a hosting operator.</li>
+        </ol>
+        <dl class="staff-commands">
+          <div><dt><code>/grim alerts</code><code>/grim profile ExamplePlayer</code></dt><dd>Toggle alert output and check a player profile while investigating. A single alert warrants observation.</dd></div>
+          <div><dt><code>/grim spectate ExamplePlayer</code><code>/grim stopspectating</code></dt><dd>Observe in spectator and return when finished. Check your position and game mode afterward.</dd></div>
+          <div><dt><code>/essentials:vanish</code></dt><dd>Toggle visibility for your own account. Verify your state before and after the investigation.</dd></div>
+          <div><dt><code>/essentials:gamemode spectator</code><code>/essentials:gamemode survival</code></dt><dd>Switch your own game mode if necessary. Record your original mode and return to it after observing.</dd></div>
+        </dl>
+        <p class="staff-source"><a href="https://github.com/GrimAnticheat/Grim/wiki/Commands">Grim command reference</a></p>
+      </section>
+
+      <section class="staff-section" id="grief" aria-labelledby="grief-title">
+        <header><h2 id="grief-title">Grief, theft &amp; recovery</h2><span class="staff-role admin">Admin</span></header>
+        <p>Mods can stop active harm and collect evidence. Send the world, coordinates, time range, screenshots, and names to an admin for CoreProtect. Stand at the scene in the correct world before running a radius-based lookup or rollback. Keep legitimate work and any player’s unrelated changes out of the recovery scope.</p>
+        <ol>
+          <li>Run <code>/co inspect</code>. Left-click existing blocks for their history, right-click a missing block’s neighboring face to check the missing position, and right-click a container to inspect its transactions. Run <code>/co inspect</code> again to return to normal interaction.</li>
+          <li>Confirm the actor, time, and radius with <code>/co lookup u:ExamplePlayer t:2h r:12</code>. For a chest, narrow the lookup with <code>a:container</code> and check deposits and withdrawals. Use <code>/co near</code> for a quick five-block lookup or <code>/co lookup 2</code> for the next page of a lookup.</li>
+          <li>Preview a repair with <code>/co rollback u:ExamplePlayer t:2h r:12 a:block #preview</code>. Review the preview from the affected spots. Narrow your filters if the result covers legitimate edits. Use <code>/co cancel</code> to discard that preview.</li>
+          <li>Run <code>/co apply</code> only after reviewing the preview. Inspect the repaired area, test affected containers and doors, and record the exact filters. If you just ran the wrong rollback, <code>/co undo</code> reverses your last CoreProtect rollback or restore. Check the output and re-inspect the scene before proceeding.</li>
+        </ol>
+        <p class="staff-note">For stolen inventory, review the item transactions and coordinate the recovery before replacing items. Avoid both restoring the same items and issuing replacements. Use a separate evidence-based decision for the sanction. For large, cross-world, or mixed damage, ask the hosting operator for a fresh backup before applying broad changes.</p>
+        <p class="staff-source"><a href="https://docs.coreprotect.net/commands/">CoreProtect commands and filters</a></p>
+      </section>
+
+      <section class="staff-section" id="locks" aria-labelledby="locks-title">
+        <header><h2 id="locks-title">Chest locks &amp; ownership</h2><span class="staff-role admin">Admin overrides</span></header>
+        <ol>
+          <li>Have the owner run <code>/cinfo</code> and click the container. Record the owner, type, position, and any protection ID shown. For a normal share, guide the owner through <code>/cmodify ExamplePlayer</code> and a right-click. Prefix the name with a minus sign to remove access.</li>
+          <li>For a disputed lock, ask an admin to confirm ownership and check CoreProtect. <code>/lwc admin find ExamplePlayer</code> locates that player’s protections. Use <code>/lwc admin view</code> with the protection ID when an inventory review is needed. Inspect only the container involved.</li>
+          <li>For an approved change, use LWC’s <code>/lwc admin forceowner</code> or <code>/lwc admin remove</code> workflow. Confirm the installed command prompt, intended owner or protection ID, and exact block first. Verify the resulting lock with <code>/cinfo</code> and a player-level access test.</li>
+        </ol>
+        <p class="staff-source"><a href="https://github.com/pop4959/LWCX/wiki/Commands#admin-access">LWC Extended admin commands</a> · <a href="players.html#chests">Player instructions</a></p>
+      </section>
+
+      <section class="staff-section" id="access" aria-labelledby="access-title">
+        <header><h2 id="access-title">Joining, whitelist &amp; staff roles</h2><span class="staff-role admin">Admin changes</span></header>
+        <p>Ask for the exact disconnect text and Minecraft username. A wrong game version, missing voice mod, active whitelist, and unlinked Discord account each need a different fix.</p>
+        <dl class="staff-commands">
+          <div><dt>Version or voice mismatch</dt><dd>Have the player launch the correct Java profile with Simple Voice Chat. Send the <a href="index.html">setup guide</a> and ask for the version and exact error if it still fails.</dd></div>
+          <div><dt><code>/minecraft:whitelist list</code><code>/minecraft:whitelist add ExamplePlayer</code><code>/minecraft:whitelist remove ExamplePlayer</code></dt><dd>When the whitelist is active, use the list to confirm the exact account. Add or remove only approved accounts and test the next join.</dd></div>
+          <div><dt>Discord link required</dt><dd>Send the player to <a href="index.html#linking">the linking walkthrough</a>. Have them use a fresh code from their own screen in the role-restricted Minecraft channel, then rejoin. If the channel or slash command is missing, check their Discord roles and the bot’s command permissions.</dd></div>
+          <div><dt><code>/lp user ExamplePlayer parent info</code><code>/lp user ExamplePlayer permission check essentials.mute</code></dt><dd>Check effective group membership and a specific permission. Repeat with the missing node. If the prefix and the effective permissions disagree, use the permission result and verify relevant world or server contexts.</dd></div>
+          <div><dt><code>/lp log recent</code><code>/lp verbose on</code><code>/lp verbose off</code></dt><dd>Review recent changes. For a persistent permission issue, enable verbose checks briefly, have the affected player reproduce it once, and turn logging off. Keep the diagnostic output in staff channels.</dd></div>
+        </dl>
+        <p>Staff ranks follow Discord role mappings for linked accounts. Verify the Discord role and linked account, allow time for sync, then have the player reconnect and recheck LuckPerms. For a role change, use the approved Discord role path and verify the result. Escalate unexpected staff access to the owner promptly. Giving operator or a permanent wildcard permission can bypass intended role controls.</p>
+        <p class="staff-source"><a href="https://docs.papermc.io/paper/reference/vanilla-data-files/">Paper whitelist documentation</a> · <a href="https://github.com/LuckPerms/wiki/blob/master/pages/Command-Usage.md">LuckPerms command reference</a> · <a href="https://github.com/EssentialsX/Website/blob/master/pages/wiki/Discord-Link.md">EssentialsX Discord linking</a></p>
+      </section>
+
+      <section class="staff-section" id="voice" aria-labelledby="voice-title">
+        <h2 id="voice-title">Voice, calls &amp; Discord relay</h2>
+        <dl class="staff-commands">
+          <div><dt>One player has no voice</dt><dd>Ask them to press <kbd>V</kbd> to check their input, output, and activation mode. Test with one nearby player, reconnect, then retest. Record whether the voice connection icon is disconnected, the microphone is muted, or only one direction is silent.</dd></div>
+          <div><dt>Calls fail to connect</dt><dd>Confirm both users are online with voice connected. Test proximity first, then <code>/call ExamplePlayer</code> and <code>/answer</code>. Use <code>/simplephonecall:call ExamplePlayer</code> if the short command sends a teleport request. End the test with <code>/hangup</code>. Record conflicting groups and exact errors.</dd></div>
+          <div><dt>Voice fails for several players</dt><dd>Send the hosting operator the time and affected clients. Check the server startup log for the voice listener, the allocated UDP port against the plugin config, and any service interruptions. Test two normal accounts after recovery.</dd></div>
+          <div><dt>Chat or death feed missing</dt><dd>Test Minecraft-to-Discord and Discord-to-Minecraft separately. Ask an admin to check bot connectivity and channel permissions. Test the primary feed and the separate death relay independently. Never paste bot tokens, webhook URLs, or private logs into a report.</dd></div>
+        </dl>
+        <p class="staff-source"><a href="https://modrepo.de/minecraft/voicechat/wiki/troubleshooting">Simple Voice Chat troubleshooting</a> · <a href="https://modrinth.com/plugin/simple-phone-call">Simple Phone Call commands</a> · <a href="https://github.com/EssentialsX/Website/blob/master/pages/wiki/Discord-Tutorial.md">EssentialsX Discord relay</a></p>
+      </section>
+
+      <section class="staff-section" id="world" aria-labelledby="world-title">
+        <header><h2 id="world-title">Regions &amp; world edits</h2><span class="staff-role admin">Admin</span></header>
+        <dl class="staff-commands">
+          <div><dt><code>/rg info</code><code>/rg info example_region</code><code>/rg list</code></dt><dd>Inspect applicable regions, members, flags, priorities, and parents in the affected world. For build denial, check overlapping regions and the player’s linked group. Verify with a regular player account because admins may bypass protections.</dd></div>
+          <div><dt><code>//wand</code><code>//size</code><code>/rg define example_region</code></dt><dd>Select two corners and verify the selection size, coordinates, and world before defining an approved region. Recheck its membership and flags before handing it over.</dd></div>
+          <div><dt><code>/rg addmember example_region ExamplePlayer</code><code>/rg removemember example_region ExamplePlayer</code></dt><dd>Change access to that region only. Use <code>/rg info example_region</code> and a regular-account test to verify the result.</dd></div>
+          <div><dt><code>//copy</code><code>//schem save example_backup</code><code>//paste -a</code><code>//undo</code></dt><dd>Save a small, verified selection before an edit. Copy and paste relative to where you stand. <code>-a</code> skips air, which is useful for placing a build. Use <code>//undo</code> promptly for your own last edit and verify the scene. Use a host backup for larger or sensitive work.</dd></div>
+          <div><dt><code>/minecraft:gamerule minecraft:pvp</code></dt><dd>Query the rule in the affected world. Check the applicable WorldGuard PvP flags as well. Compare against the server’s intended settings before changing a rule or a region.</dd></div>
+        </dl>
+        <p>The inventory audit showed a WorldEdit startup error. Check that WorldEdit and WorldGuard load and pass a small test before relying on either for production edits. Verify containers, signs, and protected builds after an edit. If a region change or paste would affect multiple builds or a large area, involve the hosting operator and take a backup first.</p>
+        <p class="staff-source"><a href="https://worldguard.enginehub.org/en/latest/regions/commands/">WorldGuard region commands</a> · <a href="https://worldedit.enginehub.org/en/latest/commands/">WorldEdit command reference</a></p>
+      </section>
+
+      <section class="staff-section" id="operations" aria-labelledby="operations-title">
+        <header><h2 id="operations-title">Lag, outages &amp; backups</h2><span class="staff-role host">Hosting operator for panel work</span></header>
+        <ol>
+          <li><strong>Scope the report.</strong> Record who is affected, the time range, and whether the game, voice, or both are affected. Snapshot <code>/tps</code> and <code>/ping</code> during the issue. TPS and MSPT describe server timing, while ping measures the connection. If only one person is affected, compare a clean client profile and connection before changing the server.</li>
+          <li><strong>For server-wide lag.</strong> Check logs for errors and recent changes. Look for active Chunky generation or mass edits. If Chunky is the cause, an admin can run <code>/chunky progress</code> and <code>/chunky pause</code>, then <code>/chunky continue</code> during a quiet period. If configured and available, <code>/spark profiler start --timeout 60</code> records a short sample while the issue is happening.</li>
+          <li><strong>For a restart or outage.</strong> The hosting operator checks panel status and captures the first meaningful error and its surrounding lines. Announce planned restarts. When the server still responds, issue <code>minecraft:save-all flush</code> from the console before a graceful stop or panel restart. After startup, check plugin errors and test a standard player login, voice, and the affected feature.</li>
+          <li><strong>For corruption or a failed update.</strong> Preserve the current state and logs before restoring. Confirm the correct instance, backup timestamp, and what the restore overwrites. Test recovery on a separate copy when possible. For a production restore, agree on the downtime and changes since the backup, take a current backup, restore via the panel, then verify worlds, inventories, locks, and permissions with a regular account.</li>
+          <li><strong>For plugin or config changes.</strong> Write down the expected behavior, save the original files and data, review version compatibility, and use a controlled restart when required. Change one related set at a time and define how to roll it back if the first test fails.</li>
+        </ol>
+        <p class="staff-source"><a href="https://docs.papermc.io/paper/profiling/">Paper profiling</a> · <a href="https://github.com/pop4959/Chunky/wiki/Commands">Chunky commands</a> · <a href="https://shockbyte.com/help/knowledgebase/articles/how-to-restore-a-server-backup">Shockbyte backup restore</a></p>
+      </section>
+
+      <section class="staff-section" id="plugins" aria-labelledby="plugins-title">
+        <h2 id="plugins-title">Plugin directory</h2>
+        <p>Use the relevant playbook first. This directory covers the installed inventory, including integrations and dependencies you’ll usually encounter through logs or configuration.</p>
+        <dl class="staff-directory">
+          <div><dt>EssentialsX · EssentialsXChat</dt><dd><a href="#moderation">Moderation</a>, chat formatting, and general player commands. <a href="https://github.com/EssentialsX/Essentials/blob/2.22.0/Essentials/src/main/resources/plugin.yml">Installed-version commands</a></dd></div>
+          <div><dt>EssentialsXDiscord · EssentialsXDiscordLink · DiscordDeathRelay</dt><dd><a href="#access">Account linking and roles</a>, <a href="#voice">chat relay and death feeds</a>. For relay issues, check the primary bridge before the extra feed.</dd></div>
+          <div><dt>CoreProtect · LWC Extended</dt><dd><a href="#grief">Audit and recover block or container changes</a>, or <a href="#locks">investigate a lock</a>. Use the appropriate tool for the type of problem.</dd></div>
+          <div><dt>LuckPerms · Vault</dt><dd><a href="#access">Diagnose role permissions with LuckPerms</a>. Vault connects plugins to permission and economy providers. Check startup provider messages when an integration fails. <a href="https://github.com/MilkBowl/Vault">Vault reference</a></dd></div>
+          <div><dt>WorldEdit · WorldGuard</dt><dd><a href="#world">Selections, schematics, builds, and protection</a>. Compare both plugins’ versions and startup errors if region tools fail.</dd></div>
+          <div><dt>GrimAC · Orebfuscator</dt><dd><a href="#cheating">Movement checks</a> and server-side ore concealment. For suspicious mining, compare behavior and CoreProtect records. For blocks that appear wrong or refresh oddly, report coordinates and test after a reconnect. <a href="https://github.com/Imprex-Development/orebfuscator">Orebfuscator reference</a></dd></div>
+          <div><dt>Simple Voice Chat · SimplePhoneCall</dt><dd><a href="#voice">Proximity voice, groups, and calls</a>. Start with the connection state in the client and a two-player test.</dd></div>
+          <div><dt>CustomDiscs · LavaPlayer</dt><dd>Use <code>/cd help</code> for the installed disc commands. If audio fails, check voice first, then test an existing record and check the provider error. LavaPlayer handles streaming. <a href="https://modrinth.com/plugin/customdiscs-svc">CustomDiscs documentation</a></dd></div>
+          <div><dt>Emotecraft · GSit</dt><dd>For emotes, check the client mod, key binding, and linked rank. For seating, check the rank and current world or region. For a stuck pose, have the player dismount or reconnect before escalating. <a href="https://docs.zigythebird.com/emotecraft/gettingstarted/using/">Emotecraft controls</a> · <a href="https://modrinth.com/plugin/gsit">GSit reference</a></dd></div>
+          <div><dt>vane core · enchantments · portals · trifles</dt><dd>Custom survival features, portals, items, and resource pack delivery. For a broken feature, record the item or portal, world, and exact behavior. Check the specific module and resource pack on a clean client. <a href="https://oddlama.github.io/vane/">vane feature guide</a></dd></div>
+          <div><dt>Scaled Ender Dragon</dt><dd>Changes dragon encounter behavior when the End is available. Confirm whether the End is enabled and check plugin startup before trying to change combat settings. <a href="https://www.spigotmc.org/resources/125233/">Plugin reference</a></dd></div>
+          <div><dt>TabTPS · Chunky · Distant Horizons Support</dt><dd><a href="#operations">Performance, chunk generation, and view-distance reports</a>. Compare server timing with a clean client profile when distant terrain behaves differently for one player. <a href="https://github.com/jpenilla/TabTPS">TabTPS reference</a> · <a href="https://modrinth.com/plugin/distant-horizons-support">Distant Horizons Support</a></dd></div>
+          <div><dt>ProtocolLib · CommandAPI</dt><dd>Dependencies used by other plugins for packets and command registration. Check which dependent plugin failed and its first startup error before changing either dependency. <a href="https://github.com/dmulloy2/ProtocolLib">ProtocolLib reference</a> · <a href="https://docs.commandapi.dev/">CommandAPI documentation</a></dd></div>
+        </dl>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
