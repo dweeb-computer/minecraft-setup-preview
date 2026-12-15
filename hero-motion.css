@@ -1,0 +1,22 @@
+/* Local experiment: use the animated collage only on the setup page. */
+.holiday-guide .hero .hero-collage.hero-motion {
+  background: center / cover no-repeat url("assets/holiday-hero-poster.webp");
+}
+.holiday-guide .hero .hero-collage.hero-motion::before { content: none; }
+.holiday-guide .hero .hero-motion-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 740px) {
+  .holiday-guide .hero .hero-collage.hero-motion {
+    height: auto;
+    min-height: 0;
+    max-height: 330px;
+    aspect-ratio: 2 / 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-guide .hero-motion-video { visibility: hidden; }
+}

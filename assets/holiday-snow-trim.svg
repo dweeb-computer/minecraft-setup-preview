@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 130" fill="#f0e7d3" preserveAspectRatio="none">
+  <defs>
+    <path id="fir" d="M-3 0v-12h-17v-5h5v-6h5v-5h-6v-5h5v-6h4v-5h-5v-5h5v-8h4v-9h6v9h4v8h5v5H7v5h4v6h5v5h-6v5h5v6h5v5H3V0z"/>
+    <linearGradient id="fir-base-opacity" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="white" stop-opacity=".92"/>
+      <stop offset=".52" stop-color="white" stop-opacity=".92"/>
+      <stop offset=".94" stop-color="white"/>
+    </linearGradient>
+    <mask id="fir-base-blend" x="0" y="0" width="1" height="1"
+          maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+      <rect width="1" height="1" fill="url(#fir-base-opacity)"/>
+    </mask>
+  </defs>
+  <g opacity=".45">
+    <use xlink:href="#fir" transform="translate(48 100) scale(.85)"/>
+    <use xlink:href="#fir" transform="translate(89 108) scale(.62)"/>
+    <use xlink:href="#fir" transform="translate(1270 91) scale(.81)"/>
+    <use xlink:href="#fir" transform="translate(1334 89) scale(1.05)"/>
+    <use xlink:href="#fir" transform="translate(1384 87) scale(.65)"/>
+    <use xlink:href="#fir" transform="translate(1102 107) scale(.6)"/>
+  </g>
+  <g>
+  <use mask="url(#fir-base-blend)" xlink:href="#fir" transform="translate(16 94) scale(1.21)"/>
+  <g id="left-christmas-ornaments" transform="translate(16 94) scale(1.21)">
+    <path fill="#db9c44" d="M-1-76h2v3h3v2H1v4h-2v-4h-3v-2h3z"/>
+    <path fill="#fff1ba" d="M-1-73h2v5h-2zm-2 1h6v2h-6z"/>
+    <path fill="none" stroke="#ae7739" stroke-width="1.5" d="M-4-48h4v2h5v2h3m-17 9h5v2h6v2h6v2h5m-24 6h5v2h7v2h7v2h7"/>
+    <path fill="#b34a49" d="M1-54h3v3H1zm-8 14h3v3h-3zm15 5h3v3H8zM-4-27h3v3h-3zm11 7h3v3H7z"/>
+    <path fill="#548a70" d="M-3-57h2v3h-2zm7 17h3v3H4zm-8 8h3v3h-3zm-8 11h3v3h-3z"/>
+    <path fill="#e5ad51" d="M-2-47h3v3h-3zm5 15h3v3H3zm-1 10h3v3H2zm10 5h3v3h-3z"/>
+    <path fill="#669aa5" d="M2-44h2v2H2zm-7 10h2v2h-2zm12 10h3v3H7z"/>
+  </g>
+  <use mask="url(#fir-base-blend)" xlink:href="#fir" transform="translate(61 100) scale(.67)"/>
+  <use mask="url(#fir-base-blend)" xlink:href="#fir" transform="translate(108 108) scale(.5)"/>
+  <use mask="url(#fir-base-blend)" xlink:href="#fir" transform="translate(1125 105) scale(.77)"/>
+  <use mask="url(#fir-base-blend)" xlink:href="#fir" transform="translate(1253 103) scale(.55)"/>
+  <use mask="url(#fir-base-blend)" xlink:href="#fir" transform="translate(1297 93) scale(1.08)"/>
+  <use mask="url(#fir-base-blend)" xlink:href="#fir" transform="translate(1361 91) scale(.82)"/>
+  <use mask="url(#fir-base-blend)" xlink:href="#fir" transform="translate(1417 92) scale(1.31)"/>
+  </g>
+  <path d="M0 78h35v6h36v7h50v5h67v4h55v-4h56v4h102v4h146v-4h87v-4h99v-4h86v4h76v4h70v5h78v-5h69v-6h36v-4h35v-4h32v3h62v-5h51v-5h64v-5h48v58H0Z"/>
+  <g transform="translate(1162 22)" opacity=".92">
+    <path fill="#624532" d="M10 51H0v-5h-5v-9h4v6h5v-7h4v12h6zm34-2h6V38h4v4h5v-7h4v10h-6v3h-4v5h-9z"/>
+    <path d="M14 18h29v23h5v30H8V41h6z"/>
+    <path fill="#c0d8c9" d="M37 19h6v20h-6zm4 24h7v22h-7zM15 41h22v4H15z"/>
+    <path fill="#18261e" d="M16 24h4v5h-4zm13 0h4v5h-4zm-6 24h4v4h-4zm0 10h4v4h-4z"/>
+    <path fill="#fb9131" d="M9 30h16v4H9z"/>
+    <path fill="#e5402d" d="M12 36h33v6H12zm21 4h7v15h-7zm-17-26V8h6V3h24v5h5v8h-6v-5h-5v5z"/>
+    <path d="M11 14h34v6H11zm34 1h9v9h-9z"/>
+  </g>
+</svg>

@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="styles.css?v=15">
   <script src="discord-links.js" defer></script>
   <script src="linking-viewer.js" defer></script>
+  <link rel="stylesheet" href="hero-motion.css">
+  <script src="hero-motion.js" defer></script>
+  <link rel="stylesheet" href="holiday-trim.css">
 </head>
 <body class="holiday-guide">
   <a class="skip-link" href="#packs">Skip to setup</a>
@@ -30,7 +33,7 @@
   <main>
     <section class="hero" aria-labelledby="title">
         <div class="shell hero-inner">
-        <h1 id="title">Christmas <em>Minecwaft!</em></h1>
+        <h1 id="title"><span class="christmas-script">Christmas<span class="christmas-star" aria-hidden="true">&#10022;</span></span> <span class="christmas-pixel">Minecwaft!</span></h1>
         <p class="hero-copy">Grab the pack for the launcher you already use, or set up Fabric yourself.</p>
         <div class="hero-actions">
           <a class="primary-button" href="#packs">Import a pack <span aria-hidden="true">↓</span></a>
@@ -42,9 +45,10 @@
           <li>Discord access</li>
         </ul>
       </div>
-    <div class="hero-collage" aria-hidden="true">
-        <img class="hero-art" src="assets/holiday-community-v2.jpg" width="1536" height="864" alt="" fetchpriority="high">
+      <div class="hero-collage hero-motion" aria-hidden="true">
+        <video class="hero-motion-video" poster="assets/holiday-hero-poster.webp" width="1280" height="640" preload="none" muted loop playsinline disablepictureinpicture tabindex="-1"></video>
       </div>
+      <div class="hero-snowline" aria-hidden="true"></div>
     </section>
 
     <section class="shell packs" id="packs" aria-labelledby="packs-title">

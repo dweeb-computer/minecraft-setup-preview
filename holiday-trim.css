@@ -1,0 +1,69 @@
+@font-face {
+  font-family: "Yellowtail";
+  src: url("assets/yellowtail.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("assets/press-start-2p.woff2") format("woff2");
+  font-display: swap;
+}
+.holiday-guide .site-header .brand-mark i {
+  width: 31px;
+  height: 32px;
+  clip-path: none;
+  background: center / contain no-repeat url("assets/christmas-grass-block.svg");
+}
+.holiday-guide .hero h1 {
+  margin-bottom: .35em;
+  line-height: 1.06;
+  letter-spacing: normal;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+.holiday-guide .hero .christmas-script {
+  display: block;
+  color: #ffda91;
+  font: 400 clamp(3.2rem, 5.6vw, 5.65rem)/.92 "Yellowtail", "Segoe Script", cursive;
+  text-shadow: 0 2px #88502b, 0 4px 10px #071e17;
+  white-space: nowrap;
+}
+.holiday-guide .hero .christmas-star {
+  display: inline-block;
+  margin-left: .18em;
+  vertical-align: .45em;
+  color: #ffe6a7;
+  font: 400 .42em/1 system-ui, sans-serif;
+  text-shadow: 0 0 .7em #e6a94a8c;
+}
+.holiday-guide .hero .christmas-pixel {
+  display: block;
+  margin-top: .36em;
+  color: #fff7e4;
+  font: 400 clamp(1.3rem, 3vw, 2.9rem)/1.19 "Press Start 2P", ui-monospace, monospace;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 3px #c7b898, 0 6px #071e17;
+}
+/* Use the reference treeline with the local preview's parchment color. */
+.holiday-guide .hero-snowline {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 -1px;
+  height: min(9.02vw, 200px);
+  background: url("assets/holiday-snow-trim.svg") bottom center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 740px) {
+  .holiday-guide .hero-snowline {
+    width: 214%;
+    left: -88%;
+    height: 19.3vw;
+  }
+}
+@media (max-width: 740px) {
+  .holiday-guide .site-header .brand-mark i { width: 28px; height: 29px; }
+  .holiday-guide .hero .christmas-script {font-size: clamp(2.95rem, 10vw, 4.45rem);}
+  .holiday-guide .hero .christmas-pixel {font-size: clamp(1.18rem, 6.05vw, 2.4rem);}
+}
