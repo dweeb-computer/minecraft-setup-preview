@@ -4,7 +4,7 @@
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const formats = [
-    ['video/webm', 'assets/holiday-hero.webm'],
+    ['video/webm; codecs="av01.0.05M.08"', 'assets/holiday-hero.webm'],
     ['video/mp4', 'assets/holiday-hero.mp4'],
   ];
   let selected = -1;
