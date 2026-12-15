@@ -373,6 +373,58 @@ p code, p kbd { padding: .1em .28em; border-radius: .22rem; background: #31384d;
 .linking-full-size span { display: block; padding: .42rem .65rem; font-size: .76rem; font-weight: 700; }
 .linking-full-size:hover span { text-decoration: underline; text-underline-offset: .2rem; }
 
+
+html:has(.linking-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.linking-viewer {
+  width: min(80rem, calc(100% - 1rem));
+  max-width: calc(100% - 1rem);
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+}
+.linking-viewer[open] { display: flex; flex-direction: column; }
+.linking-viewer::backdrop { background: rgb(5 7 13 / 88%); }
+.linking-viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .55rem .75rem;
+  border-bottom: 1px solid var(--border);
+}
+.linking-viewer-toolbar h2 { margin: 0; font-size: 1rem; }
+.linking-viewer-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
+.linking-viewer-controls button {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+  background: var(--deep);
+  color: var(--text);
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.linking-viewer-controls button:hover,
+.linking-viewer-controls button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.linking-viewer button:focus-visible,
+.linking-viewer-image:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+.linking-viewer-image { overflow: auto; min-height: 0; background: var(--deep); }
+.linking-viewer-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72dvh;
+  object-fit: contain;
+}
+.linking-viewer-image.is-zoomed img { width: 1954px; max-width: none; max-height: none; }
+
 .after-joining { margin-block: 1.1rem 3.3rem; }
 .voice-tip {
   display: flex;
@@ -576,4 +628,505 @@ footer { border-top: 1px solid var(--border); background: var(--deep); }
 
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
+}
+
+
+/* Christmas field guide. Scope the paper palette to public reading areas;
+   the handbook and the dark screenshot viewer retain their own tokens. */
+.holiday-guide {
+  --pine: #123d31;
+  --berry: #96253a;
+  --paper: #fcf7e9;
+  --body-ink: #1b352d;
+  --rule: #ccc9b6;
+  --cyan: #ffda91;
+  --muted: #e0e8de;
+  --deep: #0d3027;
+  --display: Georgia, "Times New Roman", serif;
+  color-scheme: light;
+  background: var(--paper);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.holiday-guide .shell {width: min(1120px, 90%);}
+.holiday-guide .site-header {background: var(--pine); border-bottom: 1px solid #ffffff38;}
+.holiday-guide .site-header::before {
+  height: 5px;
+  background: repeating-linear-gradient(120deg, #a52d40 0 12px, var(--paper) 12px 17px, #a52d40 17px 20px, var(--paper) 20px 25px);
+}
+.holiday-guide .brand-name {font: 900 .94rem/1 system-ui,sans-serif; letter-spacing: -.02em;}
+.holiday-guide .brand-mark {background: transparent; border: 0;}
+.holiday-guide .brand-mark i {width: 29px; height: 32px;}
+.holiday-guide .header-inner {min-height: 62px;}
+.holiday-guide .site-header nav {flex-wrap: wrap; justify-content: flex-end;}
+.holiday-guide .minecraft-button,
+.holiday-guide .player-jumps a {
+  color: var(--paper); background: none; padding: .3rem 0; border: 0; font-size: .91rem;
+}
+.holiday-guide .player-jumps a,
+.holiday-guide .minecraft-button:hover,
+.holiday-guide .site-header nav a:hover {text-decoration: underline; text-underline-offset: .25em; color: var(--cyan);}
+.holiday-guide :is(.hero,.player-hero) {
+  min-height: 0; background: var(--pine); border: none;
+  grid-template-columns: 47% 49%; justify-content: space-between;
+  padding: clamp(2rem,3.6vw,3.3rem) max(5%, calc(50% - 560px));
+}
+.holiday-guide :is(.hero,.player-hero)::after,
+.holiday-guide .hero-collage::before {content:none;}
+.holiday-guide :is(.hero-inner,.player-hero-inner) {
+  width:100%; padding:0; margin:0; grid-area: 1 / 1;
+}
+.holiday-guide .hero-collage {
+  position: relative; inset:auto; z-index:0; width:100%; height:auto; container-type: normal;
+  transform: rotate(1.6deg); border: 7px solid var(--paper);
+  box-shadow: 0 6px 12px #031f1b66;
+}
+.holiday-guide .hero-collage .hero-art {display:block; width:100%; height:auto; max-height:none; border:0;}
+.holiday-guide h1 {
+  font: bold clamp(2.7rem,5.1vw,4.45rem)/.99 var(--display);
+  color:var(--paper); letter-spacing:-.045em;
+}
+.holiday-guide h1 em {font-style:italic; margin-top:0;}
+.holiday-guide :is(.hero-copy,.player-hero p) {max-width:45ch; font-size:1.04rem; margin:1rem 0 1.2rem;}
+.holiday-guide .primary-button {
+  background:#b52e42; border:1px solid #ee8b85; color:white;
+  box-shadow:0 3px 0 #720e23; border-radius:2px; font-weight:700; gap:.6rem;
+}
+.holiday-guide .primary-button:hover {background:#982237;}
+.holiday-guide .requirements {margin-top:1.25rem; gap:0 .65rem;}
+.holiday-guide .requirements li {background:none; padding:0; border:0; font-size:.84rem; font-weight:500;}
+.holiday-guide .requirements li + li::before {content:"•"; margin-right:.65rem; color:var(--cyan);}
+.holiday-guide .player-jumps {gap:.25rem 1.1rem;}
+.holiday-guide .player-hero .address-panel {background:none; border:none; padding:0; box-shadow:none;}
+
+/* Use the same ink, rules and heading scale on both sides of the guide. */
+.holiday-guide main > .shell {
+  --text: var(--body-ink);
+  --muted: #42564e;
+  --border: var(--rule);
+  --panel: var(--paper);
+  --green: #155c45;
+  --gold: #854012;
+  --cyan: var(--berry);
+  --lavender: var(--berry);
+  color:var(--text);
+}
+.holiday-guide main > .shell a:not(.address-panel,.linking-full-size) {
+  color:var(--berry); font-weight:650; text-decoration: underline;
+  text-decoration-thickness:1px; text-underline-offset:.23em;
+}
+.holiday-guide main > .shell a:not(.address-panel,.linking-full-size):hover {color:var(--pine); text-decoration-thickness:2px;}
+.holiday-guide :is(.pack-downloads,.pack-downloads:hover) {border:none; padding:0; background:none; font-size:.96rem;}
+.holiday-guide .section-heading h2 {font-size:clamp(1.85rem,3vw,2.5rem); letter-spacing:-.035em; font-weight:bold; color:var(--pine);}
+.holiday-guide .pack-heading {align-items:baseline; flex-wrap:wrap;}
+.holiday-guide .pack-heading > div {flex:1 1 32rem;}
+.holiday-guide .pack-heading p {max-width:72ch;}
+.holiday-guide .pack-grid {display:block; border-top:2px solid var(--pine);}
+.holiday-guide .pack {
+  display:grid; grid-template-columns: 30% 1fr auto; align-items:center;
+  gap:.2rem 1rem; padding:1rem 0; border:0; border-bottom:1px solid var(--rule);
+  background:none; border-radius:0;
+}
+.holiday-guide .pack-title {margin:0; grid-row:span 2;}
+.holiday-guide .pack-title h3 {font-size:1.1rem;}
+.holiday-guide .archive-icon {color:var(--green); background:none; border:none; width:20px;}
+.holiday-guide .pack code {color:var(--muted); font-size:.84rem; grid-column:2; grid-row:2;}
+.holiday-guide .pack p {margin:0; font-size:.96rem; grid-area:1 / 2;}
+.holiday-guide .pack p strong {font-weight:600; color:var(--text);}
+.holiday-guide .launcher-download {margin:0; font-size:.9rem; grid-area:1 / 3 / 3;}
+.holiday-guide .pack-next {font-size:.97rem; margin-top:1.15rem;}
+
+.holiday-guide :is(.step,.linking-step,.player-card) {
+  background:none; border:none; border-radius:0; padding:0; overflow:visible;
+}
+.holiday-guide :is(.steps,.linking-steps,.player-grid) {gap:1.45rem 2.5rem;}
+.holiday-guide .step-visual {
+  --text:white; --muted:#ebe8da; --cyan:#ffda91; --green:#b6ef7c; --lavender:#e0c7ff;
+  background-color:#e9e6d5;
+  background-image:linear-gradient(#113d3108 1px,transparent 1px),linear-gradient(90deg,#113d3108 1px,transparent 1px);
+  border:0; min-height:118px; color:var(--text);
+}
+.holiday-guide .step-visual a:focus-visible {outline-color:var(--pine);}
+.holiday-guide .step-body {padding:1rem 0 0;}
+.holiday-guide .step-body .step-note {font-size:.9rem; color:var(--berry);}
+.holiday-guide .step-actions a {font-size:.94rem;}
+.holiday-guide :is(.step-number,.linking-number) {
+  background:none; border:0; color:var(--berry); font:bold 1.35rem/1 var(--display); width:auto; height:auto;
+}
+.holiday-guide .linking-minecraft {justify-content:start;}
+.holiday-guide .linking-image {border-radius:2px; border:0;}
+.holiday-guide .linking-full-size {color:#ffda91;}
+.holiday-guide .linking-full-size span {font-size:.9rem;}
+.holiday-guide :is(.linking-step p,.step-body p,.voice-tip p) {font-size:.98rem;}
+.holiday-guide :is(p code,p kbd,.command-demo,.voice-tip) {background:#edead8; border:none; border-radius:2px;}
+.holiday-guide .voice-tip {border-left:4px solid var(--pine);}
+.holiday-guide .voice-keys kbd {background:var(--pine); color:white;}
+.holiday-guide .player-card {border-top:2px solid var(--pine); padding-block:1.15rem; --player-accent:var(--pine);}
+.holiday-guide .player-icon {border:none; background:none; width:auto;}
+.holiday-guide .player-card-header :is(h2,h3) {letter-spacing:-.025em;}
+.holiday-guide :is(.player-card-header p,.plugin-docs,.command-demo,.command-list > div) {font-size:.94rem;}
+.holiday-guide .command-list dt :is(code,kbd) {padding-inline:0; background:none;}
+.holiday-guide .linking-viewer {color-scheme:dark;}
+.holiday-guide button:focus-visible {outline:2px solid #ffda91; outline-offset:2px;}
+
+@media (max-width:960px) {
+  .holiday-guide .steps {grid-template-columns:1fr;}
+  .holiday-guide .step {display:grid; grid-template-columns: minmax(220px, 36%) 1fr; gap:1.25rem;}
+  .holiday-guide .step-body {padding:0;}
+  .holiday-guide .pack {grid-template-columns: 1fr auto;}
+  .holiday-guide .pack-title {grid-row:auto;}
+  .holiday-guide .pack p {grid-area:2 / 1 / auto / -1;}
+  .holiday-guide .pack code {grid-area:3 / 1 / auto / -1;}
+  .holiday-guide .launcher-download {grid-area:1 / 2;}
+}
+@media (max-width:740px) {
+  .holiday-guide :is(.hero,.player-hero) {grid-template-columns:100%; padding-block:1.6rem 2rem; gap:1.55rem;}
+  .holiday-guide .hero-collage {max-width:400px; margin:auto; border-width:5px;}
+  .holiday-guide h1 {font-size:clamp(2.55rem,11.5vw,3.5rem);}
+  .holiday-guide :is(.hero-copy,.player-hero p) {font-size:1rem; margin-block:.8rem 1rem;}
+  .holiday-guide .requirements {font-size:.8rem; gap:.15rem .4rem; margin-top:1rem;}
+  .holiday-guide .requirements li + li::before {margin-right:.4rem;}
+  .holiday-guide .header-inner {flex-wrap:wrap; gap:.3rem 1rem; padding-block:.75rem;}
+  .holiday-guide .site-header nav {justify-content:start; gap:.25rem 1rem; font-size:.85rem;}
+  .holiday-guide .site-header .minecraft-button {padding:0; font-size:inherit;}
+  .holiday-guide .brand-name {display:block;}
+  .holiday-guide .brand small {display:none;}
+}
+@media (max-width:590px) {
+  .holiday-guide .step {display:flex; gap:.9rem;}
+  .holiday-guide .pack {grid-template-columns:1fr; gap:.4rem;}
+  .holiday-guide .launcher-download {grid-area:4 / 1; justify-self:start;}
+  .holiday-guide .hero-actions {gap:1rem;}
+  .holiday-guide .requirements li {font-size:.77rem;}
+}
+
+
+
+/* Keep both secondary routes together when the three actions no longer fit. */
+@media (max-width:1220px) {
+  .holiday-guide .hero-actions {
+    display:grid;
+    grid-template-columns:max-content max-content;
+    justify-content:start;
+    gap:.75rem 1rem;
+  }
+  .holiday-guide .primary-button {grid-column:1 / -1; justify-self:start;}
+}
+
+
+
+/* Review pass 2: a bigger postcard, a dedicated pack section, and clear Discord actions. */
+.holiday-guide {
+  --pine:#0b3027;
+  --deep:#08251f;
+  --paper:#f0e7d3;
+  --rule:#c3baa1;
+  --berry:#90243b;
+  --postcard:#fff7e5;
+  --discord-fill:#40214b;
+  --discord-hover:#542e62;
+  --discord-text:#fff7fc;
+}
+.holiday-guide :is(.hero,.player-hero) {
+  grid-template-columns:minmax(0,39%) minmax(0,58%);
+  padding-block:clamp(1.8rem,3vw,3rem);
+  padding-left:max(5%, calc(50% - 560px));
+  padding-right:max(4%, calc(50% - 610px));
+}
+.holiday-guide .hero-collage {
+  transform:rotate(1deg);
+  border-color:var(--postcard);
+  border-width:6px;
+}
+.holiday-guide .requirements {color:#e8dfcd;}
+.holiday-guide .hero-actions .primary-button {
+  min-height:46px;
+  color:#fff;
+  background:#ab2941;
+  border-color:#d16a75;
+}
+.holiday-guide .hero-actions .primary-button:hover {background:#8c2036;}
+
+.holiday-guide .packs {
+  margin-block:clamp(1.25rem,3vw,2.5rem) 0;
+  padding:clamp(1.05rem,3vw,2rem);
+  --panel:#fcf3e0;
+  background:var(--panel);
+  border:1px solid #aa9e7e;
+  border-top:5px solid var(--berry);
+}
+.holiday-guide .packs .pack-heading {
+  align-items:start;
+  gap:1rem 1.5rem;
+  padding-bottom:.2rem;
+}
+.holiday-guide .packs .pack-heading > div {flex-basis:25rem;}
+.holiday-guide .packs .section-heading h2 {
+  font-size:clamp(2.1rem,4.3vw,3.3rem);
+  line-height:1;
+}
+.holiday-guide .packs .pack-grid {border-top:2px solid var(--pine);}
+.holiday-guide .packs .pack-title h3 {font-size:1.14rem;}
+.holiday-guide .packs .pack code {color:#5b5244;}
+
+.holiday-guide :is(.site-header, .player-hero, .discord-fallback) a.discord-action,
+.holiday-guide main > .shell a.discord-action:not(.address-panel),
+.holiday-guide main > .packs a.pack-quick-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45em;
+  min-height:40px;
+  max-width:100%;
+  padding:.46em .76em;
+  border:1px solid #8d689b;
+  border-radius:2px;
+  background:var(--discord-fill);
+  color:var(--discord-text);
+  font-size:.9rem;
+  font-weight:700;
+  text-align:start;
+  text-decoration:none;
+  white-space:normal;
+}
+.holiday-guide :is(.site-header,.player-hero,.discord-fallback) a.discord-action:hover,
+.holiday-guide main > .shell a.discord-action:not(.address-panel):hover,
+.holiday-guide main > .packs a.pack-quick-link:hover  {
+  color:var(--discord-text);
+  background:var(--discord-hover);
+  text-decoration:underline;
+  text-underline-offset:.23em;
+}
+.holiday-guide main > .packs a.pack-quick-link {
+  border-color:#7b2134;
+  background:var(--berry);
+  font-size:.98rem;
+  padding:.58em .85em;
+}
+.holiday-guide main > .packs a.pack-quick-link:hover {background:#702136;}
+.holiday-guide main > .shell a:focus-visible {outline-color:var(--pine);}
+.holiday-guide main > .shell a.address-panel.discord-action {
+  border-color:#957da4;
+  background:var(--discord-fill);
+}
+.holiday-guide main > .shell a.address-panel.discord-action:hover {background:var(--discord-hover);}
+.holiday-guide .player-hero a.address-panel.discord-action {
+  display:block;
+  width:max-content;
+  padding:.5rem .75rem;
+  color:var(--discord-text);
+}
+.holiday-guide a.address-panel.discord-action strong {text-decoration:underline; text-underline-offset:.2em;}
+
+@media (max-width:740px) {
+  .holiday-guide :is(.hero,.player-hero) {
+    grid-template-columns:100%;
+    padding-inline:5%;
+    padding-block:1.5rem 1.8rem;
+    gap:1.4rem;
+  }
+  .holiday-guide .hero-collage {max-width:540px; border-width:5px;}
+  .holiday-guide .site-header a.discord-action {min-height:34px; font-size:.82rem;}
+  .holiday-guide .packs .pack-heading > div {flex-basis:100%;}
+}
+
+
+
+/* Match the narrower masthead column even on wide screens. */
+.holiday-guide .hero-actions {
+  display:grid;
+  grid-template-columns:max-content max-content;
+  justify-content:start;
+  gap:.75rem 1rem;
+}
+.holiday-guide .primary-button {grid-column:1 / -1; justify-self:start;}
+.holiday-guide main > .packs {--panel:#fcf3e0;}
+.holiday-guide main > .packs a.pack-quick-link.discord-action {
+  border-color:#7b2134;
+  background:var(--berry);
+  font-size:.98rem;
+  padding:.58em .85em;
+}
+.holiday-guide main > .packs a.pack-quick-link.discord-action:hover {background:#702136;}
+
+
+
+/* Christmas masthead: evergreen fades into the full-bleed community collage. */
+.holiday-guide .site-header {position:relative;}
+.holiday-guide .site-header::after {
+  position:absolute;
+  inset:4px 0 auto;
+  display:block;
+  height:16px;
+  pointer-events:none;
+  content:"";
+  background: left top / 150px 16px repeat-x url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='16' viewBox='0 0 150 16'%3E%3Cpath d='M0 0 Q15 6 30 0 Q45 6 60 0 Q75 6 90 0 Q105 6 120 0 Q135 6 150 0' fill='none' stroke='%23577e64' stroke-width='1.2'/%3E%3Cpath d='M15 3v2m30-2v2m30-2v2m30-2v2m30-2v2' stroke='%23729779' stroke-width='2.4'/%3E%3Cg opacity='.3'%3E%3Cellipse cx='15' cy='9' rx='6' ry='5' fill='%23ff5f64'/%3E%3Cellipse cx='45' cy='9' rx='6' ry='5' fill='%23ffd071'/%3E%3Cellipse cx='75' cy='9' rx='6' ry='5' fill='%2357d7f2'/%3E%3Cellipse cx='105' cy='9' rx='6' ry='5' fill='%2375e38d'/%3E%3Cellipse cx='135' cy='9' rx='6' ry='5' fill='%23ff91b4'/%3E%3C/g%3E%3Cellipse cx='15' cy='8.5' rx='2.9' ry='3.7' fill='%23ff7778'/%3E%3Cellipse cx='45' cy='8.5' rx='2.9' ry='3.7' fill='%23ffe494'/%3E%3Cellipse cx='75' cy='8.5' rx='2.9' ry='3.7' fill='%238ee7ff'/%3E%3Cellipse cx='105' cy='8.5' rx='2.9' ry='3.7' fill='%239aefa7'/%3E%3Cellipse cx='135' cy='8.5' rx='2.9' ry='3.7' fill='%23ffb0cd'/%3E%3Cpath d='M14 8h.5m29.5 0h.5m29.5 0h.5m29.5 0h.5m29.5 0h.5' stroke='%23fff' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");
+}
+.holiday-guide .header-inner {min-height:68px; padding-top:4px;}
+.holiday-guide :is(.hero,.player-hero) {
+  min-height:clamp(445px,37vw,565px);
+  padding:clamp(2rem,4.1vw,3.8rem) max(5%,calc(50% - 560px));
+  grid-template-columns:minmax(0,43%) auto;
+}
+.holiday-guide :is(.hero,.player-hero) .hero-collage {
+  position:absolute;
+  z-index:-2;
+  inset:0 0 0 auto;
+  width:clamp(70.5%,calc(clamp(445px,37vw,565px) * 1.77778),74.5%);
+  height:100%;
+  max-width:none;
+  border:0;
+  margin:0;
+  transform:none;
+  box-shadow:none;
+}
+.holiday-guide :is(.hero,.player-hero) .hero-art {
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:cover;
+  object-position:center 48%;
+}
+.holiday-guide :is(.hero,.player-hero)::after {
+  content:"";
+  display:block;
+  background:
+    linear-gradient(90deg, var(--pine) 23%, #0b3027f5 31%, #0b3027d6 38%, #0b302759 48%, transparent 62%),
+    linear-gradient(0deg,#07251f80,transparent 24%);
+}
+@media (max-width:740px) {
+  .holiday-guide .header-inner {padding-top:.9rem;}
+  .holiday-guide :is(.hero,.player-hero) {
+    min-height:0;
+    grid-template-columns:100%;
+    padding:1.45rem 0 0;
+    gap:.45rem;
+  }
+  .holiday-guide :is(.hero,.player-hero)::after {content:none;}
+  .holiday-guide :is(.hero-inner,.player-hero-inner) {width:90%; margin-inline:auto;}
+  .holiday-guide :is(.hero,.player-hero) .hero-collage {
+    position:relative;
+    z-index:0;
+    inset:auto;
+    width:100%;
+    height:clamp(183px,56.25vw,380px);
+    mask-image:linear-gradient(180deg,transparent,#000 26px);
+  }
+  .holiday-guide :is(.hero,.player-hero) .hero-art {object-position:center;}
+}
+
+
+
+/* Match the current public site's stitched collage and framing; use this preview's pine tint. */
+@media (min-width:741px) {
+  .holiday-guide .hero {min-height:clamp(450px,39vw,595px);}
+  .holiday-guide :is(.hero,.player-hero) .hero-collage {
+    width:73%;
+    container-type:size;
+  }
+  .holiday-guide :is(.hero,.player-hero) .hero-collage::before {content:"";}
+  .holiday-guide :is(.hero,.player-hero) .hero-art {display:none;}
+  .holiday-guide :is(.hero,.player-hero)::after {
+    background:
+      linear-gradient(90deg,var(--pine) 24%,#0b3027e6 34%,#0b302738 57%,transparent 74%),
+      linear-gradient(0deg,#0b302770,transparent 34%);
+  }
+}
+@media (max-width:740px) {
+  .holiday-guide :is(.hero,.player-hero) .hero-collage {
+    height:auto;
+    mask-image:none;
+  }
+  .holiday-guide :is(.hero,.player-hero) .hero-art {
+    height:auto;
+    max-height:330px;
+    object-position:center 47%;
+  }
+  .holiday-guide .player-hero .hero-art {max-height:250px; object-position:center 51%;}
+}
+
+/* The live Discord button shape in Christmas colors. */
+.holiday-guide a.discord-action,
+.holiday-guide a.minecraft-button,
+.holiday-guide .hero-actions a.primary-button {
+  border-radius:.45rem;
+}
+.holiday-guide .site-header a.minecraft-button.discord-action,
+.holiday-guide .discord-fallback a.minecraft-button {
+  min-height:40px;
+  padding:.55rem .7rem;
+  border:1px solid #b48f86;
+  background:rgb(175 100 119 / 27%);
+  color:#fff0de;
+  font-size:.85rem;
+  font-weight:750;
+  text-decoration:none;
+}
+.holiday-guide .site-header a.minecraft-button.discord-action:hover,
+.holiday-guide .discord-fallback a.minecraft-button:hover {
+  background:rgb(175 100 119 / 43%);
+  color:#fff0de;
+}
+.holiday-guide .site-header a.minecraft-button.discord-action span[aria-hidden] {
+  white-space:nowrap;
+}
+.holiday-guide .hero-actions a.primary-button {
+  background:rgb(169 38 62 / 86%);
+  border-color:#db9c9e;
+  box-shadow:none;
+}
+.holiday-guide .hero-actions a.primary-button:hover {
+  background:rgb(151 31 58 / 97%);
+}
+.holiday-guide main > .packs a.pack-quick-link.discord-action,
+.holiday-guide main > .shell a.address-panel.discord-action {
+  background:rgb(119 38 64 / 12%);
+  border-color:#ab7484;
+  color:#62172c;
+}
+.holiday-guide main > .packs a.pack-quick-link.discord-action:hover,
+.holiday-guide main > .shell a.address-panel.discord-action:hover {
+  background:rgb(119 38 64 / 20%);
+  color:#591226;
+}
+.holiday-guide main > .shell a.address-panel.discord-action :is(.address-label,strong,span[aria-hidden]) {
+  color:inherit;
+}
+.holiday-guide .player-hero a.address-panel.discord-action {
+  background:rgb(175 100 119 / 27%);
+  border:1px solid #b48f86;
+  color:#fff0de;
+}
+.holiday-guide .player-hero a.address-panel.discord-action:hover {
+  background:rgb(175 100 119 / 43%);
+}
+.holiday-guide .player-hero a.address-panel.discord-action :is(.address-label,strong,span[aria-hidden]) {
+  color:inherit;
+}
+@media (max-width:480px) {
+  .holiday-guide .site-header a.minecraft-button.discord-action {
+    min-height:36px;
+    padding:.4rem .57rem;
+    font-size:.79rem;
+  }
+}
+
+
+.holiday-guide .site-header a.minecraft-button.discord-action,
+.holiday-guide .discord-fallback a.minecraft-button,
+.holiday-guide .hero-actions a.primary-button,
+.holiday-guide main > .packs a.pack-quick-link.discord-action,
+.holiday-guide main > .shell a.address-panel.discord-action,
+.holiday-guide .player-hero a.address-panel.discord-action {border-radius:.45rem;}
+/* The hero offers two setup paths; pack downloads are linked in the pack section. */
+.holiday-guide .hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.65rem 1.15rem;
+}
+.holiday-guide .hero-actions .manual-link {
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  gap:.3em;
 }

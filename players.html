@@ -2,16 +2,192 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
-  <meta http-equiv="refresh" content="0; url=https://xqcupdates.org/players">
-  <title>xQcUpdates Minecraft has moved</title>
-  <script src="redirect.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how to lock chests, teleport, set a home, start a voice call, and use the xQcUpdates Minecraft server’s player tools.">
+  <meta name="theme-color" content="#123d31">
+  <title>Player Guide · xQcUpdates Minecraft</title>
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script src="discord-links.js" defer></script>
 </head>
-<body>
-  <main>
-    <h1>xQcUpdates Minecraft has moved</h1>
-    <p><a id="new-location" href="https://xqcupdates.org/players">Continue to xqcupdates.org</a></p>
+<body class="holiday-guide">
+  <a class="skip-link" href="#player-tools">Skip to player tools</a>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="xQcUpdates Minecraft home">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span class="brand-name">XQC <strong>UPDATES</strong><small>Minecraft server</small></span>
+      </a>
+      <nav aria-label="Guide navigation">
+        <a href="index.html#packs">Setup</a>
+        <a href="players.html" aria-current="page">Players</a>
+        <a class="minecraft-button discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445">Open #minecraft <span aria-hidden="true">&#127757;&nbsp;↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="player-tools">
+    <section class="player-hero" aria-labelledby="player-title">
+        <div class="shell player-hero-inner">
+        <h1 id="player-title">Player guide</h1>
+        <p>The commands you’ll actually use: lock a chest, get back home, or call a friend across the map.</p>
+        <nav class="player-jumps" aria-label="Player topics">
+          <a href="#chests">Chest locks</a>
+          <a href="#travel">Teleport &amp; homes</a>
+          <a href="#calls">Phone calls</a>
+          <a href="#voice">Proximity voice</a>
+          <a href="#extras">Chat, records &amp; more</a>
+        </nav>
+        <a class="address-panel discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445/1581470326745735228">
+          <span class="address-label">Server address</span>
+          <strong>View in #minecraft🌍 <span aria-hidden="true">↗</span></strong>
+        </a>
+      </div>
+    <div class="hero-collage" aria-hidden="true">
+        <img class="hero-art" src="assets/holiday-community-v2.jpg" width="1536" height="864" alt="" fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="shell player-content">
+      <div class="player-grid">
+        <section class="player-card player-storage" id="chests" aria-labelledby="chest-title">
+          <header class="player-card-header">
+            <span class="player-icon" aria-hidden="true">🔒</span>
+            <div><h2 id="chest-title">Lock and share chests</h2><p>LWC Extended</p></div>
+          </header>
+          <div class="command-demo">
+            <code>/cprivate</code><span aria-hidden="true">→</span><strong>Right-click your chest</strong>
+          </div>
+          <p>Type the command in chat, then right-click the chest. Not sure who locked it? Use <code>/cinfo</code> before you click.</p>
+          <dl class="command-list">
+            <div><dt><code>/cprivate</code></dt><dd>Lock a chest for yourself.</dd></div>
+            <div><dt><code>/cmodify Felix</code></dt><dd>Give Felix access to your locked chest.</dd></div>
+            <div><dt><code>/cmodify -Felix</code></dt><dd>Take back Felix’s access.</dd></div>
+            <div><dt><code>/cremove</code></dt><dd>Remove your lock and let others open the chest.</dd></div>
+          </dl>
+          <a class="plugin-docs" href="https://github.com/pop4959/LWCX/wiki/Getting-Started">LWC Extended guide <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class="player-card player-travel" id="travel" aria-labelledby="travel-title">
+          <header class="player-card-header">
+            <span class="player-icon" aria-hidden="true">🧭</span>
+            <div><h2 id="travel-title">Teleport and set a home</h2><p>EssentialsX</p></div>
+          </header>
+          <div class="command-demo">
+            <span>You <code>/tpa Felix</code></span><span aria-hidden="true">→</span><span>Felix <code>/tpaccept</code></span>
+          </div>
+          <p>Replace Felix with your friend’s Minecraft username. You won’t move until they accept.</p>
+          <dl class="command-list">
+            <div><dt><code>/tpahere Felix</code></dt><dd>Ask Felix to come to you instead.</dd></div>
+            <div><dt><code>/tpacancel</code></dt><dd>Cancel a request you sent.</dd></div>
+            <div><dt><code>/sethome</code> <code>/home</code></dt><dd>Save your current spot with <code>/sethome</code>, then return with <code>/home</code>.</dd></div>
+            <div><dt><code>/back</code></dt><dd>Return to where you were before your last teleport.</dd></div>
+          </dl>
+        </section>
+
+        <section class="player-card player-calls" id="calls" aria-labelledby="call-title">
+          <header class="player-card-header">
+            <span class="player-icon" aria-hidden="true">☎</span>
+            <div><h2 id="call-title">Call another player</h2><p>Simple Phone Call</p></div>
+          </header>
+          <div class="command-demo">
+            <span>You <code>/call Felix</code></span><span aria-hidden="true">→</span><span>Felix <code>/answer</code></span>
+          </div>
+          <p>You both need to be online with Simple Voice Chat connected. Once your friend picks up, you can talk even if they’re all the way across the map.</p>
+          <dl class="command-list">
+            <div><dt><code>/simplephonecall:call Felix</code></dt><dd>Use the full command if <code>/call</code> sends a teleport request.</dd></div>
+            <div><dt><code>/answer</code> <code>/decline</code></dt><dd>Pick up or turn down an incoming call.</dd></div>
+            <div><dt><code>/hangup</code></dt><dd>Leave the call.</dd></div>
+          </dl>
+          <a class="plugin-docs" href="https://modrinth.com/plugin/simple-phone-call">Simple Phone Call guide <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class="player-card player-voice" id="voice" aria-labelledby="proximity-title">
+          <header class="player-card-header">
+            <span class="player-icon" aria-hidden="true">🎙</span>
+            <div><h2 id="proximity-title">Talk nearby or in a group</h2><p>Simple Voice Chat</p></div>
+          </header>
+          <div class="command-demo"><kbd>V</kbd><span aria-hidden="true">→</span><strong>Voice chat menu</strong></div>
+          <p>Pick your mic and speakers in the voice chat menu. If you want push-to-talk, turn it on there and pick a talk key in Minecraft’s Controls.</p>
+          <dl class="command-list">
+            <div><dt>48 blocks</dt><dd>Normal proximity voice range.</dd></div>
+            <div><dt>24 blocks</dt><dd>Whisper range. Bind a whisper key in Controls.</dd></div>
+            <div><dt><kbd>V</kbd> → Groups</dt><dd>Create or join a voice group to talk over longer distances.</dd></div>
+          </dl>
+          <a class="plugin-docs" href="https://modrepo.de/minecraft/voicechat/wiki/key_bindings">Voice chat key bindings <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+
+      <section class="player-extras" id="extras" aria-labelledby="extras-title">
+        <div class="section-heading"><h2 id="extras-title">Chat, records, and small perks</h2></div>
+        <div class="player-grid">
+          <section class="player-card player-voice" aria-labelledby="chat-title">
+            <header class="player-card-header">
+              <span class="player-icon" aria-hidden="true">💬</span>
+              <div><h3 id="chat-title">Chat and send mail</h3><p>EssentialsX and Discord</p></div>
+            </header>
+            <p>Regular Minecraft chat also shows up in <strong>#minecraft</strong> on Discord.</p>
+            <dl class="command-list">
+              <div><dt><code>/msg Felix Meet at spawn</code></dt><dd>Message Felix while they’re online.</dd></div>
+              <div><dt><code>/r On my way</code></dt><dd>Reply to the last message.</dd></div>
+              <div><dt><code>/mail send Felix I left supplies</code></dt><dd>Send a message they can read later with <code>/mail read</code>.</dd></div>
+            </dl>
+          </section>
+
+          <section class="player-card player-calls" aria-labelledby="disc-title">
+            <header class="player-card-header">
+              <span class="player-icon" aria-hidden="true">♫</span>
+              <div><h3 id="disc-title">Play a custom record</h3><p>CustomDiscs</p></div>
+            </header>
+            <p>Put a custom disc in a jukebox. Nearby players with Simple Voice Chat connected can hear it.</p>
+            <dl class="command-list">
+              <div><dt><code>/cd help</code></dt><dd>See the available disc commands.</dd></div>
+              <div><dt><code>/cd createsc "&lt;track URL&gt;" "Campfire Mix"</code></dt><dd>Hold a music disc and use a SoundCloud track link to make your own record.</dd></div>
+            </dl>
+          </section>
+
+          <section class="player-card player-storage" aria-labelledby="survival-title">
+            <header class="player-card-header">
+              <span class="player-icon" aria-hidden="true">🌱</span>
+              <div><h3 id="survival-title">Farm and decorate</h3><p>vane</p></div>
+            </header>
+            <ul class="action-list">
+              <li>Right-click a fully grown crop with an empty hand to harvest and replant it.</li>
+              <li>Double doors open together.</li>
+              <li>Right-click an item frame with shears to hide the frame and leave the item visible.</li>
+            </ul>
+            <a class="plugin-docs" href="https://oddlama.github.io/vane/">vane feature guide <span aria-hidden="true">↗</span></a>
+          </section>
+
+          <section class="player-card player-travel" aria-labelledby="perks-title">
+            <header class="player-card-header">
+              <span class="player-icon" aria-hidden="true">★</span>
+              <div><h3 id="perks-title">Sit and use emotes</h3><p>Booster perks · GSit and Emotecraft</p></div>
+            </header>
+            <dl class="command-list">
+              <div><dt><code>/sit</code></dt><dd>Sit down in-game.</dd></div>
+              <div><dt><kbd>B</kbd></dt><dd>Open the emote wheel if you have the Emotecraft client mod.</dd></div>
+            </dl>
+            <a class="plugin-docs" href="https://docs.zigythebird.com/emotecraft/gettingstarted/using/">Emotecraft controls <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </section>
+
+    </div>
   </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>xQcUpdates Minecraft</span>
+      <div class="footer-links">
+        <a href="index.html">Setup guide</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+  <aside class="discord-fallback" aria-label="Discord link options" hidden>
+    <a class="minecraft-button" href="https://discord.com/channels/743547746316976259/1455193448695992445">Open Discord in browser <span aria-hidden="true">&#127757;&nbsp;&#8599;</span></a>
+    <button type="button" aria-label="Dismiss Discord link options">×</button>
+  </aside>
 </body>
 </html>
