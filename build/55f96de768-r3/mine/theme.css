@@ -1,6 +1,6 @@
 /* The Minecraft look for the Setup page: title screen, world list, advancements, bedrock.
    Pixel sprites are drawn at a fixed 2x or 3x so every pixel stays square. */
-@font-face { font-family: "Mine"; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/mine.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Mine"; src: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/mine.ttf") format("truetype"); font-display: block; }
 
 .has-world {
   --pixel: "Mine", "Monocraft", monospace;
@@ -16,11 +16,11 @@
 /* ---------- Game buttons ---------- */
 .mc-btn, .has-world main > .shell a.mc-btn {
   display: inline-grid; min-width: 200px; min-height: 48px; padding: 6px 20px 8px; place-content: center; grid-auto-flow: column; gap: .4em;
-  border: 8px solid transparent; border-width: 6px; border-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button.png") 3 fill / 6px;
+  border: 8px solid transparent; border-width: 6px; border-image: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button.png") 3 fill / 6px;
   color: #fff; font: 400 16px/1 var(--pixel); text-align: center; text-decoration: none; text-shadow: 2px 2px #3f3f3f;
   image-rendering: pixelated; cursor: pointer;
 }
-.mc-btn:is(:hover, :focus-visible), .has-world main > .shell a.mc-btn:is(:hover, :focus-visible) { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_highlighted.png"); color: #fff; }
+.mc-btn:is(:hover, :focus-visible), .has-world main > .shell a.mc-btn:is(:hover, :focus-visible) { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button_highlighted.png"); color: #fff; }
 .mc-btn:active { translate: 0 2px; }
 .mc-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
@@ -34,7 +34,7 @@
 .has-world .site-header nav { gap: 8px; margin-left: auto; }
 .has-world :is(.site-header, .footer-links, .discord-fallback) a.mc-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 2px 12px 4px; color: #fff; font: 400 16px/1 var(--pixel); text-decoration: none; white-space: nowrap; }
 .has-world .site-header a.mc-btn.is-players { color: #ffe04a; }
-.has-world .site-header a.mc-btn[aria-current] { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_highlighted.png"); }
+.has-world .site-header a.mc-btn[aria-current] { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button_highlighted.png"); }
 @media (max-width: 740px) {
   .has-world .site-header nav { flex: 1; flex-wrap: nowrap; justify-content: space-between; gap: 4px; margin: 0; }
   .has-world .site-header a.mc-btn { padding-inline: 5px; }
@@ -50,11 +50,11 @@
 @media (max-width: 360px) { .has-world .site-header a.mc-btn { padding-inline: 3px; } }
 
 /* ---------- Opening ---------- */
-.hero-world { position: relative; height: 420vh; background: #0b1030 url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/opening-4.webp") 72% 0 / auto max(100vh, 62.5vw) no-repeat; user-select: none; }
+.hero-world { position: relative; height: 420vh; background: #0b1030 url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/opening-4.webp") 72% 0 / auto max(100vh, 62.5vw) no-repeat; user-select: none; }
 .hero-view { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .hero-view canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
 .is-ready .hero-view canvas { opacity: 1; }
-.no-3d.hero-world { height: 100vh; background-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/opening-wall-2.webp"); }
+.no-3d.hero-world { height: 100vh; background-image: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/opening-wall-2.webp"); }
 .hero-menu { opacity: clamp(0, calc(1 - var(--p, 0) * 7), 1); }
 .hero-world h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* A player's name, the way the game floats it over their head */
@@ -121,16 +121,16 @@
 /* Advancements window */
 .adv-window { padding: 12px 18px 18px; border: 4px solid #000; border-radius: 6px; background: #c6c6c6; box-shadow: inset 4px 4px #fff, inset -4px -4px #555; }
 .adv-title { margin: 2px 0 10px 4px; color: #404040; font: 16px/1 var(--pixel); }
-.has-world .steps { position: relative; gap: 0; padding: 34px 10px 26px; border: 2px solid #373737; background: linear-gradient(#0000006e, #000000a8), url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/stone.png") 0 0 / 48px; image-rendering: pixelated; box-shadow: inset 0 0 30px #000b; }
+.has-world .steps { position: relative; gap: 0; padding: 34px 10px 26px; border: 2px solid #373737; background: linear-gradient(#0000006e, #000000a8), url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/stone.png") 0 0 / 48px; image-rendering: pixelated; box-shadow: inset 0 0 30px #000b; }
 .has-world .step { position: relative; padding: 0 18px; }
 .has-world .step-visual { min-height: 0; padding: 0 0 22px; background: none; }
 /* The line that joins one advancement to the next */
 .step + .step .step-visual::before { position: absolute; top: 36px; right: calc(50% + 39px); width: calc(100% - 78px); height: 6px; background: #fff; box-shadow: 0 0 0 3px #000; content: ""; }
-.adv-frame { position: relative; display: grid; width: 78px; height: 78px; place-items: center; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/task_frame_obtained.png") 0 0 / 78px; }
-.adv-frame.is-goal { background-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/goal_frame_obtained.png"); }
-.adv-frame.is-challenge { background-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/challenge_frame_obtained.png"); }
-.adv-icon { width: 48px; height: 48px; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/items.png") calc(var(--i) * -48px) 0 / 720px 48px; }
-.adv-icon.adv-grass { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/snowgrass.png") 0 0 / 48px; }
+.adv-frame { position: relative; display: grid; width: 78px; height: 78px; place-items: center; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/task_frame_obtained.png") 0 0 / 78px; }
+.adv-frame.is-goal { background-image: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/goal_frame_obtained.png"); }
+.adv-frame.is-challenge { background-image: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/challenge_frame_obtained.png"); }
+.adv-icon { width: 48px; height: 48px; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/items.png") calc(var(--i) * -48px) 0 / 720px 48px; }
+.adv-icon.adv-grass { background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/snowgrass.png") 0 0 / 48px; }
 .has-world .step-body { position: relative; gap: .7rem; padding: 0 0 16px; border: 3px solid #000; background: #212127f2; }
 .has-world .step h3 { gap: .5em; min-height: 46px; padding: 8px 12px 10px; background: #036a96; box-shadow: inset 0 3px #3f9fc9, inset 0 -3px #02435f; color: #fff; font: 400 16px/1.25 var(--pixel); text-shadow: 2px 2px #0007; }
 .has-world .step-number { color: #ffd75e; font: 400 16px/1 var(--pixel); }
@@ -148,7 +148,7 @@
 .painting::after { position: absolute; inset: 0; border: 5px solid #a0753f; border-right-color: #4a3119; border-bottom-color: #4a3119; content: ""; }
 
 /* Bedrock */
-.has-world footer.bedrock { margin-top: clamp(6rem, 12vw, 10rem); padding: 60px 0 110px; border-top: 0; background: linear-gradient(#000a, #000000d0), url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/bedrock.png") 0 0 / 48px; image-rendering: pixelated; }
+.has-world footer.bedrock { margin-top: clamp(6rem, 12vw, 10rem); padding: 60px 0 110px; border-top: 0; background: linear-gradient(#000a, #000000d0), url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/bedrock.png") 0 0 / 48px; image-rendering: pixelated; }
 .has-world .footer-inner { flex-wrap: wrap; font-size: 1rem; }
 .has-world .footer-links { align-items: center; gap: .6rem 1.4rem; }
 .bedrock-title { flex: 100%; margin: 0 0 1.4rem; color: #fff; font: 400 clamp(32px, 5.6vw, 72px)/1.05 var(--pixel); text-shadow: .07em .07em #000; }
@@ -167,16 +167,16 @@
 .has-world .mine-hud { font: 16px/1 var(--pixel); }
 .has-world .mine-controls button[aria-pressed="true"] { color: #b5f5a0; }
 .has-world .mine-controls button[aria-pressed="false"] { color: #b5b5b5; }
-.has-world .mine-item { background-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/items.png"); }
-.has-world .mine-item.mine-block { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/blocks.png") calc(var(--i, 0) * -24px) 0 / 648px 24px no-repeat; width: 24px; height: 24px; }
-.has-world .mine-slots { width: 364px; height: 44px; padding: 2px; border: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/hotbar.png") 0 0 / 364px 44px; image-rendering: pixelated; }
+.has-world .mine-item { background-image: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/items.png"); }
+.has-world .mine-item.mine-block { background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/blocks.png") calc(var(--i, 0) * -24px) 0 / 648px 24px no-repeat; width: 24px; height: 24px; }
+.has-world .mine-slots { width: 364px; height: 44px; padding: 2px; border: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/hotbar.png") 0 0 / 364px 44px; image-rendering: pixelated; }
 .has-world .mine-slot { width: 40px; height: 40px; border: 0; }
 .has-world .mine-slot.is-held { width: 40px; height: 40px; margin: 0; border: 0; }
-.has-world .mine-slot.is-held::before { position: absolute; top: -4px; left: -4px; width: 48px; height: 46px; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/hotbar_selection.png") 0 0 / 48px 46px; content: ""; }
-.has-world .mine-xp { width: 364px; height: 10px; border: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/experience_bar_background.png") 0 0 / 364px 10px; image-rendering: pixelated; }
-.has-world .mine-xp span { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/experience_bar_progress.png") 0 0 / 364px 10px; }
+.has-world .mine-slot.is-held::before { position: absolute; top: -4px; left: -4px; width: 48px; height: 46px; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/hotbar_selection.png") 0 0 / 48px 46px; content: ""; }
+.has-world .mine-xp { width: 364px; height: 10px; border: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/experience_bar_background.png") 0 0 / 364px 10px; image-rendering: pixelated; }
+.has-world .mine-xp span { background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/experience_bar_progress.png") 0 0 / 364px 10px; }
 .has-world .mine-xp b, .has-world .mine-slot b { font-weight: 400; }
-.has-world .mine-toast { width: 320px; height: 64px; border: 0; border-radius: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/advancement.png") 0 0 / 320px 64px; box-shadow: none; image-rendering: pixelated; }
+.has-world .mine-toast { width: 320px; height: 64px; border: 0; border-radius: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/advancement.png") 0 0 / 320px 64px; box-shadow: none; image-rendering: pixelated; }
 .has-world .mine-hint { display: none; }
 
 .has-world .mine-controls > :is(:first-child, .mine-depth) { order: -1; } /* they stay put when the others open beside them */

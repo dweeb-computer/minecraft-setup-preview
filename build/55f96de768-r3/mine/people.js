@@ -2,7 +2,7 @@
    Breaking an ornament lets that player into the village: in their own skin if src/crew.js has one under that name,
    and otherwise as a plain player (src/guests.js). */
 window.MINE_PEOPLE = {
-  from: "https://assets.xqcupdates.org/xqcupdates/r2/avatars/",
+  from: "https://assets.xqcupdates.org/xqcupdates/r3/avatars/",
   list: [
     ["396644925891936267.d6dd23e0d4.webp", "Drastic", "Drastic_MC"],
     ["270523574752641025.6edcbe3ec8.webp", "Xavi", "KcinXavi"],

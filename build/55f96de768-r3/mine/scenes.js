@@ -193,7 +193,7 @@
     smile: ui("M12 1.800a10.200 10.200 0 1 0 0 20.400 10.200 10.200 0 0 0 0-20.400z").replace("</svg>", '<path class="cut stroke" d="M8.200 9v.5M15.800 9v.5M7 13.500c2 4 8 4 10 0"/></svg>'),
     apps: ui("M3.500 2.500h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1zM17.500 2 22.500 10.500h-10zM6.500 13.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.500 12.500l1.500 3.500 3.500 1.500-3.500 1.500-1.500 3.500-1.500-3.500-3.500-1.500 3.500-1.500z"),
   };
-  const emo = (code) => `<img class="dc-emo" src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/${code}.svg" alt="">`;
+  const emo = (code) => `<img class="dc-emo" src="https://assets.xqcupdates.org/xqcupdates/r3/media/mine/discord/${code}.svg" alt="">`;
 
   // [y of the middle, kind, text, emoji, extra classes]
   const CHANNELS = [
@@ -210,12 +210,12 @@
     : `<small style="top:${y - 10}px">${text}${emoji ? emo(emoji) : ""}${I.chevron}</small>`;
 
   const PEOPLE = {
-    mossy: ["#9bd48a", 'url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/face1.png")'], robin: ["#f0a3c0", 'url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/face2.png")'], frosty: ["#8fd3ff", 'url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/face0.png")'],
+    mossy: ["#9bd48a", 'url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/face1.png")'], robin: ["#f0a3c0", 'url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/face2.png")'], frosty: ["#8fd3ff", 'url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/face0.png")'],
     tomte: ["#ffcf70", "t4"], kelp: ["#b8a4ff", "t22"], creamcow: ["#e9e9ee", "t8"],
   };
   const avatar = (who) => {
     const [, art] = PEOPLE[who];
-    return art[0] === "t" ? `<i class="dc-av" style="background:url(https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/blocks.png) -${art.slice(1) * 40}px 0 / 1080px 40px"></i>` : `<i class="dc-av" style='background:${art} 0 0 / 40px'></i>`;
+    return art[0] === "t" ? `<i class="dc-av" style="background:url(https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/blocks.png) -${art.slice(1) * 40}px 0 / 1080px 40px"></i>` : `<i class="dc-av" style='background:${art} 0 0 / 40px'></i>`;
   };
   const BOT = '<i class="dc-av dc-bot"></i>';
   const says = (who, at, lines, cls = "") => `<div class="dc-message ${cls}">${avatar(who)}<div><b style="color:${PEOPLE[who][0]}">${who}</b><small>${at}</small>${lines.map((l) => `<p>${l}</p>`).join("")}</div></div>`;

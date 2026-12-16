@@ -1,7 +1,7 @@
 /* The cliff, the holes and the Minecraft HUD. Loaded after styles.css. */
 @font-face {
   font-family: "Monocraft";
-  src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/monocraft.ttf") format("truetype");
+  src: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/monocraft.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -34,7 +34,7 @@ body.holiday-guide { position: relative; background-color: #3a3a3c; }
 .mine-hint[hidden], .mine-off .mine-hint { display: none; }
 .mine-hint i {
   position: absolute; inset: 0;
-  background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/crack.png") -192px 0 / 480px 48px, url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/blocks.png") -48px 0 / 1200px 48px;
+  background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/crack.png") -192px 0 / 480px 48px, url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/blocks.png") -48px 0 / 1200px 48px;
   box-shadow: 0 0 0 2px #000a, 0 0 22px 4px #ffda9199;
   image-rendering: pixelated;
 }
@@ -51,8 +51,8 @@ body.holiday-guide { position: relative; background-color: #3a3a3c; }
 /* ---------- HUD ---------- */
 
 .mine-hud { font: .82rem/1.2 "Monocraft", monospace; color: #fff; }
-.mine-item { display: inline-block; flex: none; width: 32px; height: 32px; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/items.png") calc(var(--i, 0) * -32px) 0 / 480px 32px no-repeat; image-rendering: pixelated; }
-.mine-item.mine-block { width: 26px; height: 26px; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/blocks.png") calc(var(--i, 0) * -26px) 0 / 650px 26px no-repeat; }
+.mine-item { display: inline-block; flex: none; width: 32px; height: 32px; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/items.png") calc(var(--i, 0) * -32px) 0 / 480px 32px no-repeat; image-rendering: pixelated; }
+.mine-item.mine-block { width: 26px; height: 26px; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/blocks.png") calc(var(--i, 0) * -26px) 0 / 650px 26px no-repeat; }
 
 .mine-controls { position: fixed; z-index: 5; bottom: 10px; left: 10px; display: flex; gap: 4px; font-size: .72rem; opacity: .6; transition: opacity .15s; }
 .mine-controls:is(:hover, :focus-within) { opacity: 1; }

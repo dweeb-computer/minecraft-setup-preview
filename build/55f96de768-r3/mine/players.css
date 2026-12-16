@@ -1,9 +1,9 @@
 /* The player guide: each topic is a small game screen where its commands get typed,
    beside the list to copy them from. Loaded after theme.css. */
-@font-face { font-family: "Monocraft"; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/monocraft.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Monocraft"; src: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/monocraft.ttf") format("truetype"); font-display: swap; }
 
 .guide { background: #0b1030; }
-.guide::before { position: fixed; z-index: -2; inset: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/village-2.webp") 50% 100% / cover no-repeat; content: ""; }
+.guide::before { position: fixed; z-index: -2; inset: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/village-2.webp") 50% 100% / cover no-repeat; content: ""; }
 /* Once you read on, the village dims like it does behind a menu. */
 .guide::after { position: fixed; z-index: -1; inset: 0; background: #070a18; content: ""; opacity: .74; pointer-events: none; }
 @supports (animation-timeline: scroll()) {
@@ -55,8 +55,8 @@
 .command-play:active { transform: none; }
 .command-play:focus-visible { outline: 0; }
 .commands li:has(.command-play:focus-visible) { outline: 2px solid #fff; }
-.command-copy { position: relative; grid-area: 1 / 2 / span 2; min-width: 92px; min-height: 40px; padding: 2px 10px 4px; border: 6px solid; border-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button.png") 3 fill / 6px; background: none; color: #fff; font: 400 16px/1 var(--pixel); text-shadow: 2px 2px #3f3f3f; image-rendering: pixelated; cursor: pointer; }
-.command-copy:is(:hover, :focus-visible) { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_highlighted.png"); }
+.command-copy { position: relative; grid-area: 1 / 2 / span 2; min-width: 92px; min-height: 40px; padding: 2px 10px 4px; border: 6px solid; border-image: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button.png") 3 fill / 6px; background: none; color: #fff; font: 400 16px/1 var(--pixel); text-shadow: 2px 2px #3f3f3f; image-rendering: pixelated; cursor: pointer; }
+.command-copy:is(:hover, :focus-visible) { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button_highlighted.png"); }
 .command-copy.is-copied { color: #7dff6a; }
 @media (hover: hover) { .commands li:hover { background: #ffffff12; } }
 
@@ -66,7 +66,7 @@
 .facts dd { margin: 3px 0 0; color: #c9cdd8; font-size: .97rem; line-height: 1.4; }
 
 /* ---------- The little game screen ---------- */
-.screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 3px solid #000; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/village-2.webp") var(--view, 50% 92% / 300%) no-repeat; color: #fff; font: 400 16px/1.25 var(--pixel), "Monocraft", monospace; text-shadow: 2px 2px #3f3f3f; }
+.screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 3px solid #000; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/village-2.webp") var(--view, 50% 92% / 300%) no-repeat; color: #fff; font: 400 16px/1.25 var(--pixel), "Monocraft", monospace; text-shadow: 2px 2px #3f3f3f; }
 .screen-stage, .screen-still { position: absolute; inset: 0; width: 100%; height: 100%; }
 .screen > :is(canvas) { opacity: 0; }
 .has-stage .screen > canvas { opacity: 1; transition: opacity .4s; }

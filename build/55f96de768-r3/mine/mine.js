@@ -95,7 +95,7 @@
 
   /* ---------- Textures ---------- */
 
-  const MEDIA = "https://assets.xqcupdates.org/xqcupdates/r2/media/mine/";
+  const MEDIA = "https://assets.xqcupdates.org/xqcupdates/r3/media/mine/";
   const load = (file) => new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = "anonymous"; // drawn on a canvas, and served from another domain

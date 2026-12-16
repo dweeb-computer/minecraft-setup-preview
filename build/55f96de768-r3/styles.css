@@ -101,7 +101,7 @@ button:active { transform: scale(.97); }
   inset: 4px 0 auto;
   display: block;
   height: 16px;
-  background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/assets/holiday-lights.svg") left top / 150px 16px repeat-x;
+  background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/assets/holiday-lights.svg") left top / 150px 16px repeat-x;
   content: "";
   pointer-events: none;
 }
@@ -143,7 +143,7 @@ footer a:hover { color: var(--accent); }
 .discord-fallback button:hover { background: #161a26; }
 
 /* ---------- Hero ---------- */
-.hero-motion { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/assets/holiday-hero-poster.webp") center / cover no-repeat; }
+.hero-motion { background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/assets/holiday-hero-poster.webp") center / cover no-repeat; }
 .hero-motion-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Shared sections ---------- */
@@ -257,6 +257,3 @@ footer { border-top: 1px solid #31384a; background: var(--pine-deep); }
   .site-header .header-inner { width: auto; margin-inline: clamp(16px, 1.5vw, 26px); }
   .has-world .site-header .header-inner { padding-top: 12px; }
 }
-
-/* Fan-site attribution remains readable without changing the guide layout. */
-.fan-disclaimer { margin: 0; font-size: .85rem; line-height: 1.5; }

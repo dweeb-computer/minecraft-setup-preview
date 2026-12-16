@@ -4,8 +4,8 @@
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const formats = [
-    ['video/webm; codecs="av01.0.05M.08"', 'https://assets.xqcupdates.org/xqcupdates/r2/media/assets/holiday-hero.webm'],
-    ['video/mp4', 'https://assets.xqcupdates.org/xqcupdates/r2/media/assets/holiday-hero.mp4'],
+    ['video/webm; codecs="av01.0.05M.08"', 'https://assets.xqcupdates.org/xqcupdates/r3/media/assets/holiday-hero.webm'],
+    ['video/mp4', 'https://assets.xqcupdates.org/xqcupdates/r3/media/assets/holiday-hero.mp4'],
   ];
   let selected = -1;
 

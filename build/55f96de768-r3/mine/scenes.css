@@ -17,13 +17,13 @@
 @media (max-width: 900px) { .scene { grid-template-columns: 1fr; } }
 
 /* On the Setup page the monitor hangs on a spruce wall. */
-.has-world .scene { width: min(1480px, 100vw - 60px); margin-left: 50%; translate: -50% 0; grid-template-columns: minmax(0, 1fr) 290px; padding: 24px; border: 3px solid #000; background: radial-gradient(90% 90% at 40% 30%, #0000 30%, #000b), linear-gradient(#0003, #0003), url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/spruce_planks.png") 0 0 / 48px; image-rendering: pixelated; box-shadow: inset 0 0 0 3px #ffffff14; }
+.has-world .scene { width: min(1480px, 100vw - 60px); margin-left: 50%; translate: -50% 0; grid-template-columns: minmax(0, 1fr) 290px; padding: 24px; border: 3px solid #000; background: radial-gradient(90% 90% at 40% 30%, #0000 30%, #000b), linear-gradient(#0003, #0003), url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/spruce_planks.png") 0 0 / 48px; image-rendering: pixelated; box-shadow: inset 0 0 0 3px #ffffff14; }
 .has-world .scene-side h3 { color: #fff; font: 400 24px/1.15 var(--pixel); text-shadow: 3px 3px #0008; }
 .has-world .scene-chapters button { border-color: #ffffff30; background: #0000008c; color: #d6d8de; }
 .has-world .scene-chapters button:hover { background: #000000c4; color: #fff; }
 .has-world .scene-chapters button[aria-current] { border-color: #ffd75e; background: #000000d0; color: #fff; }
-.has-world .scene-bar button { min-height: 40px; border: 6px solid; border-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button.png") 3 fill / 6px; background: none; box-shadow: none; font: 400 16px/1 var(--pixel); text-shadow: 2px 2px #3f3f3f; image-rendering: pixelated; }
-.has-world .scene-bar button:hover { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_highlighted.png"); }
+.has-world .scene-bar button { min-height: 40px; border: 6px solid; border-image: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button.png") 3 fill / 6px; background: none; box-shadow: none; font: 400 16px/1 var(--pixel); text-shadow: 2px 2px #3f3f3f; image-rendering: pixelated; }
+.has-world .scene-bar button:hover { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button_highlighted.png"); }
 .has-world .scene-bar input { accent-color: #ffd75e; }
 .has-world .scene-side :is(button, input):focus-visible { outline-color: #fff; }
 @media (max-width: 900px) { .has-world .scene { width: auto; margin-left: 0; translate: none; grid-template-columns: 1fr; padding: 10px; } }
@@ -34,7 +34,7 @@
 .scene-stage p { margin: 0; }
 .scene-stage :is(i, em, u, s) { font-style: normal; text-decoration: none; }
 .pc-cam { position: absolute; inset: 0; transform-origin: 0 0; }
-.pc-wall { position: absolute; inset: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/world-blur.webp") center / cover; }
+.pc-wall { position: absolute; inset: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/world-blur.webp") center / cover; }
 .pc-taskbar { position: absolute; z-index: 5; bottom: 0; left: 0; width: 1600px; height: 49px; zoom: .6; background: #000; box-shadow: inset 0 1px #161616; }
 .pc-app { --on: 0; --over: 0; position: absolute; top: 4px; left: calc(var(--x) * 1px - 21px); display: grid; width: 42px; height: 41px; place-items: center; }
 .pc-app::before { position: absolute; inset: 0; border-radius: 5px; background: #ffffff1c; opacity: var(--over); content: ""; }
@@ -48,7 +48,7 @@
 .pc-tray svg:nth-of-type(1) { left: 0; } .pc-tray svg:nth-of-type(2) { left: 27px; } .pc-tray svg:nth-of-type(3) { left: 133px; }
 .pc-tray time { top: 5px; left: 52px; width: 80px; text-align: center; }
 .pc-window { position: absolute; visibility: hidden; opacity: 0; overflow: hidden; }
-.pc-mc-icon { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/assets/christmas-grass-block.svg") center / 24px no-repeat; }
+.pc-mc-icon { background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/assets/christmas-grass-block.svg") center / 24px no-repeat; }
 .pc-title { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 12px 0 6px; background: #202020; color: #fff; font-size: 12px; }
 .pc-title span { margin-left: auto; }
 .pc-mc-icon { width: 18px; height: 18px; background-size: 17px; }
@@ -68,31 +68,31 @@
 .mc-window { inset: 0 0 29.4px; font: 16px/18px "Mine", "Monocraft", monospace; text-shadow: 2px 2px #3f3f3f; }
 .mc-window .pc-title { font-family: "Segoe UI", system-ui, sans-serif; text-shadow: none; }
 .mc-screen { position: absolute; inset: 26px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; visibility: hidden; opacity: 0; }
-.mc-blur { background: linear-gradient(#0006, #0006), url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/world-blur.webp") center / cover; }
+.mc-blur { background: linear-gradient(#0006, #0006), url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/world-blur.webp") center / cover; }
 .mc-red { color: #ff1c1c; text-align: center; text-shadow: 2px 2px #3f0707; }
 .mc-red em { color: #ffb3b0; text-shadow: 2px 2px #3f2c2c; }
 .mc-code { display: inline-block; padding: 0 3px; outline: 2px solid transparent; outline-offset: 3px; }
-.mc-button { display: grid; width: 400px; height: 40px; padding-bottom: 3px; place-items: center; border: 6px solid; border-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button.png") 3 fill / 6px; font-weight: 400; image-rendering: pixelated; }
-.mc-button.is-over { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_highlighted.png"); }
-.mc-button.is-off { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_disabled.png"); color: #a0a0a0; text-shadow: none; }
+.mc-button { display: grid; width: 400px; height: 40px; padding-bottom: 3px; place-items: center; border: 6px solid; border-image: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button.png") 3 fill / 6px; font-weight: 400; image-rendering: pixelated; }
+.mc-button.is-over { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button_highlighted.png"); }
+.mc-button.is-off { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/button_disabled.png"); color: #a0a0a0; text-shadow: none; }
 .mc-list { justify-content: space-between; gap: 8px; padding: 22px 0 14px; }
 .mc-servers { flex: 1; width: 100%; margin: 10px 0 4px; padding-top: 10px; border-block: 4px solid; border-image: linear-gradient(#ffffff30 50%, #000 50%) 4; background: #00000078; }
 .mc-server { display: flex; gap: 8px; width: 612px; height: 72px; margin: 0 auto; padding: 2px; border: 2px solid transparent; outline: 2px solid transparent; outline-offset: -2px; }
-.mc-server i { width: 64px; height: 64px; background: #31506a url("https://assets.xqcupdates.org/xqcupdates/r2/media/assets/christmas-grass-block.svg") center / 54px no-repeat; }
+.mc-server i { width: 64px; height: 64px; background: #31506a url("https://assets.xqcupdates.org/xqcupdates/r3/media/assets/christmas-grass-block.svg") center / 54px no-repeat; }
 .mc-server b, .mc-server small { display: block; margin-top: 3px; font-size: 16px; font-weight: 400; }
 .mc-server small { color: #808080; text-shadow: none; }
 .mc-ping { display: flex; align-items: start; gap: 8px; margin-left: auto; }
 .mc-ping u { color: #555; }
-.mc-ping s { width: 20px; height: 16px; margin-top: 2px; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/ping_5.png") 0 0 / 20px 16px; image-rendering: pixelated; }
+.mc-ping s { width: 20px; height: 16px; margin-top: 2px; background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/vanilla/ping_5.png") 0 0 / 20px 16px; image-rendering: pixelated; }
 .mc-scan { margin-top: 22px; text-align: center; } .mc-scan u { color: #808080; }
 .mc-buttons { display: flex; gap: 8px; } .mc-buttons .mc-button { width: 200px; } .mc-buttons.is-four .mc-button { width: 148px; }
 
 /* ---------- Discord: laid out on 1600 x 851 and zoomed to fit. Positions are measured from a real screen. ---------- */
 
-@font-face { font-family: "Chat"; font-weight: 400; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/sans-400.woff2") format("woff2"); }
-@font-face { font-family: "Chat"; font-weight: 500; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/sans-500.woff2") format("woff2"); }
-@font-face { font-family: "Chat"; font-weight: 600; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/sans-600.woff2") format("woff2"); }
-@font-face { font-family: "Chat"; font-weight: 700; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/sans-700.woff2") format("woff2"); }
+@font-face { font-family: "Chat"; font-weight: 400; src: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/discord/sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Chat"; font-weight: 500; src: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/discord/sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Chat"; font-weight: 600; src: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/discord/sans-600.woff2") format("woff2"); }
+@font-face { font-family: "Chat"; font-weight: 700; src: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/discord/sans-700.woff2") format("woff2"); }
 .dc-window { top: 0; left: 0; width: 1600px; height: 851px; zoom: .6; transform-origin: 225px 900px; background: #000; color: #dcdce0; font: 400 16px/22px "Chat", "Noto Sans", "Segoe UI", sans-serif; }
 .dc-window b { font-weight: 600; }
 .dc-i { flex: none; width: 20px; height: 20px; fill: currentColor; }
@@ -127,7 +127,7 @@
 .dc-feed { position: absolute; inset: auto 0 90px; }
 .dc-message { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 15px; padding: 2px 16px; } .dc-message > div:last-child { flex: 1; }
 .dc-av { flex: none; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; image-rendering: pixelated; }
-.scene-stage .dc-bot { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/bot.webp") center / cover; image-rendering: auto; }
+.scene-stage .dc-bot { background: url("https://assets.xqcupdates.org/xqcupdates/r3/media/mine/bot.webp") center / cover; image-rendering: auto; }
 .dc-built { background: #26262a; color: #fff; font-size: 22px; }
 .dc-message small { margin-left: 8px; color: #85858c; font-size: 12.5px; }
 .dc-tag { margin-left: 6px; padding: 1px 5px 2px; border-radius: 4px; background: #5865f2; color: #fff; font-size: 11.5px; font-weight: 700; vertical-align: 1px; } .dc-reply > div > b { color: #fff; }

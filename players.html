@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src data: https://assets.xqcupdates.org/xqcupdates/r2/media/ https://assets.xqcupdates.org/xqcupdates/r2/avatars/; font-src https://assets.xqcupdates.org/xqcupdates/r2/media/; media-src https://assets.xqcupdates.org/xqcupdates/r2/media/; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://assets.xqcupdates.org/xqcupdates/r3/media/ https://assets.xqcupdates.org/xqcupdates/r3/avatars/; font-src 'self' https://assets.xqcupdates.org/xqcupdates/r3/media/; media-src 'self' https://assets.xqcupdates.org/xqcupdates/r3/media/; connect-src 'none'; worker-src 'none'">
+  <link rel="preconnect" href="https://assets.xqcupdates.org">
+  <link rel="preconnect" href="https://assets.xqcupdates.org" crossorigin>
   <meta name="robots" content="noindex, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Learn how to lock chests, teleport, set a home, start a voice call, and use the xQcUpdates Minecraft server’s player tools.">
@@ -14,20 +16,20 @@
   <meta property="og:title" content="Player guide · xQcUpdates Minecraft">
   <meta property="og:description" content="Lock chests, teleport, set a home, start a voice call, and more.">
   <!-- Discord only shows the picture when this is a full https:// address. -->
-  <meta property="og:image" content="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/share-card-3.jpg">
+  <meta property="og:image" content="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/share-card-3.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-globe.svg">
-  <link rel="apple-touch-icon" href="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/touch-icon-globe.png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="mine/theme.css">
-  <link rel="stylesheet" href="mine/players.css">
-  <link rel="modulepreload" href="mine/shared.bundle.js">
-  <script src="discord-links.js" defer></script>
-  <script src="mine/headings.js" defer></script>
-  <script type="module" src="mine/stage.bundle.js"></script>
-  <script src="mine/commands.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-globe.svg">
+  <link rel="apple-touch-icon" href="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/touch-icon-globe.png">
+  <link rel="stylesheet" href="build/55f96de768-r3/styles.css">
+  <link rel="stylesheet" href="build/55f96de768-r3/mine/theme.css">
+  <link rel="stylesheet" href="build/55f96de768-r3/mine/players.css">
+  <link rel="modulepreload" href="build/55f96de768-r3/mine/shared.bundle.js">
+  <script src="build/55f96de768-r3/discord-links.js" defer></script>
+  <script src="build/55f96de768-r3/mine/headings.js" defer></script>
+  <script type="module" src="build/55f96de768-r3/mine/stage.bundle.js"></script>
+  <script src="build/55f96de768-r3/mine/commands.js" defer></script>
 </head>
 <body class="holiday-guide has-world guide">
   <a class="skip-link" href="#player-tools">Skip to player tools</a>
@@ -36,7 +38,7 @@
       <nav aria-label="Guide navigation">
         <a class="mc-btn" href="index.html">Setup</a>
         <a class="mc-btn is-players" href="players.html" aria-current="page"><b aria-hidden="true">/</b> <span><span class="is-long">Player </span>commands</span></a>
-        <a class="mc-btn is-discord discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-discord.svg" width="20" height="20" alt=""> <span><span class="is-long">Open </span>#minecraft</span> <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
+        <a class="mc-btn is-discord discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-discord.svg" width="20" height="20" alt=""> <span><span class="is-long">Open </span>#minecraft</span> <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
       </nav>
     </div>
   </header>
@@ -58,7 +60,7 @@
 
     <div class="shell topics">
       <section class="topic" id="chests" data-you="XdodaX" data-friend="Cluft" aria-labelledby="chests-title" style="--view: 8% 88% / 300%">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-chest.svg" width="32" height="32" alt=""><h2 id="chests-title">Lock your chests</h2><span>LWC Extended</span></header>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-chest.svg" width="32" height="32" alt=""><h2 id="chests-title">Lock your chests</h2><span>LWC Extended</span></header>
         <p class="topic-intro">Type the command, then right-click the chest.</p>
         <ul class="commands">
           <li data-result="Right-click your chest."><code>/cprivate</code><p>Lock a chest so only you can open it.</p></li>
@@ -70,7 +72,7 @@
         <p class="topic-more"><a href="https://github.com/pop4959/LWCX/wiki/Getting-Started">LWC Extended guide <span aria-hidden="true">↗</span></a></p>
       </section>
       <section class="topic" id="travel" data-you="Drastic_MC" data-friend="KcinXavi" aria-labelledby="travel-title" style="--view: 96% 96% / 290%">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-compass.svg" width="32" height="32" alt=""><h2 id="travel-title">Teleport and set a home</h2><span>EssentialsX</span></header>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-compass.svg" width="32" height="32" alt=""><h2 id="travel-title">Teleport and set a home</h2><span>EssentialsX</span></header>
         <p class="topic-intro">Nobody moves until the other player accepts.</p>
         <ul class="commands">
           <li data-result="KcinXavi has to accept."><code>/tpa KcinXavi</code><p>Ask to teleport to KcinXavi.</p></li>
@@ -83,7 +85,7 @@
         </ul>
       </section>
       <section class="topic" id="calls" data-you="frangona" data-friend="SleepyyTeddy" aria-labelledby="calls-title" style="--view: 50% 92% / 330%">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-phone.svg" width="32" height="32" alt=""><h2 id="calls-title">Call a friend</h2><span>Simple Phone Call</span></header>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-phone.svg" width="32" height="32" alt=""><h2 id="calls-title">Call a friend</h2><span>Simple Phone Call</span></header>
         <p class="topic-intro">Talk from anywhere on the map. Both of you need Simple Voice Chat connected.</p>
         <ul class="commands">
           <li data-result="Ringing..."><code>/call SleepyyTeddy</code><p>Call SleepyyTeddy.</p></li>
@@ -95,7 +97,7 @@
         <p class="topic-more"><a href="https://modrinth.com/plugin/simple-phone-call">Simple Phone Call guide <span aria-hidden="true">↗</span></a></p>
       </section>
       <section class="topic" id="messages" data-you="Skibze" data-friend="Badrinio" aria-labelledby="messages-title" style="--view: 28% 94% / 300%">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-chat.svg" width="32" height="32" alt=""><h2 id="messages-title">Send messages</h2><span>EssentialsX</span></header>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-chat.svg" width="32" height="32" alt=""><h2 id="messages-title">Send messages</h2><span>EssentialsX</span></header>
         <p class="topic-intro">Regular chat also shows up in <strong>#minecraft</strong> on Discord. These stay private.</p>
         <ul class="commands">
           <li data-result="You to Badrinio: Meet at spawn" data-copy="/msg Badrinio "><code>/msg Badrinio Meet at spawn</code><p>Message Badrinio while they’re online.</p></li>
@@ -107,7 +109,7 @@
       <h2 class="topic-group" id="extras">Voice and extras</h2>
       <div class="topic-pair">
       <section class="topic is-small" id="voice" aria-labelledby="voice-title">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-mic.svg" width="32" height="32" alt=""><h2 id="voice-title">Talk nearby</h2><span>Simple Voice Chat</span></header>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-mic.svg" width="32" height="32" alt=""><h2 id="voice-title">Talk nearby</h2><span>Simple Voice Chat</span></header>
         <p class="topic-intro">Press <kbd>V</kbd> to pick your mic and speakers, or to turn on push-to-talk.</p>
         <dl class="facts">
           <div><dt>48 blocks</dt><dd>How far your voice carries.</dd></div>
@@ -117,7 +119,7 @@
         <p class="topic-more"><a href="https://modrepo.de/minecraft/voicechat/wiki/key_bindings">Voice chat key bindings <span aria-hidden="true">↗</span></a></p>
       </section>
       <section class="topic is-small" id="farm" aria-labelledby="farm-title">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-sprout.svg" width="32" height="32" alt=""><h2 id="farm-title">Farm and decorate</h2><span>vane</span></header>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-sprout.svg" width="32" height="32" alt=""><h2 id="farm-title">Farm and decorate</h2><span>vane</span></header>
         <p class="topic-intro">No commands, just right-click.</p>
         <dl class="facts">
           <div><dt>Crops</dt><dd>Use an empty hand on a grown crop to harvest and replant it.</dd></div>
@@ -127,7 +129,7 @@
         <p class="topic-more"><a href="https://oddlama.github.io/vane/">vane feature guide <span aria-hidden="true">↗</span></a></p>
       </section>
       <section class="topic is-small" id="records" data-you="Zaynom" aria-labelledby="records-title" style="--view: 70% 84% / 230%">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-disc.svg" width="32" height="32" alt=""><h2 id="records-title">Play your own music</h2><span>CustomDiscs</span></header>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-disc.svg" width="32" height="32" alt=""><h2 id="records-title">Play your own music</h2><span>CustomDiscs</span></header>
         <p class="topic-intro">Put the disc in a jukebox. Nearby players with voice chat connected hear it.</p>
         <ul class="commands">
           <li data-result="Your disc is ready." data-copy="/cd createsc "><code>/cd createsc "&lt;track URL&gt;" "Campfire Mix"</code><p>Hold a music disc and use a SoundCloud track link.</p></li>
@@ -135,7 +137,7 @@
         </ul>
       </section>
       <section class="topic is-small" id="emotes" data-you="Veamoth" aria-labelledby="emotes-title" style="--view: 40% 84% / 230%">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-star.svg" width="32" height="32" alt=""><h2 id="emotes-title">Sit and emote</h2><span>GSit and Emotecraft</span></header>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-star.svg" width="32" height="32" alt=""><h2 id="emotes-title">Sit and emote</h2><span>GSit and Emotecraft</span></header>
         <p class="topic-intro">Perks for boosters.</p>
         <ul class="commands">
           <li data-result="Ahh, much better."><code>/sit</code><p>Sit down where you stand.</p></li>
@@ -150,16 +152,15 @@
   <footer class="bedrock">
     <div class="shell footer-inner">
       <span>xQcUpdates Minecraft</span>
-      <p class="fan-disclaimer">Unofficial Minecraft community site. Not approved by or associated with Mojang or Microsoft. <a href="https://assets.xqcupdates.org/xqcupdates/r2/credits/NOTICE.txt">Credits and licenses</a>.</p>
       <div class="footer-links">
         <a href="index.html">Setup</a>
         <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-        <a class="mc-btn is-discord" href="https://discord.gg/xqcupdates"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-discord.svg" width="20" height="20" alt=""> Join the Discord <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
+        <a class="mc-btn is-discord" href="https://discord.gg/xqcupdates"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-discord.svg" width="20" height="20" alt=""> Join the Discord <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
       </div>
     </div>
   </footer>
   <aside class="discord-fallback" aria-label="Discord link options" hidden>
-    <a class="mc-btn is-discord" href="https://discord.com/channels/743547746316976259/1455193448695992445"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-discord.svg" width="20" height="20" alt=""> Open Discord in browser <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
+    <a class="mc-btn is-discord" href="https://discord.com/channels/743547746316976259/1455193448695992445"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-discord.svg" width="20" height="20" alt=""> Open Discord in browser <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
     <button type="button" aria-label="Dismiss Discord link options">×</button>
   </aside>
 </body>
