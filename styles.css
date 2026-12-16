@@ -1,297 +1,118 @@
+/* xQcUpdates Christmas guide.
+   Order: fonts, tokens, base, header, hero, shared sections, packs, setup
+   steps, mic tip, footer. */
+
+/* ---------- Tokens ---------- */
+
 :root {
-  color-scheme: dark;
-  --ground: #0e1018;
-  --deep: #0a0c13;
-  --panel: #161a26;
-  --border: #31384a;
-  --text: #f5f5fa;
-  --muted: #c1c7d7;
-  --cyan: #6be6f0;
-  --gold: #ffd27d;
-  --green: #b6ef7c;
-  --lavender: #e0c7ff;
-  --display: "Arial Black", "Segoe UI", system-ui, sans-serif;
+  --pine: #0b3027;
+  --pine-deep: #08251f;
+  --parchment: #f0e7d3;
+  --card: #fcf3e0;
+  --berry: #90243b;
+  --candle: #ffda91;
+  --ink: #1b352d;
+  --ink-soft: #42564e;
+  --rule: #c3baa1;
+  --tint: #edead8;
+  --snow: #f5f5fa;
+  --snow-soft: #e0e8de;
+
+  --sans: "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+
+  /* Text colors follow the surface: light on pine, ink on parchment. */
+  --text: var(--snow);
+  --muted: var(--snow-soft);
+  --accent: var(--candle);
+
   scroll-behavior: smooth;
 }
+main > .shell {
+  --text: var(--ink);
+  --muted: var(--ink-soft);
+  --accent: var(--berry);
+  color: var(--text);
+}
+
+/* ---------- Base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(ellipse at 85% 25%, #17142a 0, transparent 44%), var(--ground); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
-a { color: inherit; }
-a:focus-visible, .discord-fallback button:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 4px;
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--text);
+  color-scheme: light;
+  font: 1rem/1.55 var(--sans);
 }
-.shell { width: min(1152px, calc(100% - 72px)); margin-inline: auto; }
-.skip-link { position: absolute; z-index: 3; top: -5rem; left: 1rem; padding: .65rem 1rem; background: var(--gold); color: var(--deep); }
+::selection { background: var(--berry); color: #fff; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { text-wrap: pretty; }
+h1 {
+  color: var(--parchment);
+  font-size: clamp(2.7rem, 5.1vw, 4.45rem);
+  line-height: .99;
+  letter-spacing: -.045em;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--candle); outline-offset: 4px; }
+main > .shell a:focus-visible { outline-color: var(--pine); }
+button:focus-visible { outline: 2px solid var(--candle); outline-offset: 2px; }
+p strong { color: var(--text); }
+p code, p kbd {
+  padding: .1em .28em;
+  border-radius: 2px;
+  background: var(--tint);
+  color: var(--text);
+  font: .88em var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.shell { width: min(1120px, 90%); margin-inline: auto; }
+main > .shell a:not(.mc-btn) {
+  color: var(--berry);
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: .23em;
+}
+main > .shell a:not(.mc-btn):hover { color: var(--pine); text-decoration-thickness: 2px; }
+.skip-link { position: absolute; z-index: 3; top: -5rem; left: 1rem; padding: .65rem 1rem; background: var(--candle); color: var(--pine-deep); }
 .skip-link:focus { top: .6rem; }
 
-.site-header { background: var(--deep); border-bottom: 1px solid var(--border); }
+/* Buttons answer the press. */
+button {
+  transition: transform 160ms var(--ease-out), background-color 150ms ease;
+}
+button:active { transform: scale(.97); }
+
+/* ---------- Header ---------- */
+
+.site-header { position: relative; border-bottom: 1px solid #ffffff38; background: var(--pine); }
+/* Candy cane ribbon, with the string lights hanging from it. */
 .site-header::before {
   display: block;
-  height: 4px;
-  background: repeating-linear-gradient(90deg, #67d6ee 0 2rem, #2e5367 2rem 3rem, #a5db66 3rem 4.5rem, #4f6a39 4.5rem 5.6rem, #f3b95b 5.6rem 7.3rem, #804f66 7.3rem 8.5rem, #c47eec 8.5rem 10rem, #3b4261 10rem 11rem);
+  height: 5px;
+  background: repeating-linear-gradient(120deg, #a52d40 0 12px, var(--parchment) 12px 17px, #a52d40 17px 20px, var(--parchment) 20px 25px);
   content: "";
+}
+.site-header::after {
+  position: absolute;
+  inset: 4px 0 auto;
+  display: block;
+  height: 16px;
+  background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/assets/holiday-lights.svg") left top / 150px 16px repeat-x;
+  content: "";
+  pointer-events: none;
 }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.header-inner { min-height: 67px; }
-.brand, nav { display: flex; align-items: center; }
-.brand { gap: .7rem; color: var(--text); text-decoration: none; }
-.brand-name { font: 900 .92rem/.98 var(--display); letter-spacing: .015em; white-space: nowrap; }
-.brand strong { color: var(--cyan); }
-.brand small { display: block; margin-top: .36rem; color: var(--muted); font: 650 .62rem/1 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
-.brand-mark, .launcher-block {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  flex: none;
-  border: 1px solid #537353;
-  border-radius: .35rem;
-  background: #252e30;
-}
-.brand-mark i, .launcher-block i {
-  width: 17px;
-  height: 19px;
-  background: conic-gradient(from 60deg at 50% 50%, #6b4e41 0 120deg, #9a724a 0 240deg, #abdf6d 0);
-  clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
-}
-nav { gap: clamp(.9rem, 3vw, 1.9rem); font-size: .9rem; }
-nav a, footer a { text-decoration: none; color: var(--muted); font-weight: 600; }
-nav a:hover, footer a:hover { color: var(--cyan); }
-nav a[aria-current="page"] { color: var(--cyan); text-decoration: underline; text-underline-offset: .35rem; }
+.header-inner { min-height: 68px; padding-top: 4px; }
 
-.hero, .player-hero {
-  --collage-y: 45%;
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  overflow: hidden;
-  background: var(--deep);
-  border-bottom: 1px solid #364356;
-}
-.hero { min-height: clamp(450px, 39vw, 595px); }
-.player-hero { --collage-y: 51%; }
-.hero-collage {
-  position: absolute;
-  z-index: -2;
-  inset: 0 0 0 auto;
-  width: 73%;
-  height: 100%;
-  overflow: hidden;
-  container-type: size;
-}
-/* Keep the central tile proportional at the earlier scale and use the surrounding tiles to fill the frame. */
-.hero-collage::before {
-  position: absolute;
-  top: var(--collage-y);
-  left: 50%;
-  width: max(100cqw, calc(100cqh * 16 / 9));
-  aspect-ratio: 16 / 9;
-  transform: translate(-50%, calc(-1 * var(--collage-y)));
-  border-image: url("assets/holiday-community-v2.jpg") 27.5% 30% 22.5% fill / 34.1% 34.8% 27.9% stretch;
-  content: "";
-}
-.hero-art { display: none; }
-.hero::after, .player-hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  background: linear-gradient(90deg, #0a0c13 24%, #0a0c13e6 34%, #0a0c1338 57%, transparent 74%),
-    linear-gradient(0deg, #0a0c1370, transparent 34%);
-}
-.hero-inner { padding-block: 3.85rem; }
-h1, h2, h3 { margin: 0; }
-h1, h2 { font-family: var(--display); }
-h1 { font-size: clamp(3.15rem, 5.5vw, 5.4rem); font-weight: 950; line-height: .96; letter-spacing: -.07em; }
-h1 em { display: block; margin-top: .08em; color: var(--cyan); font-style: normal; }
-.hero-copy { max-width: 36ch; margin: 1.15rem 0 1.5rem; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.16rem); }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
-.primary-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  padding: .73rem 1rem;
-  border: 1px solid #b6f7fd;
-  border-radius: .35rem;
-  background: var(--cyan);
-  color: #091d28;
-  box-shadow: 0 3px 0 #33848f;
-  font-weight: 800;
-  text-decoration: none;
-}
-.primary-button:hover { background: #a2f6fc; }
-.manual-link { color: var(--text); font-size: .93rem; font-weight: 700; text-underline-offset: .24rem; }
-.manual-link:hover { color: var(--cyan); }
-.requirements { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.45rem 0 0; padding: 0; list-style: none; }
-.requirements li {
-  padding: .24rem .57rem;
-  border: 1px solid #454e65;
-  border-radius: .35rem;
-  background: #1b2435;
-  color: var(--muted);
-  font-size: .75rem;
-  font-weight: 650;
-}
-.version { font-family: var(--mono); }
+nav { display: flex; align-items: center; gap: clamp(.9rem, 3vw, 1.9rem); font-size: .9rem; }
+nav a, footer a { color: var(--muted); font-weight: 600; text-decoration: none; }
+footer a:hover { color: var(--accent); }
+.site-header nav { flex-wrap: wrap; justify-content: flex-end; }
 
-.packs, .setup, .linking { padding-top: 3.1rem; }
-#connect { scroll-margin-top: 1rem; }
-.section-heading { margin-bottom: 1.2rem; }
-.section-heading h2 { font-size: clamp(1.9rem, 3.1vw, 2.8rem); font-weight: 900; line-height: 1.07; letter-spacing: -.055em; }
-.section-heading p { margin: .5rem 0 0; color: var(--muted); }
-.pack-heading { display: flex; align-items: end; justify-content: space-between; gap: .85rem 1.25rem; }
-.pack-heading p { max-width: 59ch; }
-.pack-downloads {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: .55rem;
-  padding: .55rem .7rem;
-  border: 1px solid #4a7281;
-  border-radius: .35rem;
-  background: #172630;
-  color: var(--cyan);
-  font-size: .85rem;
-  font-weight: 750;
-  text-decoration: none;
-}
-.pack-downloads:hover { background: #203c49; }
-.pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.pack {
-  padding: .95rem 1rem;
-  border: 1px solid var(--border);
-  border-top: 2px solid color-mix(in srgb, var(--accent) 66%, var(--border));
-  border-radius: .55rem;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 9%, var(--panel)), var(--panel) 63%);
-}
-.pack-prism { --accent: var(--lavender); }
-.pack-modrinth { --accent: var(--green); }
-.pack-curseforge { --accent: var(--gold); }
-.pack-title { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
-.pack-title h3 { font-size: 1rem; }
-.archive-icon {
-  position: relative;
-  display: grid;
-  width: 33px;
-  height: 30px;
-  flex: none;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 43%, transparent);
-  border-radius: .35rem;
-  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
-  color: var(--accent);
-}
-.archive-icon::before { width: 14px; height: 11px; border: 1px solid currentColor; border-top-width: 3px; border-radius: 2px; content: ""; }
-.archive-icon::after { position: absolute; top: 13px; width: 4px; height: 1px; background: currentColor; content: ""; }
-.pack code { color: var(--accent); font: .79rem/1.4 var(--mono); overflow-wrap: anywhere; }
-.pack p, .pack-next { color: var(--muted); font-size: .86rem; }
-.pack p { margin: .36rem 0 0; }
-.pack p strong { color: var(--muted); }
-.launcher-download { display: inline-block; margin-top: .6rem; color: var(--accent); font-size: .82rem; font-weight: 700; text-underline-offset: .22rem; }
-.launcher-download:hover { color: var(--text); }
-.pack-next { margin: .8rem 0 0; }
-.pack-next a { color: var(--green); font-weight: 750; text-underline-offset: .22rem; }
-.pack-next a:hover { color: var(--text); }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.step { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: .85rem; background: var(--panel); }
-.install { --accent: var(--green); }
-.connect { --accent: var(--cyan); }
-.link { --accent: var(--lavender); }
-.step-visual {
-  display: grid;
-  min-height: 145px;
-  place-items: center;
-  padding: 1.05rem;
-  border-bottom: 1px solid var(--border);
-  background-image: linear-gradient(0deg, #ffffff0a 1px, transparent 1px), linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
-  background-size: 17px 17px;
-}
-.launcher-visual { background-color: #263626; }
-.server-visual { background-color: #23364b; }
-.discord-visual { background-color: #322748; }
-.mini-window, .address-panel {
-  width: min(100%, 244px);
-  border: 1px solid #ffffff32;
-  border-radius: .55rem;
-  background: #141925;
-  box-shadow: 0 7px 16px #0004, 0 2px 0 #0004;
-}
-.mini-title {
-  display: flex;
-  min-height: 28px;
-  align-items: center;
-  gap: .24rem;
-  padding: .24rem .58rem;
-  border-bottom: 1px solid #ffffff1c;
-  color: var(--muted);
-  font: .69rem var(--mono);
-}
-.mini-title i { width: 5px; height: 5px; border-radius: 50%; background: #9aaf83; }
-.mini-title i:nth-child(2) { opacity: .7; }
-.mini-title i:nth-child(3) { opacity: .45; margin-right: .35rem; }
-.launcher-row, .command-row { display: flex; align-items: center; gap: .55rem; padding: .55rem .62rem .62rem; }
-.launcher-row strong, .launcher-row small { display: block; line-height: 1.35; }
-.launcher-row strong { font-size: .85rem; }
-.launcher-row small { margin-top: .15rem; color: var(--muted); font-size: .7rem; }
-.mini-play { margin-left: auto; padding: .27rem .48rem; border-radius: .3rem; background: var(--green); color: #20301d; font-size: .67rem; }
-.address-panel {
-  display: block;
-  padding: .72rem .82rem;
-  border-color: #759aaf;
-  background: #152033;
-  color: var(--text);
-  text-decoration: none;
-}
-.address-panel:hover { border-color: var(--cyan); background: #212f49; }
-.address-label { display: block; margin-bottom: .33rem; color: var(--cyan); font: 700 .66rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.address-panel strong { font-size: .9rem; }
-.address-panel strong span { margin-left: .25rem; color: var(--cyan); }
-.discord-window { background: #242031; }
-.discord-window .mini-title { color: var(--lavender); gap: .45rem; }
-.discord-window .mini-title b { color: #a992ca; font-size: .95rem; }
-.command-row { margin: .55rem .6rem .6rem; padding: .25rem .45rem; border: 1px solid #65577a; border-radius: .35rem; color: #ece2f7; font: .72rem var(--mono); }
-.command-row code { padding: .2rem .4rem; border-radius: .22rem; background: #493964; color: #f0e6ff; }
-.command-row span { color: var(--lavender); }
-.command-arrow { margin-left: auto; }
-.step-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; padding: 1.05rem 1rem 1.05rem; }
-.step h3 { display: flex; gap: .65rem; align-items: center; font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.2; }
-.step-number {
-  display: grid;
-  flex: none;
-  width: 30px;
-  height: 28px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
-  border-radius: .35rem;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
-  font: 750 .71rem var(--mono);
-}
-.step-body p, .voice-tip p { margin: 0; color: var(--muted); }
-.step-body p { font-size: .925rem; }
-p strong { color: var(--text); }
-p code, p kbd { padding: .1em .28em; border-radius: .22rem; background: #31384d; color: var(--text); font: .88em var(--mono); overflow-wrap: anywhere; }
-.step-actions { display: flex; flex-wrap: wrap; gap: .35rem .75rem; margin-top: auto; padding-top: .35rem; }
-.step-actions a { color: var(--accent); font-size: .8rem; font-weight: 700; text-underline-offset: .22rem; }
-.step-actions a:hover { color: var(--text); }
-.step-body .step-note { margin-top: auto; padding-top: .25rem; color: var(--gold); font-size: .8rem; }
-
-.minecraft-button {
-  flex: none;
-  padding: .55rem .7rem;
-  border: 1px solid #6e6080;
-  border-radius: .45rem;
-  background: #2e2638;
-  color: var(--lavender);
-  font-size: .85rem;
-  font-weight: 750;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.minecraft-button:hover { background: #443650; color: var(--lavender); }
 .discord-fallback {
   position: fixed;
   z-index: 2;
@@ -300,12 +121,13 @@ p code, p kbd { padding: .1em .28em; border-radius: .22rem; background: #31384d;
   align-items: center;
   gap: .45rem;
   padding: .45rem;
-  border: 1px solid var(--border);
+  border: 1px solid #31384a;
   border-radius: .55rem;
-  background: var(--deep);
+  background: var(--pine-deep);
   box-shadow: 0 6px 22px #0008;
 }
 .discord-fallback[hidden] { display: none; }
+.discord-fallback a { white-space: nowrap; }
 .discord-fallback button {
   display: grid;
   width: 2rem;
@@ -318,815 +140,123 @@ p code, p kbd { padding: .1em .28em; border-radius: .22rem; background: #31384d;
   font: 1.35rem/1 system-ui, sans-serif;
   cursor: pointer;
 }
-.discord-fallback button:hover { background: var(--panel); }
-.linking-steps {
+.discord-fallback button:hover { background: #161a26; }
+
+/* ---------- Hero ---------- */
+.hero-motion { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/assets/holiday-hero-poster.webp") center / cover no-repeat; }
+.hero-motion-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Shared sections ---------- */
+
+.setup, .linking { padding-top: 3.1rem; }
+.steps, .pack-grid { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Packs ---------- */
+
+.packs {
+  margin-block: clamp(1.25rem, 3vw, 2.5rem) 0;
+  padding: clamp(1.05rem, 3vw, 2rem);
+  border: 1px solid #aa9e7e;
+  border-top: 5px solid var(--berry);
+  background: var(--card);
+}
+.pack-grid { border-top: 2px solid var(--pine); }
+.pack { display: grid; grid-template-columns: 30% 1fr auto; align-items: center; gap: .2rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.pack code { grid-area: 2 / 2; color: #5b5244; font: .84rem/1.4 var(--mono); overflow-wrap: anywhere; }
+.launcher-download { grid-area: 1 / 3 / 3; font-size: .9rem; }
+.pack-next { margin: 1.15rem 0 0; color: var(--muted); font-size: .97rem; }
+
+/* ---------- Setup steps ---------- */
+
+#connect { scroll-margin-top: 1rem; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.45rem 2.5rem; }
+.step { display: flex; flex-direction: column; }
+.step-visual {
+  --text: #fff;
+  --muted: #ebe8da;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: .75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.linking-step {
-  --link-accent: var(--lavender);
-  min-width: 0;
-  padding: .9rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: .7rem;
-  background: var(--panel);
-}
-.linking-minecraft {
-  --link-accent: var(--gold);
-  display: flex;
-  grid-row: span 3;
-  flex-direction: column;
-  justify-content: center;
-  background: radial-gradient(ellipse at 50% 3%, #263748 0, var(--panel) 68%);
-}
-.linking-step-title { display: flex; align-items: center; gap: .6rem; }
-.linking-step-title h3 { font-size: 1rem; line-height: 1.25; }
-.linking-number {
-  display: grid;
-  width: 26px;
-  height: 26px;
-  flex: none;
+  min-height: 118px;
+  padding: 1.05rem;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--link-accent) 46%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--link-accent) 12%, var(--panel));
-  color: var(--link-accent);
-  font: 750 .75rem var(--mono);
-}
-.linking-step p { margin: .45rem 0 .75rem; color: var(--muted); font-size: .88rem; }
-.linking-image {
-  display: block;
-  overflow: hidden;
-  border: 1px solid #ffffff30;
-  border-radius: .38rem;
-  background: var(--deep);
-}
-.linking-image img { display: block; width: 100%; height: auto; }
-.linking-code-image { aspect-ratio: 5 / 1; }
-.linking-success-image { aspect-ratio: 5.8 / 1; }
-.linking-code-image img, .linking-success-image img { width: 100%; height: 100%; object-fit: cover; }
-.linking-full-size { color: var(--gold); text-decoration: none; }
-.linking-full-size span { display: block; padding: .42rem .65rem; font-size: .76rem; font-weight: 700; }
-.linking-full-size:hover span { text-decoration: underline; text-underline-offset: .2rem; }
-
-
-html:has(.linking-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
-.linking-viewer {
-  width: min(80rem, calc(100% - 1rem));
-  max-width: calc(100% - 1rem);
-  max-height: calc(100dvh - 1rem);
-  margin: auto;
-  padding: 0;
-  overflow: hidden;
+  background: #e9e6d5;
+  background-image: linear-gradient(#113d3108 1px, transparent 1px), linear-gradient(90deg, #113d3108 1px, transparent 1px);
+  background-size: 17px 17px;
   color: var(--text);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: .75rem;
 }
-.linking-viewer[open] { display: flex; flex-direction: column; }
-.linking-viewer::backdrop { background: rgb(5 7 13 / 88%); }
-.linking-viewer-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem 1rem;
-  padding: .55rem .75rem;
-  border-bottom: 1px solid var(--border);
-}
-.linking-viewer-toolbar h2 { margin: 0; font-size: 1rem; }
-.linking-viewer-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
-.linking-viewer-controls button {
-  min-height: 44px;
-  padding: .35rem .65rem;
-  border: 1px solid var(--border);
-  border-radius: .45rem;
-  background: var(--deep);
-  color: var(--text);
-  font: inherit;
-  font-size: .85rem;
-  cursor: pointer;
-}
-.linking-viewer-controls button:hover,
-.linking-viewer-controls button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
-.linking-viewer button:focus-visible,
-.linking-viewer-image:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
-.linking-viewer-image { overflow: auto; min-height: 0; background: var(--deep); }
-.linking-viewer-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 72dvh;
-  object-fit: contain;
-}
-.linking-viewer-image.is-zoomed img { width: 1954px; max-width: none; max-height: none; }
 
-.after-joining { margin-block: 1.1rem 3.3rem; }
-.voice-tip {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: .75rem;
-  background: linear-gradient(110deg, #293552, var(--panel) 64%);
-}
+.step-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; padding-top: 1rem; }
+.step h3 { display: flex; align-items: center; gap: .65rem; font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.2; }
+.step-number { display: grid; flex: none; place-items: center; color: var(--berry); font: bold 1.35rem/1 var(--mono); font-variant-numeric: lining-nums; }
+.step-body p { margin: 0; color: var(--muted); font-size: .98rem; }
+.step-body .step-note { margin-top: auto; padding-top: .25rem; color: var(--berry); font-size: .9rem; }
+.step-actions { display: flex; flex-wrap: wrap; gap: .35rem .75rem; margin-top: auto; padding-top: .35rem; }
+.step-actions a { font-size: .94rem; }
+
+/* ---------- Mic tip ---------- */
+
+.after-joining { margin-block: 2.2rem 3.3rem; }
+.voice-tip { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--rule); border-radius: 2px; background: var(--tint); }
 .voice-tip h2 { margin-bottom: .2rem; font-family: inherit; font-size: 1rem; }
-.voice-tip p { font-size: .9rem; }
+.voice-tip p { margin: 0; color: var(--muted); font-size: .98rem; }
 .voice-keys { display: flex; flex: none; align-items: center; gap: 4px; }
-.voice-keys span { width: 3px; height: 11px; border-radius: 2px; background: var(--cyan); }
-.voice-keys span:nth-of-type(2), .voice-keys span:nth-of-type(3) { height: 22px; }
-.voice-keys kbd {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  margin-inline: .12rem;
-  place-items: center;
-  border: 1px solid #6e97ac;
-  border-radius: .35rem;
-  background: #253b53;
-  box-shadow: 0 3px 0 var(--deep);
-  color: var(--text);
-  font: 750 .95rem var(--mono);
-}
-footer { border-top: 1px solid var(--border); background: var(--deep); }
+.voice-keys kbd { display: grid; width: 32px; height: 32px; margin-inline: .12rem; place-items: center; border: 1px solid #6e97ac; border-radius: .35rem; background: var(--pine); box-shadow: 0 3px 0 var(--pine-deep); color: #fff; font: 700 .95rem var(--mono); }
+
+/* ---------- Footer ---------- */
+
+footer { border-top: 1px solid #31384a; background: var(--pine-deep); }
 .footer-inner { min-height: 65px; color: var(--muted); font-size: .82rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
 
-.player-hero-inner { padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 4.8rem); }
-.player-hero h1 { color: var(--cyan); }
-.player-hero p { margin: .9rem 0 1.4rem; color: var(--muted); font-size: 1.07rem; }
-.player-hero .address-panel { margin-top: 1rem; }
-.player-jumps { flex-wrap: wrap; gap: .5rem; }
-.player-jumps a {
-  padding: .47rem .7rem;
-  border: 1px solid #4a526b;
-  border-radius: .38rem;
-  background: #182335f0;
-  color: var(--text);
-  font-size: .83rem;
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; }
+  .step { display: grid; grid-template-columns: minmax(220px, 36%) 1fr; gap: 1.25rem; }
+  .step-body { padding: 0; }
+  .pack { grid-template-columns: 1fr auto; }
+  .pack code { grid-area: 3 / 1 / auto / -1; }
+  .launcher-download { grid-area: 1 / 2; }
 }
-.player-jumps a:hover { background: #273550; color: var(--cyan); }
-.player-content { padding-block: 2.35rem 3rem; }
-.player-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95rem; }
-.player-card {
-  padding: 1.15rem;
-  border: 1px solid var(--border);
-  border-top: 2px solid color-mix(in srgb, var(--player-accent) 66%, var(--border));
-  border-radius: .55rem;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--player-accent) 7%, var(--panel)), var(--panel) 68%);
-  scroll-margin-top: 1.1rem;
-}
-.player-storage { --player-accent: var(--green); }
-.player-travel { --player-accent: var(--gold); }
-.player-calls { --player-accent: var(--lavender); }
-.player-voice { --player-accent: var(--cyan); }
-.player-card-header { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
-.player-card-header h2, .player-card-header h3 { font: 700 clamp(1.42rem, 2.75vw, 1.85rem)/1.1 var(--display); letter-spacing: -.04em; }
-.player-card-header p { margin: .2rem 0 0; color: var(--player-accent); font-size: .78rem; font-weight: 650; }
-.player-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  flex: none;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--player-accent) 44%, transparent);
-  border-radius: .52rem;
-  background: color-mix(in srgb, var(--player-accent) 14%, var(--panel));
-  color: var(--player-accent);
-  font-size: 1.28rem;
-}
-.player-card > p, .action-list { margin: .75rem 0; color: var(--muted); font-size: .91rem; }
-.command-demo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem .7rem;
-  padding: .65rem .75rem;
-  border: 1px solid color-mix(in srgb, var(--player-accent) 34%, var(--border));
-  border-radius: .45rem;
-  background: var(--deep);
-  color: var(--text);
-  font-size: .81rem;
-}
-.command-demo [aria-hidden] { color: var(--player-accent); }
-.command-demo code, .command-demo kbd, .command-list dt code, .command-list dt kbd {
-  display: inline-block;
-  padding: .16em .4em;
-  border-radius: .25rem;
-  background: color-mix(in srgb, var(--player-accent) 12%, var(--panel));
-  color: var(--player-accent);
-  font: 650 .88em/1.45 var(--mono);
-  overflow-wrap: anywhere;
-}
-.command-demo code, .command-demo kbd { font-size: .97em; }
-.command-list { margin: .5rem 0 0; }
-.command-list > div {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 2.6fr);
-  align-items: baseline;
-  gap: .2rem .7rem;
-  padding: .43rem 0;
-  border-top: 1px solid var(--border);
-  font-size: .85rem;
-}
-.command-list dt { color: var(--text); font-weight: 650; }
-.command-list dd { margin: 0; color: var(--muted); }
-.command-list dd code { color: var(--text); font: .88em var(--mono); overflow-wrap: anywhere; }
-.action-list { padding-left: 1.15rem; }
-.action-list li + li { margin-top: .4rem; }
-.action-list li::marker { color: var(--player-accent); }
-.plugin-docs { display: inline-block; margin-top: .5rem; color: var(--player-accent); font-size: .82rem; font-weight: 700; text-underline-offset: .2rem; }
-.plugin-docs:hover { color: var(--text); }
-.player-extras { margin-top: 2.5rem; }
 @media (max-width: 900px) {
-  .shell { width: calc(100% - 48px); }
   .step-visual { padding-inline: .75rem; }
-  .steps, .pack-grid { gap: .7rem; }
 }
-
 @media (max-width: 740px) {
-  .hero { min-height: 0; }
-  .hero-collage {
-    position: relative;
-    z-index: auto;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    container-type: normal;
-  }
-  .hero-collage::before { display: none; }
-  .hero-art {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 330px;
-    border-bottom: 1px solid var(--border);
-    object-fit: cover;
-    object-position: center 47%;
-  }
-  .player-hero .hero-art { max-height: 250px; object-position: center 51%; }
-  .hero::after, .player-hero::after { display: none; }
-  .hero-inner, .player-hero-inner { padding-block: 2.2rem 2.45rem; }
-  .pack-heading { flex-wrap: wrap; }
-  .pack-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; gap: .85rem; }
-  .step { display: grid; grid-template-columns: minmax(160px, .8fr) 1fr; }
-  .step-visual { border-bottom: 0; border-right: 1px solid var(--border); }
-  .linking-steps { grid-template-columns: 1fr; }
-  .linking-minecraft { grid-row: auto; }
-  .player-grid { grid-template-columns: 1fr; }
+  .header-inner { flex-wrap: wrap; gap: .3rem 1rem; padding-block: .9rem .75rem; }
+  .hero-motion { max-height: 330px; aspect-ratio: 2 / 1; }
+  h1 { font-size: clamp(2.55rem, 11.5vw, 3.5rem); }
 }
-
+@media (max-width: 590px) {
+  .step { display: flex; gap: .9rem; }
+  .pack { grid-template-columns: 1fr; gap: .4rem; }
+  .launcher-download { grid-area: 4 / 1; justify-self: start; }
+}
 @media (max-width: 480px) {
-  .shell { width: calc(100% - 32px); }
-  .header-inner { min-height: 56px; }
-  .brand { gap: .45rem; }
-  .brand-name { font-size: .76rem; }
-  .brand small { font-size: .55rem; letter-spacing: .08em; }
-  .brand-mark { width: 27px; height: 27px; }
-  nav { gap: .7rem; font-size: .81rem; }
-  .site-header nav { gap: .55rem; }
-  .site-header .minecraft-button { padding: .35rem .45rem; font-size: .74rem; }
-  .hero-inner, .player-hero-inner { padding-block: 1.65rem 2rem; }
-  h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
-  .hero-copy { margin-top: .8rem; }
-  .packs, .setup, .linking { padding-top: 2.2rem; }
-  .step { display: flex; }
-  .step-visual { min-height: 130px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .setup, .linking { padding-top: 2.2rem; }
+  .step-visual { min-height: 118px; }
   .voice-tip { gap: .75rem; padding-inline: .85rem; }
   .voice-keys { gap: 2px; }
-  .voice-keys span { width: 2px; }
-  .player-hero p { font-size: .97rem; }
-  .player-content { padding-block: 1.25rem 2.2rem; }
-  .player-card { padding: .9rem; }
-  .command-list > div { grid-template-columns: 1fr; }
-  .player-extras { margin-top: 1.8rem; }
   .footer-inner { flex-wrap: wrap; gap: .4rem 1rem; padding-block: .85rem; }
 }
 
-@media (max-width: 425px) {
-  .header-inner { gap: .55rem; }
-  .brand-name { font-size: .65rem; }
-  .brand small { display: none; }
-  .site-header nav { gap: .45rem; }
-}
-
-@media (max-width: 380px) {
-  .brand-name { display: none; }
-}
-
-@media (max-width: 360px) {
-  .header-inner { gap: .375rem; }
-  .site-header nav { gap: .3rem; font-size: .76rem; }
-  .site-header .minecraft-button { padding-inline: .35rem; }
+/* Standalone links get a full finger-sized row on touch screens. */
+:is(.site-header nav, .step-actions, .footer-links) a, .launcher-download { min-height: 24px; }
+@media (pointer: coarse) {
+  :is(.site-header nav, .step-actions, .footer-links) a, .launcher-download { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; }
+  .step-actions, .footer-links { row-gap: 0; }
+  .discord-fallback button { width: 44px; height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
+  .hero-motion-video { visibility: hidden; }
+  button:active { transform: none; }
 }
 
-
-/* Christmas field guide. Scope the paper palette to public reading areas;
-   the handbook and the dark screenshot viewer retain their own tokens. */
-.holiday-guide {
-  --pine: #123d31;
-  --berry: #96253a;
-  --paper: #fcf7e9;
-  --body-ink: #1b352d;
-  --rule: #ccc9b6;
-  --cyan: #ffda91;
-  --muted: #e0e8de;
-  --deep: #0d3027;
-  --display: Georgia, "Times New Roman", serif;
-  color-scheme: light;
-  background: var(--paper);
-  font-family: "Segoe UI", system-ui, sans-serif;
-}
-.holiday-guide .shell {width: min(1120px, 90%);}
-.holiday-guide .site-header {background: var(--pine); border-bottom: 1px solid #ffffff38;}
-.holiday-guide .site-header::before {
-  height: 5px;
-  background: repeating-linear-gradient(120deg, #a52d40 0 12px, var(--paper) 12px 17px, #a52d40 17px 20px, var(--paper) 20px 25px);
-}
-.holiday-guide .brand-name {font: 900 .94rem/1 system-ui,sans-serif; letter-spacing: -.02em;}
-.holiday-guide .brand-mark {background: transparent; border: 0;}
-.holiday-guide .brand-mark i {width: 29px; height: 32px;}
-.holiday-guide .header-inner {min-height: 62px;}
-.holiday-guide .site-header nav {flex-wrap: wrap; justify-content: flex-end;}
-.holiday-guide .minecraft-button,
-.holiday-guide .player-jumps a {
-  color: var(--paper); background: none; padding: .3rem 0; border: 0; font-size: .91rem;
-}
-.holiday-guide .player-jumps a,
-.holiday-guide .minecraft-button:hover,
-.holiday-guide .site-header nav a:hover {text-decoration: underline; text-underline-offset: .25em; color: var(--cyan);}
-.holiday-guide :is(.hero,.player-hero) {
-  min-height: 0; background: var(--pine); border: none;
-  grid-template-columns: 47% 49%; justify-content: space-between;
-  padding: clamp(2rem,3.6vw,3.3rem) max(5%, calc(50% - 560px));
-}
-.holiday-guide :is(.hero,.player-hero)::after,
-.holiday-guide .hero-collage::before {content:none;}
-.holiday-guide :is(.hero-inner,.player-hero-inner) {
-  width:100%; padding:0; margin:0; grid-area: 1 / 1;
-}
-.holiday-guide .hero-collage {
-  position: relative; inset:auto; z-index:0; width:100%; height:auto; container-type: normal;
-  transform: rotate(1.6deg); border: 7px solid var(--paper);
-  box-shadow: 0 6px 12px #031f1b66;
-}
-.holiday-guide .hero-collage .hero-art {display:block; width:100%; height:auto; max-height:none; border:0;}
-.holiday-guide h1 {
-  font: bold clamp(2.7rem,5.1vw,4.45rem)/.99 var(--display);
-  color:var(--paper); letter-spacing:-.045em;
-}
-.holiday-guide h1 em {font-style:italic; margin-top:0;}
-.holiday-guide :is(.hero-copy,.player-hero p) {max-width:45ch; font-size:1.04rem; margin:1rem 0 1.2rem;}
-.holiday-guide .primary-button {
-  background:#b52e42; border:1px solid #ee8b85; color:white;
-  box-shadow:0 3px 0 #720e23; border-radius:2px; font-weight:700; gap:.6rem;
-}
-.holiday-guide .primary-button:hover {background:#982237;}
-.holiday-guide .requirements {margin-top:1.25rem; gap:0 .65rem;}
-.holiday-guide .requirements li {background:none; padding:0; border:0; font-size:.84rem; font-weight:500;}
-.holiday-guide .requirements li + li::before {content:"•"; margin-right:.65rem; color:var(--cyan);}
-.holiday-guide .player-jumps {gap:.25rem 1.1rem;}
-.holiday-guide .player-hero .address-panel {background:none; border:none; padding:0; box-shadow:none;}
-
-/* Use the same ink, rules and heading scale on both sides of the guide. */
-.holiday-guide main > .shell {
-  --text: var(--body-ink);
-  --muted: #42564e;
-  --border: var(--rule);
-  --panel: var(--paper);
-  --green: #155c45;
-  --gold: #854012;
-  --cyan: var(--berry);
-  --lavender: var(--berry);
-  color:var(--text);
-}
-.holiday-guide main > .shell a:not(.address-panel,.linking-full-size) {
-  color:var(--berry); font-weight:650; text-decoration: underline;
-  text-decoration-thickness:1px; text-underline-offset:.23em;
-}
-.holiday-guide main > .shell a:not(.address-panel,.linking-full-size):hover {color:var(--pine); text-decoration-thickness:2px;}
-.holiday-guide :is(.pack-downloads,.pack-downloads:hover) {border:none; padding:0; background:none; font-size:.96rem;}
-.holiday-guide .section-heading h2 {font-size:clamp(1.85rem,3vw,2.5rem); letter-spacing:-.035em; font-weight:bold; color:var(--pine);}
-.holiday-guide .pack-heading {align-items:baseline; flex-wrap:wrap;}
-.holiday-guide .pack-heading > div {flex:1 1 32rem;}
-.holiday-guide .pack-heading p {max-width:72ch;}
-.holiday-guide .pack-grid {display:block; border-top:2px solid var(--pine);}
-.holiday-guide .pack {
-  display:grid; grid-template-columns: 30% 1fr auto; align-items:center;
-  gap:.2rem 1rem; padding:1rem 0; border:0; border-bottom:1px solid var(--rule);
-  background:none; border-radius:0;
-}
-.holiday-guide .pack-title {margin:0; grid-row:span 2;}
-.holiday-guide .pack-title h3 {font-size:1.1rem;}
-.holiday-guide .archive-icon {color:var(--green); background:none; border:none; width:20px;}
-.holiday-guide .pack code {color:var(--muted); font-size:.84rem; grid-column:2; grid-row:2;}
-.holiday-guide .pack p {margin:0; font-size:.96rem; grid-area:1 / 2;}
-.holiday-guide .pack p strong {font-weight:600; color:var(--text);}
-.holiday-guide .launcher-download {margin:0; font-size:.9rem; grid-area:1 / 3 / 3;}
-.holiday-guide .pack-next {font-size:.97rem; margin-top:1.15rem;}
-
-.holiday-guide :is(.step,.linking-step,.player-card) {
-  background:none; border:none; border-radius:0; padding:0; overflow:visible;
-}
-.holiday-guide :is(.steps,.linking-steps,.player-grid) {gap:1.45rem 2.5rem;}
-.holiday-guide .step-visual {
-  --text:white; --muted:#ebe8da; --cyan:#ffda91; --green:#b6ef7c; --lavender:#e0c7ff;
-  background-color:#e9e6d5;
-  background-image:linear-gradient(#113d3108 1px,transparent 1px),linear-gradient(90deg,#113d3108 1px,transparent 1px);
-  border:0; min-height:118px; color:var(--text);
-}
-.holiday-guide .step-visual a:focus-visible {outline-color:var(--pine);}
-.holiday-guide .step-body {padding:1rem 0 0;}
-.holiday-guide .step-body .step-note {font-size:.9rem; color:var(--berry);}
-.holiday-guide .step-actions a {font-size:.94rem;}
-.holiday-guide :is(.step-number,.linking-number) {
-  background:none; border:0; color:var(--berry); font:bold 1.35rem/1 var(--display); width:auto; height:auto;
-}
-.holiday-guide .linking-minecraft {justify-content:start;}
-.holiday-guide .linking-image {border-radius:2px; border:0;}
-.holiday-guide .linking-full-size {color:#ffda91;}
-.holiday-guide .linking-full-size span {font-size:.9rem;}
-.holiday-guide :is(.linking-step p,.step-body p,.voice-tip p) {font-size:.98rem;}
-.holiday-guide :is(p code,p kbd,.command-demo,.voice-tip) {background:#edead8; border:none; border-radius:2px;}
-.holiday-guide .voice-tip {border-left:4px solid var(--pine);}
-.holiday-guide .voice-keys kbd {background:var(--pine); color:white;}
-.holiday-guide .player-card {border-top:2px solid var(--pine); padding-block:1.15rem; --player-accent:var(--pine);}
-.holiday-guide .player-icon {border:none; background:none; width:auto;}
-.holiday-guide .player-card-header :is(h2,h3) {letter-spacing:-.025em;}
-.holiday-guide :is(.player-card-header p,.plugin-docs,.command-demo,.command-list > div) {font-size:.94rem;}
-.holiday-guide .command-list dt :is(code,kbd) {padding-inline:0; background:none;}
-.holiday-guide .linking-viewer {color-scheme:dark;}
-.holiday-guide button:focus-visible {outline:2px solid #ffda91; outline-offset:2px;}
-
-@media (max-width:960px) {
-  .holiday-guide .steps {grid-template-columns:1fr;}
-  .holiday-guide .step {display:grid; grid-template-columns: minmax(220px, 36%) 1fr; gap:1.25rem;}
-  .holiday-guide .step-body {padding:0;}
-  .holiday-guide .pack {grid-template-columns: 1fr auto;}
-  .holiday-guide .pack-title {grid-row:auto;}
-  .holiday-guide .pack p {grid-area:2 / 1 / auto / -1;}
-  .holiday-guide .pack code {grid-area:3 / 1 / auto / -1;}
-  .holiday-guide .launcher-download {grid-area:1 / 2;}
-}
-@media (max-width:740px) {
-  .holiday-guide :is(.hero,.player-hero) {grid-template-columns:100%; padding-block:1.6rem 2rem; gap:1.55rem;}
-  .holiday-guide .hero-collage {max-width:400px; margin:auto; border-width:5px;}
-  .holiday-guide h1 {font-size:clamp(2.55rem,11.5vw,3.5rem);}
-  .holiday-guide :is(.hero-copy,.player-hero p) {font-size:1rem; margin-block:.8rem 1rem;}
-  .holiday-guide .requirements {font-size:.8rem; gap:.15rem .4rem; margin-top:1rem;}
-  .holiday-guide .requirements li + li::before {margin-right:.4rem;}
-  .holiday-guide .header-inner {flex-wrap:wrap; gap:.3rem 1rem; padding-block:.75rem;}
-  .holiday-guide .site-header nav {justify-content:start; gap:.25rem 1rem; font-size:.85rem;}
-  .holiday-guide .site-header .minecraft-button {padding:0; font-size:inherit;}
-  .holiday-guide .brand-name {display:block;}
-  .holiday-guide .brand small {display:none;}
-}
-@media (max-width:590px) {
-  .holiday-guide .step {display:flex; gap:.9rem;}
-  .holiday-guide .pack {grid-template-columns:1fr; gap:.4rem;}
-  .holiday-guide .launcher-download {grid-area:4 / 1; justify-self:start;}
-  .holiday-guide .hero-actions {gap:1rem;}
-  .holiday-guide .requirements li {font-size:.77rem;}
+/* The menu sits in the corner, as far from the side as it is from the lights above. */
+@media (min-width: 741px) {
+  .site-header .header-inner { width: auto; margin-inline: clamp(16px, 1.5vw, 26px); }
+  .has-world .site-header .header-inner { padding-top: 12px; }
 }
 
-
-
-/* Keep both secondary routes together when the three actions no longer fit. */
-@media (max-width:1220px) {
-  .holiday-guide .hero-actions {
-    display:grid;
-    grid-template-columns:max-content max-content;
-    justify-content:start;
-    gap:.75rem 1rem;
-  }
-  .holiday-guide .primary-button {grid-column:1 / -1; justify-self:start;}
-}
-
-
-
-/* Review pass 2: a bigger postcard, a dedicated pack section, and clear Discord actions. */
-.holiday-guide {
-  --pine:#0b3027;
-  --deep:#08251f;
-  --paper:#f0e7d3;
-  --rule:#c3baa1;
-  --berry:#90243b;
-  --postcard:#fff7e5;
-  --discord-fill:#40214b;
-  --discord-hover:#542e62;
-  --discord-text:#fff7fc;
-}
-.holiday-guide :is(.hero,.player-hero) {
-  grid-template-columns:minmax(0,39%) minmax(0,58%);
-  padding-block:clamp(1.8rem,3vw,3rem);
-  padding-left:max(5%, calc(50% - 560px));
-  padding-right:max(4%, calc(50% - 610px));
-}
-.holiday-guide .hero-collage {
-  transform:rotate(1deg);
-  border-color:var(--postcard);
-  border-width:6px;
-}
-.holiday-guide .requirements {color:#e8dfcd;}
-.holiday-guide .hero-actions .primary-button {
-  min-height:46px;
-  color:#fff;
-  background:#ab2941;
-  border-color:#d16a75;
-}
-.holiday-guide .hero-actions .primary-button:hover {background:#8c2036;}
-
-.holiday-guide .packs {
-  margin-block:clamp(1.25rem,3vw,2.5rem) 0;
-  padding:clamp(1.05rem,3vw,2rem);
-  --panel:#fcf3e0;
-  background:var(--panel);
-  border:1px solid #aa9e7e;
-  border-top:5px solid var(--berry);
-}
-.holiday-guide .packs .pack-heading {
-  align-items:start;
-  gap:1rem 1.5rem;
-  padding-bottom:.2rem;
-}
-.holiday-guide .packs .pack-heading > div {flex-basis:25rem;}
-.holiday-guide .packs .section-heading h2 {
-  font-size:clamp(2.1rem,4.3vw,3.3rem);
-  line-height:1;
-}
-.holiday-guide .packs .pack-grid {border-top:2px solid var(--pine);}
-.holiday-guide .packs .pack-title h3 {font-size:1.14rem;}
-.holiday-guide .packs .pack code {color:#5b5244;}
-
-.holiday-guide :is(.site-header, .player-hero, .discord-fallback) a.discord-action,
-.holiday-guide main > .shell a.discord-action:not(.address-panel),
-.holiday-guide main > .packs a.pack-quick-link {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:.45em;
-  min-height:40px;
-  max-width:100%;
-  padding:.46em .76em;
-  border:1px solid #8d689b;
-  border-radius:2px;
-  background:var(--discord-fill);
-  color:var(--discord-text);
-  font-size:.9rem;
-  font-weight:700;
-  text-align:start;
-  text-decoration:none;
-  white-space:normal;
-}
-.holiday-guide :is(.site-header,.player-hero,.discord-fallback) a.discord-action:hover,
-.holiday-guide main > .shell a.discord-action:not(.address-panel):hover,
-.holiday-guide main > .packs a.pack-quick-link:hover  {
-  color:var(--discord-text);
-  background:var(--discord-hover);
-  text-decoration:underline;
-  text-underline-offset:.23em;
-}
-.holiday-guide main > .packs a.pack-quick-link {
-  border-color:#7b2134;
-  background:var(--berry);
-  font-size:.98rem;
-  padding:.58em .85em;
-}
-.holiday-guide main > .packs a.pack-quick-link:hover {background:#702136;}
-.holiday-guide main > .shell a:focus-visible {outline-color:var(--pine);}
-.holiday-guide main > .shell a.address-panel.discord-action {
-  border-color:#957da4;
-  background:var(--discord-fill);
-}
-.holiday-guide main > .shell a.address-panel.discord-action:hover {background:var(--discord-hover);}
-.holiday-guide .player-hero a.address-panel.discord-action {
-  display:block;
-  width:max-content;
-  padding:.5rem .75rem;
-  color:var(--discord-text);
-}
-.holiday-guide a.address-panel.discord-action strong {text-decoration:underline; text-underline-offset:.2em;}
-
-@media (max-width:740px) {
-  .holiday-guide :is(.hero,.player-hero) {
-    grid-template-columns:100%;
-    padding-inline:5%;
-    padding-block:1.5rem 1.8rem;
-    gap:1.4rem;
-  }
-  .holiday-guide .hero-collage {max-width:540px; border-width:5px;}
-  .holiday-guide .site-header a.discord-action {min-height:34px; font-size:.82rem;}
-  .holiday-guide .packs .pack-heading > div {flex-basis:100%;}
-}
-
-
-
-/* Match the narrower masthead column even on wide screens. */
-.holiday-guide .hero-actions {
-  display:grid;
-  grid-template-columns:max-content max-content;
-  justify-content:start;
-  gap:.75rem 1rem;
-}
-.holiday-guide .primary-button {grid-column:1 / -1; justify-self:start;}
-.holiday-guide main > .packs {--panel:#fcf3e0;}
-.holiday-guide main > .packs a.pack-quick-link.discord-action {
-  border-color:#7b2134;
-  background:var(--berry);
-  font-size:.98rem;
-  padding:.58em .85em;
-}
-.holiday-guide main > .packs a.pack-quick-link.discord-action:hover {background:#702136;}
-
-
-
-/* Christmas masthead: evergreen fades into the full-bleed community collage. */
-.holiday-guide .site-header {position:relative;}
-.holiday-guide .site-header::after {
-  position:absolute;
-  inset:4px 0 auto;
-  display:block;
-  height:16px;
-  pointer-events:none;
-  content:"";
-  background: left top / 150px 16px repeat-x url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='16' viewBox='0 0 150 16'%3E%3Cpath d='M0 0 Q15 6 30 0 Q45 6 60 0 Q75 6 90 0 Q105 6 120 0 Q135 6 150 0' fill='none' stroke='%23577e64' stroke-width='1.2'/%3E%3Cpath d='M15 3v2m30-2v2m30-2v2m30-2v2m30-2v2' stroke='%23729779' stroke-width='2.4'/%3E%3Cg opacity='.3'%3E%3Cellipse cx='15' cy='9' rx='6' ry='5' fill='%23ff5f64'/%3E%3Cellipse cx='45' cy='9' rx='6' ry='5' fill='%23ffd071'/%3E%3Cellipse cx='75' cy='9' rx='6' ry='5' fill='%2357d7f2'/%3E%3Cellipse cx='105' cy='9' rx='6' ry='5' fill='%2375e38d'/%3E%3Cellipse cx='135' cy='9' rx='6' ry='5' fill='%23ff91b4'/%3E%3C/g%3E%3Cellipse cx='15' cy='8.5' rx='2.9' ry='3.7' fill='%23ff7778'/%3E%3Cellipse cx='45' cy='8.5' rx='2.9' ry='3.7' fill='%23ffe494'/%3E%3Cellipse cx='75' cy='8.5' rx='2.9' ry='3.7' fill='%238ee7ff'/%3E%3Cellipse cx='105' cy='8.5' rx='2.9' ry='3.7' fill='%239aefa7'/%3E%3Cellipse cx='135' cy='8.5' rx='2.9' ry='3.7' fill='%23ffb0cd'/%3E%3Cpath d='M14 8h.5m29.5 0h.5m29.5 0h.5m29.5 0h.5m29.5 0h.5' stroke='%23fff' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");
-}
-.holiday-guide .header-inner {min-height:68px; padding-top:4px;}
-.holiday-guide :is(.hero,.player-hero) {
-  min-height:clamp(445px,37vw,565px);
-  padding:clamp(2rem,4.1vw,3.8rem) max(5%,calc(50% - 560px));
-  grid-template-columns:minmax(0,43%) auto;
-}
-.holiday-guide :is(.hero,.player-hero) .hero-collage {
-  position:absolute;
-  z-index:-2;
-  inset:0 0 0 auto;
-  width:clamp(70.5%,calc(clamp(445px,37vw,565px) * 1.77778),74.5%);
-  height:100%;
-  max-width:none;
-  border:0;
-  margin:0;
-  transform:none;
-  box-shadow:none;
-}
-.holiday-guide :is(.hero,.player-hero) .hero-art {
-  width:100%;
-  height:100%;
-  max-height:none;
-  object-fit:cover;
-  object-position:center 48%;
-}
-.holiday-guide :is(.hero,.player-hero)::after {
-  content:"";
-  display:block;
-  background:
-    linear-gradient(90deg, var(--pine) 23%, #0b3027f5 31%, #0b3027d6 38%, #0b302759 48%, transparent 62%),
-    linear-gradient(0deg,#07251f80,transparent 24%);
-}
-@media (max-width:740px) {
-  .holiday-guide .header-inner {padding-top:.9rem;}
-  .holiday-guide :is(.hero,.player-hero) {
-    min-height:0;
-    grid-template-columns:100%;
-    padding:1.45rem 0 0;
-    gap:.45rem;
-  }
-  .holiday-guide :is(.hero,.player-hero)::after {content:none;}
-  .holiday-guide :is(.hero-inner,.player-hero-inner) {width:90%; margin-inline:auto;}
-  .holiday-guide :is(.hero,.player-hero) .hero-collage {
-    position:relative;
-    z-index:0;
-    inset:auto;
-    width:100%;
-    height:clamp(183px,56.25vw,380px);
-    mask-image:linear-gradient(180deg,transparent,#000 26px);
-  }
-  .holiday-guide :is(.hero,.player-hero) .hero-art {object-position:center;}
-}
-
-
-
-/* Match the current public site's stitched collage and framing; use this preview's pine tint. */
-@media (min-width:741px) {
-  .holiday-guide .hero {min-height:clamp(450px,39vw,595px);}
-  .holiday-guide :is(.hero,.player-hero) .hero-collage {
-    width:73%;
-    container-type:size;
-  }
-  .holiday-guide :is(.hero,.player-hero) .hero-collage::before {content:"";}
-  .holiday-guide :is(.hero,.player-hero) .hero-art {display:none;}
-  .holiday-guide :is(.hero,.player-hero)::after {
-    background:
-      linear-gradient(90deg,var(--pine) 24%,#0b3027e6 34%,#0b302738 57%,transparent 74%),
-      linear-gradient(0deg,#0b302770,transparent 34%);
-  }
-}
-@media (max-width:740px) {
-  .holiday-guide :is(.hero,.player-hero) .hero-collage {
-    height:auto;
-    mask-image:none;
-  }
-  .holiday-guide :is(.hero,.player-hero) .hero-art {
-    height:auto;
-    max-height:330px;
-    object-position:center 47%;
-  }
-  .holiday-guide .player-hero .hero-art {max-height:250px; object-position:center 51%;}
-}
-
-/* The live Discord button shape in Christmas colors. */
-.holiday-guide a.discord-action,
-.holiday-guide a.minecraft-button,
-.holiday-guide .hero-actions a.primary-button {
-  border-radius:.45rem;
-}
-.holiday-guide .site-header a.minecraft-button.discord-action,
-.holiday-guide .discord-fallback a.minecraft-button {
-  min-height:40px;
-  padding:.55rem .7rem;
-  border:1px solid #b48f86;
-  background:rgb(175 100 119 / 27%);
-  color:#fff0de;
-  font-size:.85rem;
-  font-weight:750;
-  text-decoration:none;
-}
-.holiday-guide .site-header a.minecraft-button.discord-action:hover,
-.holiday-guide .discord-fallback a.minecraft-button:hover {
-  background:rgb(175 100 119 / 43%);
-  color:#fff0de;
-}
-.holiday-guide .site-header a.minecraft-button.discord-action span[aria-hidden] {
-  white-space:nowrap;
-}
-.holiday-guide .hero-actions a.primary-button {
-  background:rgb(169 38 62 / 86%);
-  border-color:#db9c9e;
-  box-shadow:none;
-}
-.holiday-guide .hero-actions a.primary-button:hover {
-  background:rgb(151 31 58 / 97%);
-}
-.holiday-guide main > .packs a.pack-quick-link.discord-action,
-.holiday-guide main > .shell a.address-panel.discord-action {
-  background:rgb(119 38 64 / 12%);
-  border-color:#ab7484;
-  color:#62172c;
-}
-.holiday-guide main > .packs a.pack-quick-link.discord-action:hover,
-.holiday-guide main > .shell a.address-panel.discord-action:hover {
-  background:rgb(119 38 64 / 20%);
-  color:#591226;
-}
-.holiday-guide main > .shell a.address-panel.discord-action :is(.address-label,strong,span[aria-hidden]) {
-  color:inherit;
-}
-.holiday-guide .player-hero a.address-panel.discord-action {
-  background:rgb(175 100 119 / 27%);
-  border:1px solid #b48f86;
-  color:#fff0de;
-}
-.holiday-guide .player-hero a.address-panel.discord-action:hover {
-  background:rgb(175 100 119 / 43%);
-}
-.holiday-guide .player-hero a.address-panel.discord-action :is(.address-label,strong,span[aria-hidden]) {
-  color:inherit;
-}
-@media (max-width:480px) {
-  .holiday-guide .site-header a.minecraft-button.discord-action {
-    min-height:36px;
-    padding:.4rem .57rem;
-    font-size:.79rem;
-  }
-}
-
-
-.holiday-guide .site-header a.minecraft-button.discord-action,
-.holiday-guide .discord-fallback a.minecraft-button,
-.holiday-guide .hero-actions a.primary-button,
-.holiday-guide main > .packs a.pack-quick-link.discord-action,
-.holiday-guide main > .shell a.address-panel.discord-action,
-.holiday-guide .player-hero a.address-panel.discord-action {border-radius:.45rem;}
-/* The hero offers two setup paths; pack downloads are linked in the pack section. */
-.holiday-guide .hero-actions {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:.65rem 1.15rem;
-}
-.holiday-guide .hero-actions .manual-link {
-  display:inline-flex;
-  min-height:44px;
-  align-items:center;
-  gap:.3em;
-}
+/* Fan-site attribution remains readable without changing the guide layout. */
+.fan-disclaimer { margin: 0; font-size: .85rem; line-height: 1.5; }

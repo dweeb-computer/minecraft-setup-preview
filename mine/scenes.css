@@ -1,0 +1,147 @@
+/* The /link walkthrough. The stage is always 960x540 and gets scaled to fit. */
+.scene { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 1.3rem; margin: 0 0 2.2rem; }
+.scene:empty { aspect-ratio: 16 / 8; }
+.scene-screen { position: relative; align-self: start; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #05070c; box-shadow: 0 0 0 8px #16181d, 0 0 0 10px #34373f, 0 16px 26px 6px #0004; margin: 10px; }
+.scene-stage { position: absolute; top: 0; left: 0; width: 960px; height: 540px; overflow: hidden; transform-origin: 0 0; color: #fff; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; }
+.scene-side { position: relative; z-index: 2; display: flex; flex-direction: column; gap: .8rem; padding-top: 6px; }
+.scene-side h3 { font-size: 1.14rem; line-height: 1.25; }
+.scene-chapters { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.scene-chapters button { width: 100%; padding: .5rem .65rem; border: 0; border-left: 4px solid var(--rule); background: none; color: var(--muted); font: inherit; font-size: .94rem; line-height: 1.35; text-align: left; cursor: pointer; }
+.scene-chapters button:hover { background: var(--tint); }
+.scene-chapters button[aria-current] { border-color: var(--berry); background: var(--card); color: var(--ink); font-weight: 600; }
+.scene-bar { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; }
+.scene-bar button { flex: 1; min-height: 38px; border: 2px solid #000; background: #6f6f6f; box-shadow: inset 2px 2px #ffffff55, inset -2px -2px #0005; color: #fff; font: .86rem "Monocraft", monospace; text-shadow: 1px 1px #0009; cursor: pointer; }
+.scene-bar button:hover { background: #7d88bf; }
+.scene-side :is(button, input):focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
+.scene-bar input { width: 100%; height: 26px; margin: 0; accent-color: var(--berry); cursor: pointer; }
+@media (max-width: 900px) { .scene { grid-template-columns: 1fr; } }
+
+/* On the Setup page the monitor hangs on a spruce wall. */
+.has-world .scene { width: min(1480px, 100vw - 60px); margin-left: 50%; translate: -50% 0; grid-template-columns: minmax(0, 1fr) 290px; padding: 24px; border: 3px solid #000; background: radial-gradient(90% 90% at 40% 30%, #0000 30%, #000b), linear-gradient(#0003, #0003), url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/spruce_planks.png") 0 0 / 48px; image-rendering: pixelated; box-shadow: inset 0 0 0 3px #ffffff14; }
+.has-world .scene-side h3 { color: #fff; font: 400 24px/1.15 var(--pixel); text-shadow: 3px 3px #0008; }
+.has-world .scene-chapters button { border-color: #ffffff30; background: #0000008c; color: #d6d8de; }
+.has-world .scene-chapters button:hover { background: #000000c4; color: #fff; }
+.has-world .scene-chapters button[aria-current] { border-color: #ffd75e; background: #000000d0; color: #fff; }
+.has-world .scene-bar button { min-height: 40px; border: 6px solid; border-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button.png") 3 fill / 6px; background: none; box-shadow: none; font: 400 16px/1 var(--pixel); text-shadow: 2px 2px #3f3f3f; image-rendering: pixelated; }
+.has-world .scene-bar button:hover { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_highlighted.png"); }
+.has-world .scene-bar input { accent-color: #ffd75e; }
+.has-world .scene-side :is(button, input):focus-visible { outline-color: #fff; }
+@media (max-width: 900px) { .has-world .scene { width: auto; margin-left: 0; translate: none; grid-template-columns: 1fr; padding: 10px; } }
+
+/* ---------- Desktop ---------- */
+
+.scene-stage * { box-sizing: border-box; }
+.scene-stage p { margin: 0; }
+.scene-stage :is(i, em, u, s) { font-style: normal; text-decoration: none; }
+.pc-cam { position: absolute; inset: 0; transform-origin: 0 0; }
+.pc-wall { position: absolute; inset: 0; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/world-blur.webp") center / cover; }
+.pc-taskbar { position: absolute; z-index: 5; bottom: 0; left: 0; width: 1600px; height: 49px; zoom: .6; background: #000; box-shadow: inset 0 1px #161616; }
+.pc-app { --on: 0; --over: 0; position: absolute; top: 4px; left: calc(var(--x) * 1px - 21px); display: grid; width: 42px; height: 41px; place-items: center; }
+.pc-app::before { position: absolute; inset: 0; border-radius: 5px; background: #ffffff1c; opacity: var(--over); content: ""; }
+.pc-app::after { position: absolute; bottom: -3px; width: 37px; height: 3px; border-radius: 1px; background: color-mix(in srgb, #76b9ed calc(var(--on) * 100%), #8d8d8d); content: ""; }
+.pc-app svg { position: relative; width: 27px; height: 27px; }
+.pc-app-start { --x: 23; } .pc-app-start::after { display: none; } .pc-app-start svg { width: 25px; }
+.pc-app-chrome { --x: 75; } .pc-app-files { --x: 125; } .pc-app-steam { --x: 175; } .pc-app-discord { --x: 225; } .pc-app-minecraft { --x: 278; --on: 1; --over: 1; } .pc-app-minecraft svg { width: 34px; height: 34px; }
+.pc-badge { position: absolute; top: 4px; right: 2px; display: grid; width: 15px; height: 15px; place-items: center; border-radius: 50%; background: #f04751; font: 600 11px/1 "Segoe UI", system-ui, sans-serif; }
+.pc-tray { position: absolute; inset: 0 0 0 auto; width: 170px; font: 13.5px/19.500px "Segoe UI", "Open Sans", "Noto Sans", system-ui, sans-serif; }
+.pc-tray > * { position: absolute; } .pc-tray svg { top: 15px; width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pc-tray svg:nth-of-type(1) { left: 0; } .pc-tray svg:nth-of-type(2) { left: 27px; } .pc-tray svg:nth-of-type(3) { left: 133px; }
+.pc-tray time { top: 5px; left: 52px; width: 80px; text-align: center; }
+.pc-window { position: absolute; visibility: hidden; opacity: 0; overflow: hidden; }
+.pc-mc-icon { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/assets/christmas-grass-block.svg") center / 24px no-repeat; }
+.pc-title { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 12px 0 6px; background: #202020; color: #fff; font-size: 12px; }
+.pc-title span { margin-left: auto; }
+.pc-mc-icon { width: 18px; height: 18px; background-size: 17px; }
+.pc-cursor { position: absolute; z-index: 9; top: 0; left: 0; width: 20px; height: 20px; visibility: hidden; opacity: 0; transform-origin: 2px 1px; }
+.pc-cursor svg { position: absolute; inset: -1px auto auto -2px; width: 20px; height: 20px; filter: drop-shadow(1px 2px 1px #0006); }
+.pc-cursor .hand { left: -7px; }
+.pc-cursor .beam { inset: -10px auto auto -8px; filter: drop-shadow(0 0 1px #000); }
+.pc-ring { position: absolute; z-index: 8; top: -14px; left: -14px; width: 28px; height: 28px; border-radius: 50%; background: #ffffff70; visibility: hidden; opacity: 0; }
+.pc-key { position: absolute; z-index: 7; bottom: 60px; left: 50%; min-width: 110px; margin-left: -55px; padding: 14px 18px; border: 1px solid #999; border-radius: 8px; background: #f7f7f7; box-shadow: 0 6px 0 #777; color: #222; font: 600 20px "Segoe UI", system-ui, sans-serif; text-align: center; visibility: hidden; opacity: 0; }
+.pc-letter { display: none; }
+@keyframes pc-blink { 50% { opacity: 0; } }
+.pc-caret { animation: pc-blink 1.06s steps(1) infinite; display: inline-block; width: 1.5px; height: 1.2em; margin-left: 1px; background: #fff; vertical-align: text-bottom; }
+.ui { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Minecraft, at GUI scale 2 ---------- */
+
+.mc-window { inset: 0 0 29.4px; font: 16px/18px "Mine", "Monocraft", monospace; text-shadow: 2px 2px #3f3f3f; }
+.mc-window .pc-title { font-family: "Segoe UI", system-ui, sans-serif; text-shadow: none; }
+.mc-screen { position: absolute; inset: 26px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; visibility: hidden; opacity: 0; }
+.mc-blur { background: linear-gradient(#0006, #0006), url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/world-blur.webp") center / cover; }
+.mc-red { color: #ff1c1c; text-align: center; text-shadow: 2px 2px #3f0707; }
+.mc-red em { color: #ffb3b0; text-shadow: 2px 2px #3f2c2c; }
+.mc-code { display: inline-block; padding: 0 3px; outline: 2px solid transparent; outline-offset: 3px; }
+.mc-button { display: grid; width: 400px; height: 40px; padding-bottom: 3px; place-items: center; border: 6px solid; border-image: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button.png") 3 fill / 6px; font-weight: 400; image-rendering: pixelated; }
+.mc-button.is-over { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_highlighted.png"); }
+.mc-button.is-off { border-image-source: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/button_disabled.png"); color: #a0a0a0; text-shadow: none; }
+.mc-list { justify-content: space-between; gap: 8px; padding: 22px 0 14px; }
+.mc-servers { flex: 1; width: 100%; margin: 10px 0 4px; padding-top: 10px; border-block: 4px solid; border-image: linear-gradient(#ffffff30 50%, #000 50%) 4; background: #00000078; }
+.mc-server { display: flex; gap: 8px; width: 612px; height: 72px; margin: 0 auto; padding: 2px; border: 2px solid transparent; outline: 2px solid transparent; outline-offset: -2px; }
+.mc-server i { width: 64px; height: 64px; background: #31506a url("https://assets.xqcupdates.org/xqcupdates/r2/media/assets/christmas-grass-block.svg") center / 54px no-repeat; }
+.mc-server b, .mc-server small { display: block; margin-top: 3px; font-size: 16px; font-weight: 400; }
+.mc-server small { color: #808080; text-shadow: none; }
+.mc-ping { display: flex; align-items: start; gap: 8px; margin-left: auto; }
+.mc-ping u { color: #555; }
+.mc-ping s { width: 20px; height: 16px; margin-top: 2px; background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/ping_5.png") 0 0 / 20px 16px; image-rendering: pixelated; }
+.mc-scan { margin-top: 22px; text-align: center; } .mc-scan u { color: #808080; }
+.mc-buttons { display: flex; gap: 8px; } .mc-buttons .mc-button { width: 200px; } .mc-buttons.is-four .mc-button { width: 148px; }
+
+/* ---------- Discord: laid out on 1600 x 851 and zoomed to fit. Positions are measured from a real screen. ---------- */
+
+@font-face { font-family: "Chat"; font-weight: 400; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Chat"; font-weight: 500; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Chat"; font-weight: 600; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/sans-600.woff2") format("woff2"); }
+@font-face { font-family: "Chat"; font-weight: 700; src: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/discord/sans-700.woff2") format("woff2"); }
+.dc-window { top: 0; left: 0; width: 1600px; height: 851px; zoom: .6; transform-origin: 225px 900px; background: #000; color: #dcdce0; font: 400 16px/22px "Chat", "Noto Sans", "Segoe UI", sans-serif; }
+.dc-window b { font-weight: 600; }
+.dc-i { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.dc-i .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .dc-i .line.thin { stroke-width: 1.5; } .dc-i .fatline { stroke-width: 2.5; stroke-linecap: butt; }
+.dc-i .cut { fill: var(--bg, #000); } .dc-i .cut.fat { stroke: var(--bg, #000); stroke-width: 3; } .dc-i .cut.stroke { fill: none; stroke: var(--bg, #000); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; } .dc-i .cut.thin { stroke-width: 1.5; }
+.dc-emo { display: inline-block; width: 1.12em; height: 1.12em; max-width: none; margin: 0 0 0 2px; vertical-align: -.2em; }
+.dc-emo[src*="1f5e3"] { margin-left: 0; filter: grayscale(1) brightness(3.4); } .dc-emo[src*="1f5e8"] { filter: grayscale(1) brightness(.62); }
+.dc-titlebar { position: absolute; inset: 0 0 auto; height: 28px; border-bottom: 1px solid #1a1a1a; color: #a3a3a9; }
+.dc-titlebar i, .dc-top > i { position: absolute; display: grid; place-items: center; translate: -50% 0; } .dc-titlebar > i { top: 4px; } .dc-titlebar .dc-i { width: 18px; height: 18px; }
+.dc-titlebar > i > svg:not(.dc-i) { width: 11px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1; }
+.dc-titlebar hr { position: absolute; top: 5px; left: 1490px; width: 1px; height: 17px; margin: 0; border: 0; background: #242424; }
+.dc-title { position: absolute; top: 1px; left: 755px; color: #dcdce0; font-size: 14.5px; font-weight: 600; } .dc-title i { top: 3px; left: -16px; font-size: 14.5px; font-style: normal; } .dc-title .dc-emo { display: block; margin: 0; } .dc-globe::after { position: absolute; color: #fff; font: 700 6px/1 "Chat", sans-serif; content: "xQc"; }
+.dc-side { position: absolute; top: 27px; bottom: 0; left: 0; width: 189px; overflow: hidden; border: 1px solid #1f1f1f; border-left: 0; border-radius: 8px 0 0; }
+.dc-server { position: absolute; z-index: 1; inset: 0 0 auto; height: 49px; border-bottom: 1px solid #1c1c1c; background: #000; color: #f1f1f3; } .dc-server > * { position: absolute; }
+.dc-server b { top: 13px; left: 41px; font-size: 15.6px; } .dc-server .dc-i:nth-of-type(1) { top: 13px; left: 13px; } .dc-server .dc-i:nth-of-type(2) { top: 16px; left: 121px; width: 14px; height: 14px; } .dc-server .dc-i:nth-of-type(3) { top: 15px; left: 155px; }
+.dc-channels { position: absolute; inset: -28px 0 0; } .dc-channels > * { position: absolute; white-space: nowrap; }
+.dc-channels small { left: 13px; display: flex; align-items: center; height: 20px; color: #77777d; font-size: 13.8px; font-weight: 500; } .dc-channels small .dc-i { width: 11px; height: 11px; margin-left: 8px; } .dc-channels small .dc-emo { margin-left: 5px; }
+.dc-ch { --row: transparent; --ink: #818188; --new: 0; --add: 0; left: 5px; display: flex; align-items: center; width: 175px; height: 31px; border-radius: 8px; background: var(--row); color: var(--ink); }
+.dc-ch > .dc-i { margin-left: 9px; width: 19px; height: 19px; color: #818188; } .dc-ch > .dc-i:last-child { position: absolute; right: 8px; width: 17px; height: 17px; color: #d5d5d9; opacity: var(--add); }
+.dc-window .dc-ch b { margin-left: 8px; font-size: 15.6px; font-weight: 500; } .dc-ch .dc-live { margin-right: 6px; }
+.dc-ch.is-new { --ink: #ededf0; --new: 1; } .dc-ch::before { position: absolute; left: -8px; width: 6px; height: 9px; border-radius: 4px; background: #fff; opacity: var(--new); content: ""; }
+.dc-ch.dc-general { --row: #212123; --ink: #ededf0; --add: 1; } .dc-general > .dc-i:first-child { color: #d5d5d9; } .dc-minecraft, .dc-general { --bg: #000; }
+.dc-scroll { top: 208px; right: 3px; width: 4px; height: 342px; border-radius: 3px; background: #4b4b50; }
+.dc-main { position: absolute; inset: 28px 0 0 189px; overflow: hidden; }
+.dc-top { position: absolute; z-index: 1; inset: 0 0 auto; height: 49px; border-bottom: 1px solid #1a1a1a; background: #000; color: #85858c; font-size: 13.3px; }
+.dc-top > .dc-i { position: absolute; top: 15px; left: 15px; } .dc-top > span { position: absolute; top: 13px; left: 44px; display: flex; align-items: center; white-space: nowrap; } .dc-top b { color: #ededf0; font-size: 16px; }
+.dc-dot { width: 4px; height: 4px; margin: 0 13px 0 11px; border-radius: 50%; background: #3f3f44; } .dc-top hr { width: 1px; height: 22px; margin: 0 8px; border: 0; background: #262626; }
+.dc-top code, .dc-message code, .dc-option code { padding: 1px 6px 2px; border-radius: 4px; background: #232327; font: inherit; } .dc-top code { margin: 0 5px; }
+.dc-top > i { top: 15px; margin-left: -189px; color: #a3a3a9; }
+.dc-search { position: absolute; top: 9px; left: 1164px; display: flex; align-items: center; justify-content: space-between; width: 241px; height: 31px; padding: 0 5px 0 8px; border: 1px solid #262626; border-radius: 8px; } .dc-search .dc-i { width: 17px; height: 17px; color: #a3a3a9; }
+:is(.dc-name-a, .dc-name-b, .dc-name-c, .dc-name-d, .dc-placeholder, .dc-typing, .dc-command, .dc-picker, .dc-help, .dc-status, .dc-who) { visibility: hidden; opacity: 0; }
+.dc-feed { position: absolute; inset: auto 0 90px; }
+.dc-message { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 15px; padding: 2px 16px; } .dc-message > div:last-child { flex: 1; }
+.dc-av { flex: none; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; image-rendering: pixelated; }
+.scene-stage .dc-bot { background: url("https://assets.xqcupdates.org/xqcupdates/r2/media/mine/bot.webp") center / cover; image-rendering: auto; }
+.dc-built { background: #26262a; color: #fff; font-size: 22px; }
+.dc-message small { margin-left: 8px; color: #85858c; font-size: 12.5px; }
+.dc-tag { margin-left: 6px; padding: 1px 5px 2px; border-radius: 4px; background: #5865f2; color: #fff; font-size: 11.5px; font-weight: 700; vertical-align: 1px; } .dc-reply > div > b { color: #fff; }
+.dc-react { display: inline-flex; align-items: center; gap: 5px; margin: 4px 5px 0 0; padding: 1px 8px; border: 1px solid #262629; border-radius: 8px; background: #121214; font-size: 14.5px; }
+.dc-used { display: flex; flex-basis: 100%; align-items: center; gap: 5px; margin: 0 0 3px 56px; color: #9a9aa1; font-size: 14px; } .dc-used .dc-av { zoom: .42; } .dc-used b { color: #8fd3ff; } .dc-used em { color: #a9b4ff; }
+.dc-message .dc-think { color: #9a9aa1; }
+.dc-dots { display: inline-flex; gap: 4px; margin-right: 6px; } .dc-dots u { width: 7px; height: 7px; border-radius: 50%; background: #dcdce0; opacity: .4; }
+.dc-box { --bg: #0f0f11; position: absolute; z-index: 2; inset: auto 8px 24px; display: flex; align-items: center; gap: 20px; height: 56px; padding: 0 16px 0 64px; border: 1px solid #222225; border-radius: 8px; background: #0f0f11; color: #a3a3a9; }
+.dc-box > i { display: grid; } .dc-plus, .dc-who { position: absolute; left: 18px; display: grid; } .dc-who { left: 14px; } .dc-who .dc-av { zoom: .7; } .dc-plus .dc-i { color: #c9c9cf; }
+.dc-input { position: relative; flex: 1; height: 100%; } .dc-input > span, .dc-placeholder > span { position: absolute; inset: 0; display: flex; align-items: center; white-space: pre; }
+.dc-placeholder { color: #6f6f76; } .dc-typing, .dc-command { color: #ededf0; } .dc-command { gap: 8px; } .dc-placeholder .dc-emo { opacity: .6; }
+.dc-field { display: flex; align-items: center; height: 32px; overflow: hidden; border: 1.5px solid #3f7fe8; border-radius: 6px; } .dc-field > span:first-child { display: grid; height: 100%; padding: 0 10px; place-items: center; background: #1b1b1f; } .dc-code { min-width: 1px; padding-left: 9px; } .dc-field .pc-caret { margin-right: 10px; }
+.dc-picker { --bg: #0f0f11; position: absolute; z-index: 2; inset: auto 8px 88px; padding: 8px; border: 1px solid #222225; border-radius: 8px; background: #0f0f11; box-shadow: 0 8px 24px #000; }
+.dc-picker small { display: block; padding: 5px 8px 7px; color: #a3a3a9; font-size: 13.5px; font-weight: 600; }
+.dc-option { display: flex; align-items: center; gap: 14px; padding: 7px 10px; border-radius: 6px; } .dc-option .dc-av { zoom: .8; } .dc-option b { color: #f4f4f6; } .dc-option code { padding: 0 6px 1px; background: #000; font-size: 14px; } .dc-option p { color: #a3a3a9; font-size: 13.5px; line-height: 19px; } .dc-option > span { margin-left: auto; color: #85858c; font-size: 13.5px; white-space: nowrap; }
+.dc-help { position: absolute; z-index: 2; inset: auto 8px 79px; height: 40px; padding: 9px 16px; border: 1px solid #222225; border-radius: 8px 8px 0 0; background: #141417; color: #a3a3a9; font-size: 14.5px; } .dc-help b { margin-right: 9px; color: #fff; font-size: 15.5px; }
+.dc-status { position: absolute; bottom: 1px; left: 16px; font-size: 13.5px; } .dc-status b { color: #fff; }

@@ -2,228 +2,208 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src data: https://assets.xqcupdates.org/xqcupdates/r2/media/ https://assets.xqcupdates.org/xqcupdates/r2/avatars/; font-src https://assets.xqcupdates.org/xqcupdates/r2/media/; media-src https://assets.xqcupdates.org/xqcupdates/r2/media/; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Join the xQcUpdates Christmas Minecraft server. Pick a launcher pack or set up voice chat yourself, then link your Discord account.">
-  <meta name="theme-color" content="#123d31">
+  <meta name="theme-color" content="#0b3027">
   <title>How to Join · xQcUpdates Minecraft</title>
-  <link rel="stylesheet" href="styles.css?v=15">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="xQcUpdates Minecraft">
+  <meta property="og:title" content="Join the xQcUpdates Christmas Minecraft server">
+  <meta property="og:description" content="Pick a launcher pack or set up voice chat yourself, then link your Discord account.">
+  <!-- Discord only shows the picture when this is a full https:// address. -->
+  <meta property="og:image" content="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/share-card-3.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-globe.svg">
+  <link rel="apple-touch-icon" href="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/touch-icon-globe.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mine/mine.css">
+  <link rel="stylesheet" href="mine/theme.css">
+  <link rel="stylesheet" href="mine/scenes.css">
+  <link rel="modulepreload" href="mine/shared.bundle.js">
   <script src="discord-links.js" defer></script>
-  <script src="linking-viewer.js" defer></script>
-  <link rel="stylesheet" href="hero-motion.css">
   <script src="hero-motion.js" defer></script>
-  <link rel="stylesheet" href="holiday-trim.css">
+  <script src="mine/headings.js" defer></script>
+  <script src="mine/gsap.min.js" defer></script>
+  <script src="mine/scenes.js" defer></script>
+  <script src="mine/world.js" defer></script>
+  <script src="mine/mine.js" defer></script>
+  <script src="mine/people.js" defer></script>
+  <script type="module" src="mine/hero.bundle.js"></script>
 </head>
-<body class="holiday-guide">
+<body class="holiday-guide has-world">
   <a class="skip-link" href="#packs">Skip to setup</a>
   <header class="site-header" id="top">
     <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="xQcUpdates Minecraft home">
-        <span class="brand-mark" aria-hidden="true"><i></i></span>
-        <span class="brand-name">XQC <strong>UPDATES</strong><small>Minecraft server</small></span>
-      </a>
       <nav aria-label="Guide navigation">
-        <a href="#packs" aria-current="page">Setup</a>
-        <a href="players.html">Players</a>
-        <a class="minecraft-button discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445">Open #minecraft <span aria-hidden="true">&#127757;&nbsp;↗</span></a>
+        <a class="mc-btn" href="#setup">Setup</a>
+        <a class="mc-btn is-players" href="players.html"><b aria-hidden="true">/</b> <span><span class="is-long">Player </span>commands</span></a>
+        <a class="mc-btn is-discord discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-discord.svg" width="20" height="20" alt=""> <span><span class="is-long">Open </span>#minecraft</span> <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="title">
-        <div class="shell hero-inner">
-        <h1 id="title"><span class="christmas-script">Christmas<span class="christmas-star" aria-hidden="true">&#10022;</span></span> <span class="christmas-pixel">Minecwaft!</span></h1>
-        <p class="hero-copy">Grab the pack for the launcher you already use, or set up Fabric yourself.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="#packs">Import a pack <span aria-hidden="true">↓</span></a>
-          <a class="manual-link" href="#setup">Manual setup <span aria-hidden="true">↓</span></a>
+    <section class="hero-world" data-hero-world aria-labelledby="title">
+      <div class="hero-view">
+        <canvas aria-hidden="true"></canvas>
+        <h1 id="title">xQcUpdates Minecraft server</h1>
+        <p class="hero-tag" aria-hidden="true" hidden></p>
+        <div class="hero-chat" aria-hidden="true"></div>
+        <div class="hero-menu">
+          <a class="mc-btn" href="#packs">Join the server</a>
+          <p class="hero-note">Java Edition 1.21.11</p>
         </div>
-        <ul class="requirements" aria-label="Requirements">
-          <li>Java Edition</li>
-          <li><span class="version">1.21.11</span></li>
-          <li>Discord access</li>
-        </ul>
       </div>
-      <div class="hero-collage hero-motion" aria-hidden="true">
-        <video class="hero-motion-video" poster="assets/holiday-hero-poster.webp" width="1280" height="640" preload="none" muted loop playsinline disablepictureinpicture tabindex="-1"></video>
-      </div>
-      <div class="hero-snowline" aria-hidden="true"></div>
     </section>
 
     <section class="shell packs" id="packs" aria-labelledby="packs-title">
-      <div class="section-heading pack-heading">
-        <div>
-          <h2 id="packs-title">Launcher packs</h2>
-          <p>We recommend a pack. All three have the same mods, including emotes and longer view distances, so use whichever launcher you already like.</p>
-          <p>Download the matching file from Discord and import it without unzipping it. Then open the new profile.</p>
-        </div>
-        <a class="pack-downloads discord-action pack-quick-link" href="https://discord.com/channels/743547746316976259/1455193448695992445/1581470326745735228">Download packs in #minecraft <span aria-hidden="true">&#127757;&nbsp;↗</span></a>
+      <div class="big-heading">
+        <h2 id="packs-title"><span>Launcher</span> <em>packs</em></h2>
+        <p>Same mods in all three, voice chat included. Download the file from Discord and import it without unzipping.</p>
       </div>
       <ul class="pack-grid">
         <li class="pack pack-prism">
-          <div class="pack-title">
-            <span class="archive-icon" aria-hidden="true"></span>
-            <h3>Prism Launcher</h3>
+          <h3>Prism Launcher</h3>
+          <div class="recipe" aria-hidden="true">
+            <span class="slot"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/launcher-prism.png" width="64" height="64" alt=""></span>
+            <i class="recipe-plus"></i>
+            <span class="slot"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/bundle.png" width="64" height="64" alt=""></span>
+            <i class="recipe-arrow"></i>
+            <span class="slot is-result"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/logo.webp" width="72" height="72" alt=""></span>
           </div>
           <code>Prism_xQcUpdatesPack.zip</code>
-          <p><strong>Add Instance → Import → Browse</strong></p>
-          <a class="launcher-download" href="https://prismlauncher.org/download/">Download Prism Launcher <span aria-hidden="true">↗</span></a>
+          <ol class="pack-clicks" aria-label="Where to click in Prism Launcher"><li>Add Instance</li><li>Import</li><li>Browse</li><li>OK</li></ol>
+          <a class="mc-btn launcher-download" href="https://prismlauncher.org/download/">Get Prism <span aria-hidden="true">↗</span></a>
         </li>
         <li class="pack pack-modrinth">
-          <div class="pack-title">
-            <span class="archive-icon" aria-hidden="true"></span>
-            <h3>Modrinth App</h3>
+          <h3>Modrinth App</h3>
+          <div class="recipe" aria-hidden="true">
+            <span class="slot"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/launcher-modrinth.png" width="64" height="64" alt=""></span>
+            <i class="recipe-plus"></i>
+            <span class="slot"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/bundle.png" width="64" height="64" alt=""></span>
+            <i class="recipe-arrow"></i>
+            <span class="slot is-result"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/logo.webp" width="72" height="72" alt=""></span>
           </div>
-          <code>Modrinth_xQcUpdatesPack.mrpack</code>
-          <p><strong>New instance → Upload a .mrpack</strong></p>
-          <a class="launcher-download" href="https://modrinth.com/app">Download Modrinth App <span aria-hidden="true">↗</span></a>
+          <code>Modrinth_xQcUpdatesPack<wbr>.mrpack</code>
+          <ol class="pack-clicks" aria-label="Where to click in Modrinth App"><li>Create new instance</li><li>Upload a modpack</li></ol>
+          <a class="mc-btn launcher-download" href="https://modrinth.com/app">Get Modrinth <span aria-hidden="true">↗</span></a>
         </li>
         <li class="pack pack-curseforge">
-          <div class="pack-title">
-            <span class="archive-icon" aria-hidden="true"></span>
-            <h3>CurseForge</h3>
+          <h3>CurseForge</h3>
+          <div class="recipe" aria-hidden="true">
+            <span class="slot"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/launcher-curse.png" width="64" height="64" alt=""></span>
+            <i class="recipe-plus"></i>
+            <span class="slot"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/vanilla/bundle.png" width="64" height="64" alt=""></span>
+            <i class="recipe-arrow"></i>
+            <span class="slot is-result"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/mine/logo.webp" width="72" height="72" alt=""></span>
           </div>
           <code>xqcupdates pack.zip</code>
-          <p><strong>Minecraft → Import → Choose .zip file</strong></p>
-          <a class="launcher-download" href="https://www.curseforge.com/download/app">Download CurseForge <span aria-hidden="true">↗</span></a>
+          <ol class="pack-clicks" aria-label="Where to click in CurseForge"><li>Minecraft</li><li>Import</li><li>Choose .zip file</li></ol>
+          <a class="mc-btn launcher-download" href="https://www.curseforge.com/download/app">Get CurseForge <span aria-hidden="true">↗</span></a>
         </li>
       </ul>
-      <p class="pack-next">Voice chat is already in the packs. Once your game opens, <a href="#connect">join the server <span aria-hidden="true">↓</span></a>.</p>
+      <div class="world-actions">
+        <a class="mc-btn is-wide discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445/1581470326745735228">Download packs in #minecraft <span aria-hidden="true">↗</span></a>
+        <p>Not in the Discord yet? <a href="https://discord.gg/xqcupdates">Join it first</a>.</p>
+      </div>
+      <p class="pack-next">Game open? <a href="#connect">Join the server <span aria-hidden="true">↓</span></a>.</p>
     </section>
 
     <section class="shell setup" id="setup" aria-labelledby="setup-title">
-      <div class="section-heading">
-        <h2 id="setup-title">Set up and join</h2>
-        <p>If you’d rather install the mods yourself, start at step 1. If you’re using a <a href="#packs">pack</a>, skip to <a href="#connect">step 2</a>.</p>
+      <div class="big-heading">
+        <h2 id="setup-title"><span>Set up</span> <em>and join</em></h2>
+        <p>Using a pack? Skip to <a href="#connect">step 2</a>.</p>
       </div>
-      <ol class="steps">
-        <li class="step install">
-          <div class="step-visual launcher-visual" aria-hidden="true">
-            <div class="mini-window">
-              <div class="mini-title"><i></i><i></i><i></i><span>Launcher</span></div>
-              <div class="launcher-row">
-                <span class="launcher-block"><i></i></span>
-                <div><strong>Fabric</strong><small>Minecraft 1.21.11</small></div>
-                <span class="mini-play">▶</span>
+      <div class="adv-window">
+        <p class="adv-title" aria-hidden="true">Advancements</p>
+        <ol class="steps">
+          <li class="step install">
+            <div class="step-visual" aria-hidden="true"><span class="adv-frame"><i class="adv-icon" style="--i:2"></i></span></div>
+            <div class="step-body">
+              <h3><span class="step-number">1</span> Install voice chat</h3>
+              <p>In the Fabric installer, change the version to <strong>1.21.11</strong>. Drop the voice chat <code>.jar</code> into your <code>mods</code> folder, then open the <strong>Fabric</strong> profile.</p>
+              <div class="step-actions">
+                <a href="https://fabricmc.net/use/installer/">Fabric installer <span aria-hidden="true">↗</span></a>
+                <a href="https://modrinth.com/mod/simple-voice-chat/version/fabric-1.21.11-2.6.7">Voice chat mod <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-          </div>
-          <div class="step-body">
-            <h3><span class="step-number" aria-hidden="true">01</span> Install voice chat</h3>
-            <p>Run the Fabric installer for <strong>Minecraft Java 1.21.11</strong>. Drop the Simple Voice Chat <code>.jar</code> into your <code>mods</code> folder, then open the <strong>Fabric</strong> profile.</p>
-            <div class="step-actions">
-              <a href="https://fabricmc.net/use/installer/">Fabric installer <span aria-hidden="true">↗</span></a>
-              <a href="https://modrinth.com/mod/simple-voice-chat/version/fabric-1.21.11-2.6.7">Voice chat mod <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="step connect" id="connect">
+            <div class="step-visual" aria-hidden="true"><span class="adv-frame is-goal"><i class="adv-icon adv-grass"></i></span></div>
+            <div class="step-body">
+              <h3><span class="step-number">2</span> Connect in Minecraft</h3>
+              <p>Already in your Multiplayer list? Just join. If not, go to <strong>Multiplayer → Add Server</strong> and paste the address from Discord.</p>
+              <p class="step-note">Disconnected on your first join? That’s normal. Keep the code on that screen.</p>
+              <div class="step-actions"><a class="discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445/1581470326745735228">Server address in #minecraft <span aria-hidden="true">↗</span></a></div>
             </div>
-          </div>
-        </li>
-        <li class="step connect" id="connect">
-          <div class="step-visual server-visual">
-            <a class="address-panel discord-action" href="https://discord.com/channels/743547746316976259/1455193448695992445/1581470326745735228">
-              <span class="address-label">Server address</span>
-              <strong>View in #minecraft🌍 <span aria-hidden="true">↗</span></strong>
-            </a>
-          </div>
-          <div class="step-body">
-            <h3><span class="step-number" aria-hidden="true">02</span> Connect in Minecraft</h3>
-            <p>If the server is already in your Multiplayer list, select it and choose <strong>Join Server</strong>. If not, copy the address from the Discord post. In Minecraft, go to <strong>Multiplayer → Add Server</strong>, paste the address, save, and join.</p>
-            <p class="step-note">Got disconnected on your first join? That’s normal. Keep the code on that screen for the next step.</p>
-          </div>
-        </li>
-        <li class="step link">
-          <div class="step-visual discord-visual" aria-hidden="true">
-            <div class="mini-window discord-window">
-              <div class="mini-title"><b>#</b><span>minecraft 🌍</span></div>
-              <div class="command-row"><code>/link</code><span>code</span><span class="command-arrow">↵</span></div>
+          </li>
+          <li class="step link">
+            <div class="step-visual" aria-hidden="true"><span class="adv-frame is-challenge"><i class="adv-icon" style="--i:10"></i></span></div>
+            <div class="step-body">
+              <h3><span class="step-number">3</span> Link your Discord</h3>
+              <p>Run <code>/link</code> with your code in <strong>#minecraft</strong>, then join again.</p>
+              <div class="step-actions"><a href="#linking">Watch how <span aria-hidden="true">↓</span></a></div>
             </div>
-          </div>
-          <div class="step-body">
-            <h3><span class="step-number" aria-hidden="true">03</span> Link your Discord</h3>
-            <p>In <strong>#minecraft</strong>, pick the <code>/link</code> command from <strong>xQcUpdates Minecraft</strong> and paste your code. When the bot confirms, go back and join again.</p>
-            <div class="step-actions">
-              <a href="#linking">See screenshots <span aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-        </li>
-      </ol>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="shell linking" id="linking" aria-labelledby="linking-title">
-      <div class="section-heading pack-heading">
-        <div>
-          <h2 id="linking-title">Where to put the code</h2>
-          <p>Here’s what you should see in Minecraft and Discord.</p>
-        </div>
+      <div class="big-heading">
+        <h2 id="linking-title"><span>Link</span> <em>your Discord</em></h2>
       </div>
-      <ol class="linking-steps">
-        <li class="linking-step linking-minecraft">
-          <div class="linking-step-title"><span class="linking-number" aria-hidden="true">1</span><h3>Copy the code from Minecraft</h3></div>
-          <p>It’s the part after <code>/link</code> on your own disconnect screen.</p>
-          <a class="linking-image linking-full-size" href="assets/link-minecraft-code.webp" aria-label="Open full size: Minecraft linking screenshot">
-            <img src="assets/link-minecraft-code.webp" width="1200" height="494" alt="Minecraft disconnect screen showing the link prompt, with a placeholder where your code appears." loading="lazy" decoding="async">
-            <span aria-hidden="true">Open full size</span>
-          </a>
-        </li>
-        <li class="linking-step">
-          <div class="linking-step-title"><span class="linking-number" aria-hidden="true">2</span><h3>Pick the Discord command</h3></div>
-          <p>Type <code>/link</code> in <strong>#minecraft</strong> and select the one from <strong>xQcUpdates Minecraft</strong>.</p>
-          <div class="linking-image">
-            <img src="assets/link-discord-command.webp" width="752" height="101" alt="Discord’s slash command menu showing the /link command from xQcUpdates Minecraft." loading="lazy" decoding="async">
-          </div>
-        </li>
-        <li class="linking-step">
-          <div class="linking-step-title"><span class="linking-number" aria-hidden="true">3</span><h3>Enter the code</h3></div>
-          <p>Paste your code in the <code>code</code> field and press <kbd>Enter</kbd>.</p>
-          <div class="linking-image linking-code-image">
-            <img src="assets/link-discord-code.webp" width="1200" height="401" alt="The /link command with the code field selected and the example code masked." loading="lazy" decoding="async">
-          </div>
-        </li>
-        <li class="linking-step">
-          <div class="linking-step-title"><span class="linking-number" aria-hidden="true">4</span><h3>Rejoin the server</h3></div>
-          <p>When the bot says you’re linked, go back to Minecraft and rejoin.</p>
-          <div class="linking-image linking-success-image">
-            <img src="assets/link-discord-success.webp" width="1200" height="394" alt="The xQcUpdates Minecraft bot replies, “Successfully linked your account!”" loading="lazy" decoding="async">
-          </div>
-        </li>
-      </ol>
+      <div class="scene" data-scene="link"></div>
+      <noscript>
+        <ol>
+          <li>Your first join fails. Note the code after <code>/link</code> on that screen.</li>
+          <li>In <strong>#minecraft</strong> on Discord, type <code>/link</code> and pick the one from <strong>xQcUpdates Minecraft</strong>.</li>
+          <li>Enter your code and press <kbd>Enter</kbd>.</li>
+          <li>Once the bot confirms, join again.</li>
+        </ol>
+      </noscript>
     </section>
 
     <section class="shell after-joining" aria-labelledby="voice-title">
       <div class="voice-tip">
-        <div class="voice-keys" aria-hidden="true"><span></span><span></span><kbd>V</kbd><span></span><span></span></div>
+        <div class="voice-keys" aria-hidden="true"><kbd>V</kbd></div>
         <div>
           <h2 id="voice-title">Set up your mic</h2>
-          <p>Press <kbd>V</kbd> to open Simple Voice Chat and pick your mic. Ask someone nearby if they can hear you.</p>
+          <p>Press <kbd>V</kbd> in game and pick your mic.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="shell community" aria-labelledby="community-title">
+      <div class="big-heading">
+        <h2 id="community-title"><span>See you</span> <em>at spawn</em></h2>
+      </div>
+      <div class="painting hero-motion" aria-hidden="true">
+        <video class="hero-motion-video" data-poster="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/holiday-hero-poster.webp" width="1280" height="640" preload="none" muted loop playsinline disablepictureinpicture tabindex="-1"></video>
       </div>
     </section>
 
   </main>
 
-  <footer>
+  <footer class="bedrock">
     <div class="shell footer-inner">
+      <p class="bedrock-title" aria-hidden="true">You made it to bedrock</p>
       <span>xQcUpdates Minecraft</span>
+      <p class="fan-disclaimer">Unofficial Minecraft community site. Not approved by or associated with Mojang or Microsoft. <a href="https://assets.xqcupdates.org/xqcupdates/r2/credits/NOTICE.txt">Credits and licenses</a>.</p>
       <div class="footer-links">
-        <a href="players.html">Player guide</a>
-        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <a href="players.html">Player commands</a>
+        <a href="#top">Back to the surface <span aria-hidden="true">↑</span></a>
+        <a class="mc-btn is-discord" href="https://discord.gg/xqcupdates"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-discord.svg" width="20" height="20" alt=""> Join the Discord <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
       </div>
     </div>
   </footer>
-  <dialog class="linking-viewer" aria-labelledby="linking-viewer-title">
-    <header class="linking-viewer-toolbar">
-      <h2 id="linking-viewer-title">Minecraft linking screenshot</h2>
-      <div class="linking-viewer-controls">
-        <button class="linking-viewer-zoom" type="button" aria-pressed="false">Full resolution</button>
-        <button class="linking-viewer-close" type="button" autofocus>Close</button>
-      </div>
-    </header>
-    <div class="linking-viewer-image" role="region" aria-label="Scrollable linking screenshot" tabindex="0">
-      <img src="assets/link-minecraft-code.webp" width="1200" height="494" alt="Minecraft disconnect screen showing the link prompt, with a placeholder where your code appears." loading="lazy" decoding="async">
-    </div>
-  </dialog>
   <aside class="discord-fallback" aria-label="Discord link options" hidden>
-    <a class="minecraft-button" href="https://discord.com/channels/743547746316976259/1455193448695992445">Open Discord in browser <span aria-hidden="true">&#127757;&nbsp;&#8599;</span></a>
+    <a class="mc-btn is-discord" href="https://discord.com/channels/743547746316976259/1455193448695992445"><img src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-discord.svg" width="20" height="20" alt=""> Open Discord in browser <img class="is-pixel" src="https://assets.xqcupdates.org/xqcupdates/r2/media/assets/icon-globe.svg" width="24" height="24" alt=""></a>
     <button type="button" aria-label="Dismiss Discord link options">×</button>
   </aside>
 </body>
