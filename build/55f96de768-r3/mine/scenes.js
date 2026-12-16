@@ -291,7 +291,7 @@
         <div class="mc-screen mc-blur mc-connecting"><p><span class="mc-c1">Connecting to the server...</span><span class="mc-c2">Logging in...</span></p>${button("Cancel")}</div>
         <div class="mc-screen mc-blur mc-failed">
           <p>Failed to connect to the server</p>
-          <div class="mc-red">You must link your Discord account before you can join this server.<br>To link your Minecraft account to Discord, type:<br><em>/link <span class="mc-code">1234</span></em><br>in this server’s Discord server:<br><em>https://discord.gg/xqcupdates</em></div>
+          <div class="mc-red">You must link your Discord account before you can join this server.<br>To link your Minecraft account to Discord, type:<br><em>/link <span class="mc-code">1234</span></em><br>in <em>#minecraft</em> on Discord.</div>
           ${button("Back to Server List", "mc-back")}
         </div>
         <div class="mc-screen mc-blur mc-list">
