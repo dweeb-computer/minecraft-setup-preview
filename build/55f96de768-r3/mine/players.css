@@ -126,3 +126,14 @@
   .has-world #messages .screen-key { bottom: 5px; padding: 3px 12px 6px; font-size: 16px; }
   .has-world #messages .screen-key.is-down { padding-block: 5px 4px; }
 }
+
+/* Phone demo overlays use the existing small topic layout without hiding player nameplates. */
+:is(#video-call, #handyphone-map) .screen-who { max-width: calc(100% - 56px); }
+.has-world :is(#video-call, #handyphone-map) .screen-key { white-space: nowrap; }
+@media (max-width: 500px) {
+  :is(#video-call, #handyphone-map) .screen-who { display: none; }
+  :is(#video-call, #handyphone-map) .screen-pause { top: auto; bottom: 4px; }
+  :is(#video-call, #handyphone-map) .screen-says { max-width: calc(100% - 48px); }
+  .has-world :is(#video-call, #handyphone-map) .screen-key { bottom: 5px; padding: 3px 12px 6px; font-size: 16px; }
+  .has-world :is(#video-call, #handyphone-map) .screen-key.is-down { padding-block: 5px 4px; }
+}
