@@ -115,3 +115,14 @@
   .has-world #calls .screen-key { bottom: 5px; padding: 3px 12px 6px; font-size: 16px; }
   .has-world #calls .screen-key.is-down { padding-block: 5px 4px; }
 }
+
+/* The HandyPhone messaging preview uses the same screen and controls as Calls. */
+#messages .screen-who { max-width: calc(100% - 56px); }
+.has-world #messages .screen-key { white-space: nowrap; }
+@media (max-width: 500px) {
+  #messages .screen-who { display: none; }
+  #messages .screen-pause { top: auto; bottom: 4px; }
+  #messages .screen-says { max-width: calc(100% - 48px); }
+  .has-world #messages .screen-key { bottom: 5px; padding: 3px 12px 6px; font-size: 16px; }
+  .has-world #messages .screen-key.is-down { padding-block: 5px 4px; }
+}
