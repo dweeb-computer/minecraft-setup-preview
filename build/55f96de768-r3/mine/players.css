@@ -104,3 +104,14 @@
   .command-copy { min-height: 44px; min-width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .guide::after, .screen-bar i { animation: none; } }
+
+/* Keep the HandyPhone action prompt clear of the pause button on narrow screens. */
+#calls .screen-who { max-width: calc(100% - 56px); }
+.has-world #calls .screen-key { white-space: nowrap; }
+@media (max-width: 500px) {
+  /* At this size the name tags already occupy the top of the stage. */
+  #calls .screen-who { display: none; }
+  #calls .screen-pause { top: auto; bottom: 4px; }
+  .has-world #calls .screen-key { bottom: 5px; padding: 3px 12px 6px; font-size: 16px; }
+  .has-world #calls .screen-key.is-down { padding-block: 5px 4px; }
+}
