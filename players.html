@@ -48,7 +48,7 @@
       <h1 class="guide-title" id="player-title"><span>Player</span> <em>guide</em></h1>
       <p>On Java 26.3: lock a chest, get back home, or use HandyPhone to call a friend across the map.</p>
       <nav class="guide-jumps" aria-label="Player topics">
-        <a class="mc-btn" href="#chests">Chests</a>
+        <a class="mc-btn" href="#chests">Chests &amp; hoppers</a>
         <a class="mc-btn" href="#travel">Teleport</a>
         <a class="mc-btn" href="#calls">Calls</a>
         <a class="mc-btn" href="#voice">Voice</a>
@@ -60,16 +60,18 @@
 
     <div class="shell topics">
       <section class="topic" id="chests" data-you="XdodaX" data-friend="Cluft" aria-labelledby="chests-title" style="--view: 8% 88% / 300%">
-        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-chest.svg" width="32" height="32" alt=""><h2 id="chests-title">Lock your chests</h2><span>LWC Extended</span></header>
-        <p class="topic-intro">Type the command, then right-click the chest.</p>
+        <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-chest.svg" width="32" height="32" alt=""><h2 id="chests-title">Chest locks and hoppers</h2><span>LWC Extended</span></header>
+        <p class="topic-intro">For lock and access commands, right-click the chest after typing the command. Hopper transfers are off by default on locked chests. To enable one direction, run its command below and left-click your own locked chest. The change is immediate; no restart needed.</p>
         <ul class="commands">
           <li data-result="Right-click your chest."><code>/cprivate</code><p>Lock a chest so only you can open it.</p></li>
           <li data-result="Right-click your chest."><code>/cmodify Cluft</code><p>Let Cluft open it too.</p></li>
           <li data-result="Right-click your chest."><code>/cmodify -Cluft</code><p>Take back Cluft’s access.</p></li>
           <li data-result="Right-click your chest."><code>/cremove</code><p>Remove your lock so anyone can open it.</p></li>
           <li data-result="It belongs to XdodaX." data-who="Cluft"><code>/cinfo</code><p>See who locked a chest.</p></li>
+          <li id="hoppers" data-result="Left-click your locked chest."><code>/lwc flag hopperin on</code><p>Let a hopper put items into this chest. For a collection chest, this is the only flag you need.</p></li>
+          <li data-result="Left-click your locked chest."><code>/lwc flag hopperout on</code><p>Let a hopper pull items out. Use this only on an output chest where other players can’t place hoppers.</p></li>
         </ul>
-        <p class="topic-more"><a href="https://github.com/pop4959/LWCX/wiki/Getting-Started">LWC Extended guide <span aria-hidden="true">↗</span></a></p>
+        <p class="topic-more">To turn either direction off, replace <code>on</code> with <code>off</code> in that command, then left-click the same chest again. <a href="https://github.com/pop4959/LWCX/wiki/Protection-Flags#hopper">Hopper flags <span aria-hidden="true">↗</span></a> · <a href="https://github.com/pop4959/LWCX/wiki/Getting-Started">LWC Extended guide <span aria-hidden="true">↗</span></a></p>
       </section>
       <section class="topic" id="travel" data-you="Drastic_MC" data-friend="KcinXavi" aria-labelledby="travel-title" style="--view: 96% 96% / 290%">
         <header class="topic-title"><img src="https://assets.xqcupdates.org/xqcupdates/r3/media/assets/icon-compass.svg" width="32" height="32" alt=""><h2 id="travel-title">Teleport and set a home</h2><span>EssentialsX</span></header>
