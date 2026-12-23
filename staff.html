@@ -283,11 +283,12 @@
 
       <section class="staff-section" id="netherpressure" aria-labelledby="netherpressure-title">
         <header><h2 id="netherpressure-title">NetherPressure: tune Nether combat</h2><span class="staff-role host">Operator or delegated permission</span></header>
-        <p class="staff-note"><strong>Optional plugin, not installed on the hosted servers.</strong> These are the controls for version 1.0.2, tested on isolated Paper 26.3. Opening the Nether does not install or enable it. It changes eligible vanilla mobs, not portals, spawn counts, loot, or global difficulty.</p>
+        <p class="staff-note"><strong>Optional plugin, not installed on the hosted servers.</strong> These are the controls for version 1.0.3, tested on isolated Paper 26.3. Opening the Nether does not install or enable it. It changes eligible vanilla mobs, not portals, spawn counts, loot, or global difficulty.</p>
         <p>Once installed, use the console or an account with <code>netherpressure.manage</code> (OP by default). Run <code>/netherpressure status</code> first to check the switch, world keys and pending updates. Only matching Nether worlds are affected.</p>
         <dl class="staff-commands">
-          <div><dt><code>/netherpressure settings</code><code>/netherpressure get health</code></dt><dd>List current values and ranges (<code>/netherpressure list</code> also works), or inspect one key. Record the original value before changing it.</dd></div>
+          <div><dt><code>/netherpressure settings</code><code>/netherpressure get health</code></dt><dd>List all 12 settings and their ranges (<code>/netherpressure list</code> also works), or inspect one key. Record the original value before changing it.</dd></div>
           <div><dt><code>/netherpressure set health 1.75</code></dt><dd>Set eligible mobs to 175% of vanilla max HP. A successful change is saved immediately: no reload or restart. Use <code>set</code> with the original value to revert. Changing a setting while OFF does not turn tuning on.</dd></div>
+          <div><dt><code>/netherpressure get elite-nameplate</code><code>/netherpressure set elite-nameplate false</code><code>/netherpressure set elite-nameplate true</code></dt><dd>Check, hide, or restore the elite label without restarting. Hiding it doesn’t change which mobs are elite or how much health they have.</dd></div>
           <div><dt><code>/netherpressure off</code><code>/netherpressure on</code></dt><dd>Disable or enable combat tuning without changing the individual settings. On a fresh install the default is ON. If an emergency <code>off</code> warns it could not save, it is OFF in memory only; fix the file before restarting.</dd></div>
           <div><dt><code>/netherpressure reload</code></dt><dd>Use only after editing the YAML by hand, including changes to world scope. Invalid edits are rejected; the last accepted settings remain active. Don’t edit the file and use a write command at the same time.</dd></div>
         </dl>
@@ -300,6 +301,9 @@
           <div><dt>Blaze follow-up</dt><dd><code>blaze-followup</code> = <strong>true</strong> (true or false); <code>blaze-delay-ticks</code> = <strong>32</strong> (20–50 whole ticks). A qualifying volley can add one shot. Changing the delay or turning off the follow-up clears outstanding bonus shots, not vanilla projectiles.</dd></div>
           <div><dt>Elites</dt><dd><code>elite-chance</code> = <strong>0</strong> (0–0.10, off at 0); <code>elite-health</code> = <strong>1.5</strong> (1–3). Selected mobs get the extra HP multiplier on top of ordinary health, not extra loot.</dd></div>
         </dl>
+        <h3>How to spot an elite</h3>
+        <p>Aim at a nearby elite. In vanilla Minecraft, its name can appear in red, like <strong>Elite Blaze</strong>. The mob name uses the player’s game language. There’s no glow or always-visible label, and players don’t need a mod or resource pack. A player’s name tag or another plugin’s custom name takes precedence.</p>
+        <p><code>elite-nameplate</code> defaults to <strong>true</strong>, including when upgrading a 1.0.2 config without this key. The label alone won’t create elites: <code>elite-chance</code> still defaults to <strong>0</strong>. Because the label uses the mob’s native name, a death message may say “Elite Blaze” instead of “Blaze.”</p>
         <p><strong>Verify the change.</strong> Damage takes effect on the next qualifying hit. Health, speed and elite changes reach existing mobs in batches of up to 64 per tick; wounded mobs keep their percentage of health, and new eligible mobs use the new settings immediately. There’s no need to spawn replacements. Check <code>/netherpressure status</code> until the queue clears. For a spot check, use a naturally spawned or spawner mob, not <code>/summon</code> or a spawn egg.</p>
       </section>
 
